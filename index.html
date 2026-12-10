@@ -955,14 +955,14 @@ h1,h2,h3,.page-h1,.section-title,.ind-nm,.td-hero-val,.bo-mood{letter-spacing:-0
 .qm-l i{font-style:normal;font-size:.72em;color:#0369a1;opacity:.55;transition:.15s}
 .qm-l:hover{color:#0369a1;border-bottom-color:#0369a1}.qm-l:hover i{opacity:1;transform:translate(1px,-1px)}
 
-.td-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.td-split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.td-split .td-ms{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;min-width:0}.td-split .td-ms span{white-space:normal}.td-split .td-ms span{font-size:.9em}
 .td-ms{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:var(--surface2);border:1.5px solid var(--border);border-left:5px solid #94a3b8}
 .td-ms span{font-weight:600;font-size:.98em;color:var(--text);line-height:1.2}
 .td-ms small{display:block;font-size:.74em;font-weight:500;color:var(--muted);margin-top:2px}
 .td-ms b{font-family:var(--mono);font-size:1.15em;font-weight:600;padding:4px 10px;border-radius:8px;color:#fff;background:#64748b;white-space:nowrap}
 .td-ms.pos{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.35);border-left-color:#059669}.td-ms.pos b{background:#059669}
 .td-ms.neg{background:rgba(220,38,38,.06);border-color:rgba(220,38,38,.32);border-left-color:#dc2626}.td-ms.neg b{background:#dc2626}
-@media(max-width:600px){.td-split{grid-template-columns:1fr}}
+@media(max-width:600px){.td-split{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.td-split .td-ms{padding:8px 7px;border-left-width:4px}.td-split .td-ms span{font-size:.7em;line-height:1.25}.td-split .td-ms b{font-size:.82em;padding:3px 6px}}
 .td-ms{flex-direction:column;align-items:flex-start;gap:6px}.td-ms span{white-space:nowrap}.td-ms b{font-size:1.3em}.td-ms small{display:inline;margin:0 0 0 4px}
 
 .td-hero-body{align-items:stretch!important}
@@ -1433,7 +1433,7 @@ body{padding-bottom:48px}
       <div class="td-hl-info"><div class="td-hero-sub" id="td-herosub">Loading today's results…</div>
       <div class="td-wl"><div class="td-wl-bar" id="td-wlbar"></div></div></div></div>
       <div class="td-ms-lbl" id="td-mslbl">This Month · by category</div>
-      <div class="td-split"><div class="td-ms" id="td-msb"><span>📈 Option Buying</span><b id="td-mob">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling</span><b id="td-mos">—</b></div></div>
+      <div class="td-split"><div class="td-ms" id="td-msb"><span>🎯 Basic Option Buying</span><b id="td-mob">—</b></div><div class="td-ms" id="td-mse"><span>⚡ Extra Option Buying</span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling</span><b id="td-mos">—</b></div></div>
     </div>
     <div class="td-hero-r">
       <div class="td-stat"><b id="td-mo">—</b><span id="td-molbl">This Month</span></div>
@@ -2980,6 +2980,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-02,Sensex Selling,PE,20,386.25,363.65,397.0,sell,300000
 2025-01-03,BankNifty PE,PE,30,703.6,673.9,-891.0,buy,25000
 2025-01-03,Nifty Combo,PE,65,218.35,225.45,461.5,buy,15000
+2025-01-03,Nifty Weekly,PE,65,213.5,183.5,-1950.0,weekly,15000
+2025-01-03,Sensex Weekly,PE,20,347.2,257.2,-1800.0,weekly,15000
 2025-01-06,Nifty Selling,CE+PE,65,196.75,268.9,-4689.75,sell,300000
 2025-01-06,Sensex PE,PE,20,711.3,621.3,-1800.0,buy,15000
 2025-01-06,BankNifty PE,PE,30,705.3,650.3,-1650.0,buy,25000
@@ -3007,6 +3009,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-10,Nifty PE,PE,65,229.55,276,3019.25,buy,15000
 2025-01-10,Sensex Selling,CE,20,509.3,470,780.0,sell,300000
 2025-01-10,Nifty Combo,PE,65,229.55,283.35,3497.0,buy,15000
+2025-01-10,Nifty Weekly,PE,65,194.9,262.9,4420.0,weekly,15000
+2025-01-10,Sensex Weekly,PE,20,512.15,560.15,960.0,weekly,15000
 2025-01-13,Nifty Selling,CE+PE,65,195.45,157.45,2470.0,sell,300000
 2025-01-13,Sensex CE & PE - Thanos,PE,20,711.05,611.05,-2000.0,buy,15000
 2025-01-13,Sensex PE,PE,20,714.35,814.35,2000.0,buy,15000
@@ -3038,6 +3042,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-17,Nifty PE,PE,65,220.1,190.1,-1950.0,buy,15000
 2025-01-17,Sensex Selling,CE,20,487.35,362.35,2346.0,sell,300000
 2025-01-17,Nifty Combo,PE,65,220.1,185.1,-2275.0,buy,15000
+2025-01-17,Nifty Weekly,PE,65,173.25,230.25,3705.0,weekly,15000
+2025-01-17,Sensex Weekly,PE,20,431.75,631.75,4000.0,weekly,15000
 2025-01-20,Nifty Selling,CE+PE,65,186.8,180.75,393.25,sell,300000
 2025-01-20,Nifty CE,CE,65,256.2,280.75,1595.75,buy,15000
 2025-01-20,Sensex CE,CE,20,604.25,635,615.0,buy,15000
@@ -3069,6 +3075,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-24,Nifty PE,PE,65,210.85,184.55,-1709.5,buy,15000
 2025-01-24,Sensex Selling,PE,20,413.9,435.65,-453.0,sell,300000
 2025-01-24,Nifty Combo,PE,65,210.85,184.55,-1709.5,buy,15000
+2025-01-24,Nifty Weekly,PE,65,206.9,208.9,130.0,weekly,15000
+2025-01-24,Sensex Weekly,PE,20,559.05,469.05,-1800.0,weekly,15000
 2025-01-27,Nifty Selling,CE+PE,65,206.15,169.3,2395.25,sell,300000
 2025-01-27,Sensex PE,PE,20,712.8,732.8,400.0,buy,15000
 2025-01-27,Nifty Combo,PE,65,223.55,197.65,-1683.5,buy,15000
@@ -3119,6 +3127,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-07,Nifty PE,PE,65,226.4,236,624.0,buy,15000
 2025-02-07,Sensex Selling,CE,20,502.95,458,800.0,sell,300000
 2025-02-07,Nifty Combo,PE,65,226.4,231.2,312.0,buy,15000
+2025-02-07,Nifty Weekly,PE,65,179.2,149.2,-1950.0,weekly,15000
+2025-02-07,Sensex Weekly,PE,20,457.1,367.1,-1800.0,weekly,15000
 2025-02-10,Nifty Selling,CE+PE,65,212.45,194.25,1183.0,sell,300000
 2025-02-10,Sensex PE,PE,20,658.3,838.3,3600.0,buy,15000
 2025-02-10,BankNifty CE,CE,30,800.15,765.95,-1026.0,buy,25000
@@ -3146,6 +3156,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-14,Sensex PE,PE,20,732.7,792.7,1200.0,buy,15000
 2025-02-14,Nifty PE,PE,65,228.75,276.85,3126.5,buy,15000
 2025-02-14,Nifty Combo,PE,65,228.75,221.85,-448.5,buy,15000
+2025-02-14,Nifty Weekly,PE,65,185.4,218.4,2145.0,weekly,15000
+2025-02-14,Sensex Weekly,PE,20,449.95,548.95,1980.0,weekly,15000
 2025-02-17,Nifty Selling,CE+PE,65,195.2,194.5,45.5,sell,300000
 2025-02-17,BankNifty CE,CE,30,484.1,459.15,-748.5,buy,25000
 2025-02-18,Nifty Selling,CE+PE,65,200.45,136.85,4134.0,sell,300000
@@ -3171,6 +3183,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-21,Nifty PE,PE,65,224.2,272,3107.0,buy,15000
 2025-02-21,Sensex Selling,CE,20,515,390,2342.0,sell,300000
 2025-02-21,Nifty Combo,PE,65,224.2,278,3497.0,buy,15000
+2025-02-21,Nifty Weekly,PE,65,153.6,206.6,3445.0,weekly,15000
+2025-02-21,Sensex Weekly,PE,20,393.75,593.75,4000.0,weekly,15000
 2025-02-24,Nifty Selling,CE+PE,65,206.3,136.6,4530.5,sell,300000
 2025-02-24,Sensex CE & PE - Thanos,PE,20,667.1,772.1,2100.0,buy,15000
 2025-02-24,Sensex PE,PE,20,673.25,733.25,1200.0,buy,15000
@@ -3194,6 +3208,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-28,Nifty PE,PE,65,228.1,274.5,3016.0,buy,15000
 2025-02-28,Sensex Selling,CE,20,498.75,373.75,2358.0,sell,300000
 2025-02-28,Nifty Combo,PE,65,228.1,281.9,3497.0,buy,15000
+2025-02-28,Nifty Weekly,PE,65,133.75,209.75,4940.0,weekly,15000
+2025-02-28,Sensex Weekly,PE,20,368,568,4000.0,weekly,15000
 2025-03-03,Nifty Selling,CE+PE,65,210.9,196.4,942.5,sell,300000
 2025-03-03,BankNifty PE,PE,30,699.45,644.45,-1650.0,buy,25000
 2025-03-03,BankNifty CE,CE,30,783.2,779,-126.0,buy,25000
@@ -3285,6 +3301,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-03-28,Nifty PE,PE,65,235.8,225,-702.0,buy,15000
 2025-03-28,Sensex Selling,CE,20,519.15,609.15,-1681.0,sell,300000
 2025-03-28,Nifty Combo,CE,65,215.8,188.65,-1764.75,buy,15000
+2025-03-28,Nifty Weekly,PE,65,179.3,149.3,-1950.0,weekly,15000
+2025-03-28,Sensex Weekly,PE,20,352.25,262.25,-1800.0,weekly,15000
 2025-04-01,Nifty Selling,CE+PE,65,203.3,266.85,-4130.75,sell,300000
 2025-04-01,Sensex PE,PE,20,706.35,616.35,-1800.0,buy,15000
 2025-04-01,BankNifty PE,PE,30,708.7,811.5,3084.0,buy,25000
@@ -3306,6 +3324,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-04,Nifty PE,PE,65,229.3,199.3,-1950.0,buy,15000
 2025-04-04,Sensex Selling,CE,20,475,565,-1777.0,sell,300000
 2025-04-04,Nifty Combo,PE,65,229.3,194.3,-2275.0,buy,15000
+2025-04-04,Nifty Weekly,PE,65,172.8,245.8,4745.0,weekly,15000
+2025-04-04,Sensex Weekly,PE,20,496.6,406.6,-1800.0,weekly,15000
 2025-04-07,Nifty Combo,PE,65,220.5,185.5,-2275.0,buy,15000
 2025-04-08,Nifty Selling,CE+PE,65,202.55,178.0,1595.75,sell,300000
 2025-04-09,Nifty Selling,CE+PE,65,199.9,4.9,12675.0,sell,300000
@@ -3348,6 +3368,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-25,Nifty PE,PE,65,212.95,182.95,-1950.0,buy,15000
 2025-04-25,Sensex Selling,CE,20,478.1,353.1,2417.0,sell,300000
 2025-04-25,Nifty Combo,CE,65,205.75,170.75,-2275.0,buy,15000
+2025-04-25,Nifty Weekly,PE,65,180.25,300.25,7800.0,weekly,15000
+2025-04-25,Sensex Weekly,PE,20,527.4,727.4,4000.0,weekly,15000
 2025-04-28,Nifty Selling,CE+PE,65,191.05,196.4,-347.75,sell,300000
 2025-04-28,Nifty CE,CE,65,252.3,235.95,-1062.75,buy,15000
 2025-04-28,Sensex CE,CE,20,568.3,558.2,-202.0,buy,15000
@@ -3365,6 +3387,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-02,Nifty PE,PE,65,217,265.7,3165.5,buy,15000
 2025-05-02,Sensex Selling,PE,20,403.9,386.7,417.0,sell,300000
 2025-05-02,Nifty Combo,CE,65,210.65,284.65,4810.0,buy,15000
+2025-05-02,Nifty Weekly,PE,65,215.1,185.1,-1950.0,weekly,15000
 2025-05-05,Nifty Selling,CE+PE,65,216.55,149.25,4374.5,sell,300000
 2025-05-06,Nifty Selling,CE+PE,65,192.05,161.95,1956.5,sell,300000
 2025-05-06,Sensex PE,PE,20,682.4,773.75,1827.0,buy,15000
@@ -3378,6 +3401,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-08,BankNifty PE,PE,30,698.7,718.5,594.0,buy,25000
 2025-05-08,Nifty PE,PE,65,210.25,258.5,3136.25,buy,15000
 2025-05-09,Nifty Combo,PE,65,219.8,184.8,-2275.0,buy,15000
+2025-05-09,Nifty Weekly,PE,65,291.15,311.15,1300.0,weekly,15000
+2025-05-09,Sensex Weekly,PE,20,747.5,795.5,960.0,weekly,15000
 2025-05-12,Nifty CE,CE,65,259.55,379.45,7793.5,buy,15000
 2025-05-12,Nifty CE,CE,65,251.15,318.8,4397.25,buy,15000
 2025-05-12,Sensex CE,CE,20,625,976.2,7024.0,buy,15000
@@ -3459,6 +3484,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-29,Sensex Selling,CE,20,498.1,588.1,-1761.0,sell,300000
 2025-05-29,Nifty Combo,CE,65,232.5,197.5,-2275.0,buy,15000
 2025-05-30,Sensex PE,PE,20,725.85,635.85,-1800.0,buy,15000
+2025-05-30,Nifty Weekly,PE,65,208.4,241.4,2145.0,weekly,15000
+2025-05-30,Sensex Weekly,PE,20,570.25,652.25,1640.0,weekly,15000
 2025-06-02,Nifty Selling,CE+PE,65,197.45,191.15,409.5,sell,300000
 2025-06-02,Sensex CE & PE - Thanos,PE,20,706.9,606.9,-2000.0,buy,15000
 2025-06-02,Sensex CE & PE - Thanos,PE,20,699.2,671.1,-562.0,buy,15000
@@ -3486,6 +3513,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-06-06,Nifty PE,PE,65,233.2,203.2,-1950.0,buy,15000
 2025-06-06,Sensex Selling,PE,20,413.3,317.55,1863.0,sell,300000
 2025-06-06,Nifty Combo,PE,65,233.2,198.2,-2275.0,buy,15000
+2025-06-06,Nifty Weekly,PE,65,196.1,220.1,1560.0,weekly,15000
+2025-06-06,Sensex Weekly,PE,20,532.8,584.8,1040.0,weekly,15000
 2025-06-09,Nifty Selling,CE+PE,65,197.55,149.3,3136.25,sell,300000
 2025-06-10,Nifty Selling,CE+PE,65,182.9,118.65,4176.25,sell,300000
 2025-06-10,BankNifty Selling,CE+PE,30,1514.85,1376.55,4149.0,sell,300000
@@ -3512,6 +3541,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-06-12,Sensex Selling,CE,20,482.25,357.25,2384.0,sell,300000
 2025-06-13,BankNifty Selling,CE+PE,30,1353.65,1300.0,1609.5,sell,300000
 2025-06-13,Nifty Combo,PE,65,219.5,184.5,-2275.0,buy,15000
+2025-06-13,Nifty Weekly,PE,65,222.45,226.45,260.0,weekly,15000
+2025-06-13,Sensex Weekly,PE,20,577.95,600.95,460.0,weekly,15000
 2025-06-16,Nifty Selling,CE+PE,65,196.15,224.45,-1839.5,sell,300000
 2025-06-16,Nifty CE,CE,65,254.6,306.25,3357.25,buy,15000
 2025-06-16,Sensex CE,CE,20,576,670.75,1895.0,buy,15000
@@ -3596,6 +3627,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-04,Nifty PE,PE,65,216.4,213.85,-165.75,buy,15000
 2025-07-04,Sensex Selling,CE,20,478,568,-1655.0,sell,300000
 2025-07-04,Nifty Combo,PE,65,216.4,194.95,-1394.25,buy,15000
+2025-07-04,Nifty Weekly,PE,65,174.6,188.6,910.0,weekly,15000
+2025-07-04,Sensex Weekly,PE,20,422.15,477.15,1100.0,weekly,15000
 2025-07-07,Nifty Selling,CE+PE,65,203.8,183.95,1290.25,sell,300000
 2025-07-07,Sensex PE,PE,20,675.65,596.4,-1585.0,buy,15000
 2025-07-08,Nifty Selling,CE+PE,65,218.7,203.3,1001.0,sell,300000
@@ -3622,6 +3655,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-11,Nifty PE,PE,65,208.5,192.95,-1010.75,buy,15000
 2025-07-11,Sensex Selling,CE,20,474.25,349.25,2313.0,sell,300000
 2025-07-11,Nifty Combo,PE,65,208.5,192.95,-1010.75,buy,15000
+2025-07-11,Nifty Weekly,PE,65,138.1,209.1,4615.0,weekly,15000
+2025-07-11,Sensex Weekly,PE,20,324.6,524.6,4000.0,weekly,15000
 2025-07-14,Nifty Selling,CE+PE,65,206.05,183.75,1449.5,sell,300000
 2025-07-14,Sensex CE & PE - Thanos,PE,20,678.15,578.15,-2000.0,buy,15000
 2025-07-14,Sensex PE,PE,20,725.9,635.9,-1800.0,buy,15000
@@ -3655,6 +3690,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-18,Nifty PE,PE,65,204.6,251,3016.0,buy,15000
 2025-07-18,Sensex Selling,CE,20,504.75,379.75,2359.0,sell,300000
 2025-07-18,Nifty Combo,PE,65,204.6,258.4,3497.0,buy,15000
+2025-07-18,Nifty Weekly,PE,65,145.7,225.7,5200.0,weekly,15000
+2025-07-18,Sensex Weekly,PE,20,309.9,509.9,4000.0,weekly,15000
 2025-07-21,Nifty Selling,CE+PE,65,195.6,197.0,-91.0,sell,300000
 2025-07-21,Sensex PE,PE,20,678.6,588.6,-1800.0,buy,15000
 2025-07-21,Sensex CE & PE - Thanos,PE,20,655.15,555.15,-2000.0,buy,15000
@@ -3684,6 +3721,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-25,Nifty PE,PE,65,223.45,193.45,-1950.0,buy,15000
 2025-07-25,Sensex Selling,CE,20,468.1,558.1,-1642.0,sell,300000
 2025-07-25,Nifty Combo,PE,65,223.45,188.45,-2275.0,buy,15000
+2025-07-25,Nifty Weekly,PE,65,144.05,218.05,4810.0,weekly,15000
+2025-07-25,Sensex Weekly,PE,20,342.15,542.15,4000.0,weekly,15000
 2025-07-28,Nifty Selling,CE+PE,65,190.35,171.65,1215.5,sell,300000
 2025-07-28,Sensex PE,PE,20,730.25,1030.25,6000.0,buy,15000
 2025-07-28,Sensex CE & PE - Thanos,PE,20,670.0,775.0,2100.0,buy,15000
@@ -3709,6 +3748,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-01,Sensex PE,PE,20,691.55,791.55,2000.0,buy,15000
 2025-08-01,Nifty PE,PE,65,234.1,215,-1241.5,buy,15000
 2025-08-01,Nifty Combo,PE,65,234.1,199.1,-2275.0,buy,15000
+2025-08-01,Nifty Weekly,PE,65,175.65,145.65,-1950.0,weekly,15000
+2025-08-01,Sensex Weekly,PE,20,393.1,303.1,-1800.0,weekly,15000
 2025-08-04,Nifty Selling,CE+PE,65,208.9,186.35,1465.75,sell,300000
 2025-08-05,Nifty Selling,CE+PE,65,213.65,184.1,1920.75,sell,300000
 2025-08-05,Nifty PE 2.0 - Loki,PE,65,203.7,258.05,3532.75,buy,15000
@@ -3737,6 +3778,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-07,Nifty PE,PE,65,197.5,167.5,-1950.0,buy,15000
 2025-08-07,Sensex Selling,CE,20,484.65,359.65,2411.0,sell,300000
 2025-08-08,BankNifty Selling,CE+PE,30,1150.3,1028.75,3646.5,sell,300000
+2025-08-08,Nifty Weekly,PE,65,139.5,155.5,1040.0,weekly,15000
+2025-08-08,Sensex Weekly,PE,20,340.45,376.45,720.0,weekly,15000
 2025-08-11,Nifty Selling,CE+PE,65,205.4,221.4,-1040.0,sell,300000
 2025-08-11,Sensex PE,PE,20,719.95,734.9,299.0,buy,15000
 2025-08-11,Nifty CE,CE,65,238.25,270.4,2089.75,buy,15000
@@ -3788,6 +3831,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-22,Nifty PE,PE,65,225.4,271.6,3003.0,buy,15000
 2025-08-22,Sensex Selling,CE,20,474.6,349.6,2340.0,sell,300000
 2025-08-22,Nifty Combo,PE,65,225.4,279.2,3497.0,buy,15000
+2025-08-22,Nifty Weekly,PE,65,123.85,133.85,650.0,weekly,15000
+2025-08-22,Sensex Weekly,PE,20,373.35,416.35,860.0,weekly,15000
 2025-08-25,Nifty Selling,CE+PE,65,197.35,156.55,2652.0,sell,300000
 2025-08-26,Nifty Selling,CE+PE,65,201.85,229.7,-1810.25,sell,300000
 2025-08-26,BankNifty Selling,CE+PE,30,417.85,325.8,2761.5,sell,300000
@@ -3810,6 +3855,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-29,Sensex PE,PE,20,692.45,669.5,-459.0,buy,15000
 2025-08-29,BankNifty PE,PE,30,708.0,653.0,-1650.0,buy,25000
 2025-08-29,Nifty Combo,CE,65,211.6,176.6,-2275.0,buy,15000
+2025-08-29,Nifty Weekly,PE,65,120.35,133.35,845.0,weekly,15000
+2025-08-29,Sensex Weekly,PE,20,432.25,466.25,680.0,weekly,15000
 2025-09-01,Nifty Selling,CE+PE,65,199.6,194.7,318.5,sell,300000
 2025-09-01,Nifty CE,CE,65,250.1,284.45,2232.75,buy,15000
 2025-09-01,Sensex CE,CE,20,623.05,629.8,135.0,buy,15000
@@ -3846,6 +3893,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-05,Nifty PE,PE,65,202.85,172.85,-1950.0,buy,15000
 2025-09-05,Sensex Selling,CE,20,527.4,402.4,2363.0,sell,300000
 2025-09-05,Nifty Combo,PE,65,202.85,167.85,-2275.0,buy,15000
+2025-09-05,Nifty Weekly,PE,65,104.4,136.4,2080.0,weekly,15000
+2025-09-05,Sensex Weekly,PE,20,407.05,509.05,2040.0,weekly,15000
 2025-09-08,Nifty Selling,CE+PE,65,197.3,168.35,1881.75,sell,300000
 2025-09-08,Sensex CE,CE,20,624.8,527.95,-1937.0,buy,15000
 2025-09-08,BankNifty CE,CE,30,818.4,754.25,-1924.5,buy,25000
@@ -3893,6 +3942,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-19,BankNifty Selling,CE+PE,30,729.8,688.5,1239.0,sell,300000
 2025-09-19,Nifty PE 2.0 - Loki,PE,65,229.0,283.0,3510.0,buy,15000
 2025-09-19,Sensex PE,PE,20,690.35,600.35,-1800.0,buy,15000
+2025-09-19,Nifty Weekly,PE,65,85.9,104.9,1235.0,weekly,15000
+2025-09-19,Sensex Weekly,PE,20,358.4,398.4,800.0,weekly,15000
 2025-09-22,Nifty Selling,CE+PE,65,177.9,168.1,637.0,sell,300000
 2025-09-22,Sensex PE,PE,20,668.25,578.25,-1800.0,buy,15000
 2025-09-22,BankNifty PE,PE,30,674.05,775.65,3048.0,buy,25000
@@ -3934,6 +3985,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-26,Nifty PE,PE,65,207.25,219.05,767.0,buy,15000
 2025-09-26,Sensex Selling,CE,20,479.2,354.2,2396.0,sell,300000
 2025-09-26,Nifty Combo,PE,65,207.25,261.05,3497.0,buy,15000
+2025-09-26,Nifty Weekly,PE,65,84.65,204.65,7800.0,weekly,15000
+2025-09-26,Sensex Weekly,PE,20,338.25,538.25,4000.0,weekly,15000
 2025-09-29,Nifty Selling,CE+PE,65,178.2,144.85,2167.75,sell,300000
 2025-09-29,Sensex PE,PE,20,738.8,878.8,2800.0,buy,15000
 2025-09-29,Sensex CE & PE - Thanos,PE,20,735.3,840.3,2100.0,buy,15000
@@ -3953,6 +4006,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-01,BankNifty CE,CE,30,816,756.4,-1788.0,buy,25000
 2025-10-01,BankNifty CE,CE,30,791.95,918.7,3802.5,buy,25000
 2025-10-01,Nifty Combo,CE,65,219.5,240.5,1365.0,buy,15000
+2025-10-03,Nifty Weekly,PE,65,87.15,57.15,-1950.0,weekly,15000
 2025-10-06,Nifty Selling,CE+PE,65,212.8,283.7,-4608.5,sell,300000
 2025-10-06,Nifty CE,CE,65,268.45,383,7445.75,buy,15000
 2025-10-06,Sensex CE,CE,20,616.95,726.25,2186.0,buy,15000
@@ -4041,6 +4095,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-24,Sensex PE,PE,20,706.35,632.7,-1473.0,buy,15000
 2025-10-24,BankNifty PE,PE,30,679.45,779.5,3001.5,buy,25000
 2025-10-24,Nifty Combo,PE,65,234.5,288.3,3497.0,buy,15000
+2025-10-24,Nifty Weekly,PE,65,92.6,112.6,1300.0,weekly,15000
+2025-10-24,Sensex Weekly,PE,20,447,514,1340.0,weekly,15000
 2025-10-27,Nifty Selling,CE+PE,65,185.6,186.75,-74.75,sell,300000
 2025-10-27,Sensex CE & PE - Thanos,PE,20,733.65,661.95,-1434.0,buy,15000
 2025-10-27,BankNifty PE,PE,30,731.9,676.9,-1650.0,buy,25000
@@ -4069,6 +4125,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-31,BankNifty PE,PE,30,694.7,693.2,-45.0,buy,25000
 2025-10-31,Sensex PE,PE,20,713.0,726.2,264.0,buy,15000
 2025-10-31,BankNifty CE,CE,30,790.7,730.1,-1818.0,buy,25000
+2025-10-31,Nifty Weekly,PE,65,112.7,177.7,4225.0,weekly,15000
+2025-10-31,Sensex Weekly,PE,20,404.7,604.7,4000.0,weekly,15000
 2025-11-03,Nifty Selling,CE+PE,65,189.4,158.85,1985.75,sell,300000
 2025-11-03,Sensex PE,PE,20,676.3,586.3,-1800.0,buy,15000
 2025-11-04,Nifty Selling,CE+PE,65,213.85,234.6,-1348.75,sell,300000
@@ -4094,6 +4152,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-07,Nifty PE,PE,65,223,193,-1950.0,buy,15000
 2025-11-07,Sensex Selling,CE,20,519.65,609.65,-1814.0,sell,300000
 2025-11-07,Nifty Combo,PE,65,223,188,-2275.0,buy,15000
+2025-11-07,Nifty Weekly,PE,65,112.15,82.15,-1950.0,weekly,15000
+2025-11-07,Sensex Weekly,PE,20,430.65,340.65,-1800.0,weekly,15000
 2025-11-10,Nifty Selling,CE+PE,65,198.8,170.15,1862.25,sell,300000
 2025-11-10,Sensex CE & PE - Thanos,PE,20,695.25,595.25,-2000.0,buy,15000
 2025-11-10,Nifty CE,CE,65,239.45,248.6,594.75,buy,15000
@@ -4133,6 +4193,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-14,Nifty PE,PE,65,235.3,205.3,-1950.0,buy,15000
 2025-11-14,Sensex Selling,CE,20,487.8,577.8,-1749.0,sell,300000
 2025-11-14,Nifty Combo,PE,65,235.3,200.3,-2275.0,buy,15000
+2025-11-14,Nifty Weekly,PE,65,130,100,-1950.0,weekly,15000
+2025-11-14,Sensex Weekly,PE,20,475,385,-1800.0,weekly,15000
 2025-11-17,Nifty Selling,CE+PE,65,200.9,161.9,2535.0,sell,300000
 2025-11-17,Sensex CE,CE,20,582.9,507.35,-1511.0,buy,15000
 2025-11-17,Sensex Selling,PE,20,383.8,440.85,-1085.0,sell,300000
@@ -4161,6 +4223,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-21,BankNifty CE,CE,30,491.5,503.5,360.0,buy,25000
 2025-11-21,Nifty PE,PE,65,215.4,200.3,-981.5,buy,15000
 2025-11-21,Nifty Combo,PE,65,215.4,180.85,-2245.75,buy,15000
+2025-11-21,Nifty Weekly,PE,65,129.75,158.75,1885.0,weekly,15000
+2025-11-21,Sensex Weekly,PE,20,484.25,569.25,1700.0,weekly,15000
 2025-11-24,Nifty Selling,CE+PE,65,196.75,210.7,-906.75,sell,300000
 2025-11-24,Sensex PE,PE,20,727.0,747.0,400.0,buy,15000
 2025-11-24,BankNifty PE,PE,30,701.85,741.4,1186.5,buy,25000
@@ -4184,6 +4248,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-27,Sensex PE,PE,20,717.0,737.0,400.0,buy,15000
 2025-11-28,Nifty PE 2.0 - Loki,PE,65,238.7,231.95,-438.75,buy,15000
 2025-11-28,BankNifty CE,CE,30,791.75,789.65,-63.0,buy,25000
+2025-11-28,Nifty Weekly,PE,65,97.8,96.7,-71.5,weekly,15000
+2025-11-28,Sensex Weekly,PE,20,433.85,427.8,-121.0,weekly,15000
 2025-12-01,Nifty Selling,CE+PE,65,178.0,198.05,-1303.25,sell,300000
 2025-12-01,Sensex PE,PE,20,721.15,631.15,-1800.0,buy,15000
 2025-12-01,Sensex CE & PE - Thanos,PE,20,721.15,621.15,-2000.0,buy,15000
@@ -4314,6 +4380,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-12-26,Sensex PE,PE,20,699.55,646.3,-1065.0,buy,15000
 2025-12-26,Sensex CE & PE - Thanos,PE,20,705.2,683.35,-437.0,buy,15000
 2025-12-26,Sensex Selling,CE,20,498.9,431.35,1268.0,sell,300000
+2025-12-26,Nifty Weekly,PE,65,110.5,159.8,3204.5,weekly,15000
+2025-12-26,Sensex Weekly,PE,20,389.35,510.6,2425.0,weekly,15000
 2025-12-29,Nifty Selling,CE+PE,65,207.0,234.15,-1764.75,sell,300000
 2025-12-29,BankNifty PE,PE,30,716.1,717.0,27.0,buy,25000
 2025-12-29,Sensex PE,PE,20,684.8,744.8,1200.0,buy,15000
@@ -4372,6 +4440,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-09,Sensex PE,PE,20,723.6,1063.6,6800.0,buy,15000
 2026-01-09,BankNifty PE,PE,30,722.1,707.85,-427.5,buy,25000
 2026-01-09,Nifty Combo,PE,65,224.7,278.5,3497.0,buy,15000
+2026-01-09,Nifty Weekly,PE,65,103.95,223.95,7800.0,weekly,15000
+2026-01-09,Sensex Weekly,PE,20,319.4,519.4,4000.0,weekly,15000
 2026-01-12,Nifty Selling,CE+PE,65,216.9,249.35,-2109.25,sell,300000
 2026-01-12,Sensex CE & PE - Thanos,PE,20,667.55,772.55,2100.0,buy,15000
 2026-01-12,Sensex PE,PE,20,686.4,826.4,2800.0,buy,15000
@@ -4403,6 +4473,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-16,Nifty PE,PE,65,238.1,208.1,-1950.0,buy,15000
 2026-01-16,Sensex Selling,PE,20,385.35,386.95,-5.0,sell,300000
 2026-01-16,Nifty Combo,CE,65,214.7,260.7,2990.0,buy,15000
+2026-01-16,Nifty Weekly,PE,65,124.1,126.3,143.0,weekly,15000
 2026-01-19,Nifty Selling,CE+PE,65,206.5,155.85,3292.25,sell,300000
 2026-01-19,Sensex CE & PE - Thanos,PE,20,709.7,814.7,2100.0,buy,15000
 2026-01-19,Nifty PE,PE,65,206,252,2990.0,buy,15000
@@ -4439,6 +4510,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-23,Nifty PE,PE,65,225.9,195.9,-1950.0,buy,15000
 2026-01-23,Sensex Selling,CE,20,497.75,587.75,-1780.0,sell,300000
 2026-01-23,Nifty Combo,PE,65,225.9,190.9,-2275.0,buy,15000
+2026-01-23,Nifty Weekly,PE,65,109,229,7800.0,weekly,15000
+2026-01-23,Sensex Weekly,PE,20,444.3,644.3,4000.0,weekly,15000
 2026-01-27,Nifty Selling,CE+PE,65,190.45,93.85,6279.0,sell,300000
 2026-01-27,BankNifty Selling,CE+PE,30,546.55,445.35,3036.0,sell,300000
 2026-01-27,Nifty Combo,PE,65,216,181,-2275.0,buy,15000
@@ -4453,6 +4526,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-29,Sensex Selling,PE,20,398.8,488.8,-1276.0,sell,300000
 2026-01-29,Nifty Combo,CE,65,213.1,226.35,861.25,buy,15000
 2026-01-30,Nifty Combo,PE,65,212.25,184.1,-1829.75,buy,15000
+2026-01-30,Nifty Weekly,PE,65,204.05,206.05,130.0,weekly,15000
+2026-01-30,Sensex Weekly,PE,20,687.05,728.05,820.0,weekly,15000
 2026-02-01,BankNifty PE,PE,30,703.2,803.9,3021.0,buy,25000
 2026-02-01,Sensex CE & PE - Thanos,PE,20,725.45,830.45,2100.0,buy,15000
 2026-02-01,Sensex CE & PE - Thanos,PE,20,710.6,815.6,2100.0,buy,15000
@@ -4476,6 +4551,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-06,Nifty PE,PE,65,216.85,263.55,3035.5,buy,15000
 2026-02-06,Sensex Selling,CE,20,496.5,586.5,-1876.0,sell,300000
 2026-02-06,Nifty Combo,PE,65,216.85,270.65,3497.0,buy,15000
+2026-02-06,Nifty Weekly,PE,65,151.9,164.9,845.0,weekly,15000
+2026-02-06,Sensex Weekly,PE,20,470,474,80.0,weekly,15000
 2026-02-09,Nifty Selling,CE+PE,65,201.55,170.2,2037.75,sell,300000
 2026-02-09,Nifty CE,CE,65,247.95,262.95,975.0,buy,15000
 2026-02-09,Nifty Combo,CE,65,204.55,214.55,650.0,buy,15000
@@ -4506,6 +4583,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-13,Nifty PE,PE,65,216.6,262.6,2990.0,buy,15000
 2026-02-13,Sensex Selling,CE,20,494.8,369.8,2629.0,sell,300000
 2026-02-13,Nifty Combo,PE,65,216.6,270.4,3497.0,buy,15000
+2026-02-13,Nifty Weekly,PE,65,111.15,169.8,3812.25,weekly,15000
+2026-02-13,Sensex Weekly,PE,20,425.9,480.9,1100.0,weekly,15000
 2026-02-16,Nifty Selling,CE+PE,65,185.75,255.05,-4504.5,sell,300000
 2026-02-16,Nifty CE,CE,65,262.35,295.6,2161.25,buy,15000
 2026-02-16,Sensex CE,CE,20,587.25,527.35,-1198.0,buy,15000
@@ -4530,6 +4609,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-19,Nifty PE,PE,65,222.25,268.6,3012.75,buy,15000
 2026-02-19,Sensex Selling,CE,20,535.05,410.05,2396.0,sell,300000
 2026-02-20,BankNifty Selling,CE+PE,30,617.6,710.15,-2776.5,sell,300000
+2026-02-20,Nifty Weekly,PE,65,135,105,-1950.0,weekly,15000
+2026-02-20,Sensex Weekly,PE,20,508.1,514.1,120.0,weekly,15000
 2026-02-23,Nifty Selling,CE+PE,65,208.95,169.55,2561.0,sell,300000
 2026-02-23,Sensex PE,PE,20,695.0,605.0,-1800.0,buy,15000
 2026-02-23,Nifty CE,CE,65,263.55,264.55,65.0,buy,15000
@@ -4563,6 +4644,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-27,Sensex PE,PE,20,710.0,620.0,-1800.0,buy,15000
 2026-02-27,Nifty PE,PE,65,227.3,273.6,3009.5,buy,15000
 2026-02-27,Nifty Combo,PE,65,227.3,281.1,3497.0,buy,15000
+2026-02-27,Nifty Weekly,PE,65,137.5,183.5,2990.0,weekly,15000
+2026-02-27,Sensex Weekly,PE,20,548.85,656.85,2160.0,weekly,15000
 2026-03-02,Nifty Selling,CE+PE,65,202.95,114.45,5752.5,sell,300000
 2026-03-02,Sensex PE,PE,20,686.15,906.15,4400.0,buy,15000
 2026-03-02,BankNifty PE,PE,30,683.0,783.0,3000.0,buy,25000
@@ -4585,6 +4668,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-06,Nifty PE,PE,65,215.9,223.4,487.5,buy,15000
 2026-03-06,Sensex Selling,CE,20,498.8,486.1,261.0,sell,300000
 2026-03-06,Nifty Combo,PE,65,215.9,223.05,464.75,buy,15000
+2026-03-06,Nifty Weekly,PE,65,237.15,245.15,520.0,weekly,15000
+2026-03-06,Sensex Weekly,PE,20,899.95,915.95,320.0,weekly,15000
 2026-03-09,Sensex CE & PE - Thanos,PE,20,689.7,589.7,-2000.0,buy,15000
 2026-03-09,Sensex PE,PE,20,715.0,625.0,-1800.0,buy,15000
 2026-03-09,Nifty Selling,CE+PE,65,195.8,202.25,-419.25,sell,300000
@@ -4607,6 +4692,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-13,Sensex CE & PE - Thanos,PE,20,705.45,810.45,2100.0,buy,15000
 2026-03-13,Nifty PE,PE,65,216.15,186.15,-1950.0,buy,15000
 2026-03-13,Nifty Combo,PE,65,216.15,269.95,3497.0,buy,15000
+2026-03-13,Nifty Weekly,PE,65,238.5,306.5,4420.0,weekly,15000
+2026-03-13,Sensex Weekly,PE,20,936,1136,4000.0,weekly,15000
 2026-03-16,Nifty Selling,CE+PE,65,196.35,267.7,-4637.75,sell,300000
 2026-03-16,Sensex CE,CE,20,594.3,749.8,3110.0,buy,15000
 2026-03-17,Nifty Selling,CE+PE,65,199.5,257.35,-3760.25,sell,300000
@@ -4632,6 +4719,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-20,Nifty PE,PE,65,226.2,214.45,-763.75,buy,15000
 2026-03-20,Sensex Selling,CE,20,486.5,576.5,-1836.0,sell,300000
 2026-03-20,Nifty Combo,PE,65,226.2,214.45,-763.75,buy,15000
+2026-03-20,Nifty Weekly,PE,65,278.9,248.9,-1950.0,weekly,15000
+2026-03-20,Sensex Weekly,PE,20,948.05,1022.05,1480.0,weekly,15000
 2026-03-23,Nifty Selling,CE+PE,65,203.35,208.2,-315.25,sell,300000
 2026-03-23,Sensex CE & PE - Thanos,PE,20,688.85,793.85,2100.0,buy,15000
 2026-03-23,Sensex PE,PE,20,702.3,612.3,-1800.0,buy,15000
@@ -4653,6 +4742,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-27,Nifty PE,PE,65,228.15,274.15,2990.0,buy,15000
 2026-03-27,Sensex Selling,CE,20,490.6,365.6,2403.0,sell,300000
 2026-03-27,Nifty Combo,PE,65,228.15,281.95,3497.0,buy,15000
+2026-03-27,Nifty Weekly,PE,65,283.4,297.4,910.0,weekly,15000
+2026-03-27,Sensex Weekly,PE,20,1148.1,1190.1,840.0,weekly,15000
 2026-03-30,Nifty Selling,CE+PE,65,186.6,258.8,-4693.0,sell,300000
 2026-04-01,Nifty Selling,CE+PE,65,194.5,177.95,1075.75,sell,300000
 2026-04-01,Sensex PE,PE,20,713.5,623.5,-1800.0,buy,15000
@@ -4723,6 +4814,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-04-24,Nifty PE,PE,65,215,262.35,3077.75,buy,15000
 2026-04-24,Sensex Selling,CE,20,506.9,381.9,2396.0,sell,300000
 2026-04-24,Nifty Combo,PE,65,215,268.8,3497.0,buy,15000
+2026-04-24,Nifty Weekly,PE,65,203.9,259.9,3640.0,weekly,15000
+2026-04-24,Sensex Weekly,PE,20,787.35,838.35,1020.0,weekly,15000
 2026-04-27,Nifty Selling,CE+PE,65,205.45,168.1,2427.75,sell,300000
 2026-04-27,BankNifty CE,CE,30,524.65,464.65,-1800.0,buy,25000
 2026-04-27,BankNifty CE,CE,30,521.5,569.5,1440.0,buy,25000
@@ -4777,6 +4870,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-08,BankNifty PE,PE,30,697.55,642.55,-1650.0,buy,25000
 2026-05-08,Nifty PE,PE,65,232.35,280,3097.25,buy,15000
 2026-05-08,Nifty Combo,PE,65,232.35,214.4,-1166.75,buy,15000
+2026-05-08,Nifty Weekly,PE,65,175.25,189.25,910.0,weekly,15000
+2026-05-08,Sensex Weekly,PE,20,716.5,773.5,1140.0,weekly,15000
 2026-05-11,Sensex CE & PE - Thanos,PE,20,688.9,793.9,2100.0,buy,15000
 2026-05-11,Sensex PE,PE,20,698.05,608.05,-1800.0,buy,15000
 2026-05-11,Nifty PE,PE,65,230.05,276.75,3035.5,buy,15000
@@ -4802,6 +4897,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-14,Nifty Combo,CE,65,206.7,231.7,1625.0,buy,15000
 2026-05-15,BankNifty Selling,CE+PE,30,1701.65,1912.65,-6330.0,sell,300000
 2026-05-15,Nifty Combo,PE,65,217.75,219.2,94.25,buy,15000
+2026-05-15,Nifty Weekly,PE,65,217.75,187.75,-1950.0,weekly,15000
+2026-05-15,Sensex Weekly,PE,20,794.2,704.2,-1800.0,weekly,15000
 2026-05-18,Nifty Selling,CE+PE,65,186.2,256.2,-4550.0,sell,300000
 2026-05-18,Sensex CE & PE - Thanos,PE,20,688.45,793.45,2100.0,buy,15000
 2026-05-18,Nifty PE,PE,65,215.05,262.75,3100.5,buy,15000
@@ -4849,6 +4946,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-29,Nifty PE,PE,65,217.35,224.65,474.5,buy,15000
 2026-05-29,Sensex Selling,CE,20,482.85,406.35,1477.0,sell,300000
 2026-05-29,Nifty Combo,PE,65,217.35,203.95,-871.0,buy,15000
+2026-05-29,Nifty Weekly,PE,65,124.35,181.35,3705.0,weekly,15000
+2026-05-29,Sensex Weekly,PE,20,567.1,767.1,4000.0,weekly,15000
 2026-06-01,Nifty Selling,CE+PE,65,197.05,266.65,-4524.0,sell,300000
 2026-06-01,BankNifty PE,PE,30,711.5,746.9,1062.0,buy,25000
 2026-06-01,Nifty Combo,PE,65,218.6,183.6,-2275.0,buy,15000
@@ -4860,6 +4959,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-06-04,Sensex PE,PE,20,733.45,643.45,-1800.0,buy,15000
 2026-06-05,Sensex PE,PE,20,718.2,738.2,400.0,buy,15000
 2026-06-05,Nifty PE 2.0 - Loki,PE,65,229.05,234.05,325.0,buy,15000
+2026-06-05,Nifty Weekly,PE,65,170.45,177.45,455.0,weekly,15000
+2026-06-05,Sensex Weekly,PE,20,614.15,643.15,580.0,weekly,15000
 2026-06-08,Nifty Selling,CE+PE,65,203.15,146.9,3656.25,sell,300000
 2026-06-08,Sensex CE & PE - Thanos,PE,20,687.95,587.95,-2000.0,buy,15000
 2026-06-08,Sensex CE & PE - Thanos,PE,20,697.65,677.0,-413.0,buy,15000
@@ -4912,6 +5013,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-06-19,Sensex CE & PE - Thanos,PE,20,719.25,824.25,2100.0,buy,15000
 2026-06-19,Sensex PE,PE,20,729.45,745.0,311.0,buy,15000
 2026-06-19,Sensex Selling,CE,20,519.65,412.5,2035.0,sell,300000
+2026-06-19,Nifty Weekly,PE,65,137.1,107.1,-1950.0,weekly,15000
+2026-06-19,Sensex Weekly,PE,20,559,562,60.0,weekly,15000
 2026-06-22,Nifty Selling,CE+PE,65,194.55,152.45,2736.5,sell,300000
 2026-06-22,Nifty CE,CE,65,239.85,254.5,952.25,buy,15000
 2026-06-22,BankNifty CE,CE,30,473.4,459,-432.0,buy,25000
@@ -5061,6 +5164,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-07-24,BankNifty CE,CE,30,502.85,737.85,7050.0,buy,25000
 2026-07-24,BankNifty CE,CE,30,492.35,432.35,-1800.0,buy,25000
 2026-07-24,Sensex Selling,CE,20,478.2,568.2,-1784.0,sell,300000
+2026-07-24,Nifty Weekly,PE,65,141.2,169.2,1820.0,weekly,15000
+2026-07-24,Sensex Weekly,PE,20,584.4,683.4,1980.0,weekly,15000
 2026-07-27,Nifty Selling,CE+PE,65,190.3,173.6,1085.5,sell,300000
 2026-07-27,Nifty CE,CE,65,269,243.05,-1686.75,buy,15000
 2026-07-27,Nifty CE,CE,65,239.65,225.8,-900.25,buy,15000
@@ -5101,6 +5206,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-05,Nifty Combo,CE,65,208.45,181.7,-1738.75,buy,15000
 2026-08-06,BankNifty CE,CE,30,811.05,830.7,589.5,buy,25000
 2026-08-07,BankNifty CE,CE,30,785.6,751.1,-1035.0,buy,25000
+2026-08-07,Sensex Weekly,PE,20,542.05,580.05,760.0,weekly,15000
 2026-08-10,Sensex Selling,CE,20,513.55,529.85,-298.0,sell,300000
 2026-08-11,BankNifty CE,CE,30,813.55,770,-1306.5,buy,25000
 2026-08-11,Nifty PE,PE,65,209.9,217.45,490.75,buy,15000
@@ -5114,6 +5220,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-14,BankNifty CE,CE,30,478.35,475.6,-82.5,buy,25000
 2026-08-14,Nifty PE,PE,65,211.65,198.8,-835.25,buy,15000
 2026-08-14,Nifty Combo,PE,65,211.65,197.7,-906.75,buy,15000
+2026-08-14,Sensex Weekly,PE,20,376.6,286.6,-1800.0,weekly,15000
 2026-08-17,BankNifty CE,CE,30,489.4,738.4,7470.0,buy,25000
 2026-08-17,Nifty PE,PE,65,241.05,288.85,3107.0,buy,15000
 2026-08-17,Sensex Selling,CE,20,513.55,603.55,-1762.0,sell,300000
@@ -5251,7 +5358,7 @@ function parseBT(text) {
   return csvObjects(text).map(o => {
     const pnl = num(o.pnl !== undefined ? o.pnl : o.profit), q = num(o.qty), ep = num(o.entryprice), xp = num(o.exitprice);
     const st = o.strategy || 'Strategy', sd = (o.side || '').toUpperCase() || (/\bPE\b/i.test(st) ? 'PE' : /\bCE\b/i.test(st) ? 'CE' : '');
-    if (o.type || o.capital) { const ty = /sell/i.test(o.type || '') ? 'sell' : /buy/i.test(o.type || '') ? 'buy' : cfgOf(st).type, cp = num(o.capital); STRAT_CFG[st] = { type: ty, capital: cp || cfgOf(st).capital }; }
+    if (o.type || o.capital) { const ty = /week/i.test(o.type || '') ? 'weekly' : /sell/i.test(o.type || '') ? 'sell' : /buy/i.test(o.type || '') ? 'buy' : cfgOf(st).type, cp = num(o.capital); STRAT_CFG[st] = { type: ty, capital: cp || cfgOf(st).capital }; }
     return { date: toISO(o.date), strategy: st, side: sd, q, ep, xp, pnl, tv: (q && ep !== null && xp !== null) ? q * (ep + xp) : 0 };
   }).filter(r => r.date && r.pnl !== null && r.date <= to)
     .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
@@ -5367,7 +5474,9 @@ function renderToday(ok) {
   const sideHTML = side => {
     const gs = groups.filter(g => g.side === side); if (!gs.length) return '';
     const all = gs.flatMap(g => g.rows), [sd, sw, sm] = tot(all), hasAny = all.some(r => r.c);
-    if (side === 'buy' || side === 'sell') { const b = I(side === 'buy' ? 'td-mob' : 'td-mos'); b.textContent = hasAny ? fr(sm) : '—'; b.parentNode.className = 'td-ms' + (hasAny && sm ? (sm > 0 ? ' pos' : ' neg') : ''); }
+    const setMo = (id, rs) => { const b = I(id), has = rs.some(r => r.c), v = tot(rs)[2]; b.textContent = has ? fr(v) : '—'; b.parentNode.className = 'td-ms' + (has && v ? (v > 0 ? ' pos' : ' neg') : ''); };
+    if (side === 'buy') { setMo('td-mob', gs.filter(g => g.name !== 'Extra Option Buying').flatMap(g => g.rows)); setMo('td-moe', gs.filter(g => g.name === 'Extra Option Buying').flatMap(g => g.rows)); }
+    if (side === 'sell') setMo('td-mos', all);
     const single = gs.length < 2, head = side === 'other' ? '' : '<div class="td-side-h ' + side + '"><span>' + SIDE_LBL[side] + (single ? '' : ' · All') + '</span>' + (hasAny ? tri(sd, sw, sm) : '') + '</div>';
     return head + gs.map(g => { const [gd, gw, gm] = tot(g.rows), live = g.rows.some(r => r.c);
       return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? 'Directional & Non-Directional' : g.name) + '<small>' + g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y') + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
@@ -5439,7 +5548,8 @@ function shmClose() { I('shm').style.display = 'none'; }
 ════════════════════════════════════════════════ */
 const TYPE_CFG = {
   buy:  { label: 'Option Buying',  slipMax: 0.5,  slipDef: 0 },
-  sell: { label: 'Option Selling', slipMax: 0.5, slipDef: 0 }
+  sell: { label: 'Option Selling', slipMax: 0.5, slipDef: 0 },
+  weekly: { label: 'Weekly Option Buying', slipMax: 0.5, slipDef: 0 }
 };
 const STRAT_CFG = {
   'Nifty Combo':  { type: 'buy', capital: 15000 },
@@ -5454,10 +5564,13 @@ const STRAT_CFG = {
   // ── Option Selling (capital ₹1.5L–₹3L) ──
   'BankNifty Selling': { type: 'sell', capital: 300000 },
   'Nifty Selling':     { type: 'sell', capital: 300000 },
-  'Sensex Selling':    { type: 'sell', capital: 300000 }
+  'Sensex Selling':    { type: 'sell', capital: 300000 },
+  // ── Weekly Option Buying (1 trade per week · Intraday) ──
+  'Nifty Weekly':  { type: 'weekly', capital: 15000 },
+  'Sensex Weekly': { type: 'weekly', capital: 15000 }
 };
 const cfgOf = n => STRAT_CFG[n] || (STRAT_CFG[n] = { type: 'buy', capital: /bank/i.test(n) ? 25000 : 15000 });
-const typeOf = n => cfgOf(n).type === 'sell' ? 'sell' : 'buy';
+const typeOf = n => TYPE_CFG[cfgOf(n).type] ? cfgOf(n).type : 'buy';
 const selType = () => I('bt-type').value;
 const inScope = n => { const t = selType(), s = I('bt-strat').value; return (t === 'all' || typeOf(n) === t) && (s === '__all' || s === n); };
 function scopeSlipMax() {
@@ -5476,8 +5589,8 @@ function resetSlip() {
 function fillStrategyList() {
   const sel = I('bt-strat'), cur = sel.value;
   const t = selType(), all = [...new Set(BT.map(r => r.strategy))].sort(), names = all.filter(n => t === 'all' || typeOf(n) === t);
-  const grp = k => { const l = names.filter(n => typeOf(n) === k); return l.length ? '<optgroup label="' + TYPE_CFG[k].label + '">' + l.map(n => '<option value="' + esc(n) + '">' + esc(n) + ' · ₹' + (cfgOf(n).capital / 1000) + 'K</option>').join('') + '</optgroup>' : ''; };
-  sel.innerHTML = '<option value="__all">All ' + (t === 'all' ? 'Strategies' : TYPE_CFG[t].label) + '</option>' + grp('buy') + grp('sell');
+  const grp = k => { const l = names.filter(n => typeOf(n) === k); return l.length ? '<optgroup label="' + TYPE_CFG[k].label + (k === 'weekly' ? ' · 1 trade/week · Intraday' : '') + '">' + l.map(n => '<option value="' + esc(n) + '">' + esc(n) + ' · ₹' + (cfgOf(n).capital / 1000) + 'K</option>').join('') + '</optgroup>' : ''; };
+  sel.innerHTML = '<option value="__all">All ' + (t === 'all' ? 'Strategies' : TYPE_CFG[t].label) + '</option>' + grp('buy') + grp('sell') + grp('weekly');
   const hasSell = all.some(n => typeOf(n) === 'sell'), so = I('bt-type').querySelector('option[value="sell"]');
   so.disabled = !hasSell; so.textContent = 'Option Selling' + (hasSell ? '' : ' (coming soon)');
   sel.value = names.includes(cur) ? cur : '__all';
@@ -5722,7 +5835,7 @@ function renderAnalytics(months) {
   const st = gstat(r => r.strategy), names = Object.keys(st).sort((x, z) => st[z].net - st[x].net);
   I('bt-sg').innerHTML = '<table class="lb"><tbody>' + names.map((n, i) => {
     const a = st[n];
-    return '<tr><td class="rk ' + (i < 3 ? 'g' + (i + 1) : '') + '">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1)) + '</td><td class="nm">' + esc(n) + ' <span class="pill" style="font-size:0.66em;padding:1px 6px;background:' + (typeOf(n) === 'sell' ? 'rgba(124,58,237,0.1);color:var(--purple)' : 'rgba(2,132,199,0.1);color:var(--accent)') + '">' + (typeOf(n) === 'sell' ? 'SELL' : 'BUY') + '</span><div class="muted">' + a.t + ' trades · ₹' + ((cfgOf(n).capital * LOTS) / 1000) + 'K capital</div></td><td class="sp">' + spark(a.eq) + '</td>' +
+    return '<tr><td class="rk ' + (i < 3 ? 'g' + (i + 1) : '') + '">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1)) + '</td><td class="nm">' + esc(n) + ' <span class="pill" style="font-size:0.66em;padding:1px 6px;background:' + (typeOf(n) === 'sell' ? 'rgba(124,58,237,0.1);color:var(--purple)' : typeOf(n) === 'weekly' ? 'rgba(217,119,6,0.12);color:#b45309' : 'rgba(2,132,199,0.1);color:var(--accent)') + '">' + (typeOf(n) === 'sell' ? 'SELL' : typeOf(n) === 'weekly' ? 'WEEKLY BUY' : 'BUY') + '</span><div class="muted">' + a.t + ' trades · ₹' + ((cfgOf(n).capital * LOTS) / 1000) + 'K capital</div></td><td class="sp">' + spark(a.eq) + '</td>' +
       '<td class="num"><div class="muted">Win</div>' + (a.w / a.t * 100).toFixed(1) + '%</td><td class="num"><div class="muted">PF</div>' + pfOf(a) + '</td><td class="num" style="color:' + clr(a.net) + '"><div class="muted">Net</div><strong>' + fr(a.net) + '</strong></td><td class="num"><div class="muted">Return</div>' + (a.net / (cfgOf(n).capital * LOTS) * 100).toFixed(0) + '%</td></tr>';
   }).join('') + '</tbody></table>';
 }
@@ -6359,7 +6472,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <button class="bth-show" id="bth-show" onclick="btGuide(1)">❔ How to use the backtest</button>
   <div class="bt-controls">
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
-    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="all">All Categories</option><option value="buy">Option Buying</option><option value="sell">Option Selling</option></select></div>
+    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="all">All Categories</option><option value="buy">Option Buying</option><option value="sell">Option Selling</option><option value="weekly">Weekly Option Buying</option></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
     <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="0.5" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 0.5% for buying & selling"></div></div>
     <div><label for="bt-lots">No. of Lots</label><input id="bt-lots" type="number" min="1" max="100" step="1" value="1" oninput="onSlip()" onchange="getLots();onSlip()" style="width:80px" title="P&amp;L, slippage and capital scale with lots"></div>
