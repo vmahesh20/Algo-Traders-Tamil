@@ -974,6 +974,12 @@ h1,h2,h3,.page-h1,.section-title,.ind-nm,.td-hero-val,.bo-mood{letter-spacing:-0
 .td-ms-lbl{margin-top:6px;font-size:.78em;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .td-hero-r{justify-content:center}
 .td-hero-r .td-stat{flex:1}
+.td-catrow{padding:0 22px 16px}.td-catrow .td-ms-lbl{margin-bottom:10px;display:grid;grid-template-columns:4fr 1fr;align-items:center;gap:8px}.td-mslbl-r{padding-left:4px}
+@media(max-width:600px){.td-mslbl-r{display:none}}
+.td-split.td-split5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.td-ms.trig{background:rgba(2,132,199,.07);border-color:rgba(2,132,199,.3);border-left-color:#0284c7}.td-ms.trig b{background:#0284c7}
+.td-ms.trig em{display:flex;gap:5px;flex-wrap:wrap;font-style:normal;margin-top:4px}.td-ms.trig em i{font-style:normal;font-weight:600;font-size:.82em;padding:2px 7px;border-radius:6px}.td-ms.trig em u{text-decoration:none;font-family:var(--mono);margin-left:2px}.td-ms.trig em .tb{background:rgba(3,105,161,.1);color:#0369a1}.td-ms.trig em .ts{background:rgba(124,58,237,.1);color:#6d28d9}
+@media(max-width:600px){.td-catrow{padding:0 14px 4px}.td-split.td-split5{grid-template-columns:repeat(6,minmax(0,1fr))}.td-split5 .td-ms{grid-column:span 2}.td-split5 #td-mss,.td-split5 #td-mst{grid-column:span 3}}
 @media(max-width:900px){.td-hero-r .td-stat{flex:none}}
 
 .td-trig span{display:flex;flex-direction:column;gap:6px}
@@ -1444,13 +1450,14 @@ body{padding-bottom:48px}
       <div class="td-hl-row"><div class="td-hero-val" id="td-pts">—</div>
       <div class="td-hl-info"><div class="td-hero-sub" id="td-herosub">Loading today's results…</div>
       <div class="td-wl"><div class="td-wl-bar" id="td-wlbar"></div></div></div></div>
-      <div class="td-ms-lbl" id="td-mslbl">This Month · by category</div>
-      <div class="td-split"><div class="td-ms" id="td-msb"><span>🎯 Basic Plan<small>4 strategies</small></span><b id="td-mob">—</b></div><div class="td-ms" id="td-msp"><span>🚀 Pro Plan<small>6 strategies</small></span><b id="td-mop">—</b></div><div class="td-ms" id="td-mse"><span>⚡ Max Plan<small>9 strategies</small></span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling</span><b id="td-mos">—</b></div></div>
     </div>
     <div class="td-hero-r">
       <div class="td-stat"><b id="td-mo">—</b><span id="td-molbl">This Month</span></div>
-      <div class="td-stat td-trig"><b id="td-count">—</b><span class="td-trig-l"><span>Strategies Triggered Today<span class="tip" tabindex="0" data-tip="Strategies whose entry rules were met today and took a trade. Others stayed out — no forced trades.">i</span></span><em id="td-wl" class="td-trig-c"></em></span></div>
     </div>
+    </div>
+    <div class="td-catrow">
+      <div class="td-ms-lbl" id="td-mslbl"><span>This Month · by Plan</span><span class="td-mslbl-r">Today</span></div>
+      <div class="td-split td-split5"><div class="td-ms" id="td-msb"><span>🎯 Basic Plan<small>4 strategies</small></span><b id="td-mob">—</b></div><div class="td-ms" id="td-msp"><span>🚀 Pro Plan<small>Basic + 2 · 6 strategies</small></span><b id="td-mop">—</b></div><div class="td-ms" id="td-mse"><span>⚡ Max Plan<small>All 9 strategies</small></span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling</span><b id="td-mos">—</b></div><div class="td-ms trig" id="td-mst"><span>🔔 Triggered Today<span class="tip" tabindex="0" data-tip="Strategies whose entry rules were met today and took a trade. Others stayed out — no forced trades.">i</span><em id="td-wl" class="td-trig-c"></em></span><b id="td-count">—</b></div></div>
     </div>
     <div class="td-note">ℹ️ All figures are <b>₹ per 1 lot</b> from our actual account · <b>Slippage included</b> · <b>Brokerage &amp; taxes not included</b> · For educational purposes only</div>
   </div>
@@ -5452,8 +5459,8 @@ function renderToday(ok) {
   const cols = TD_M ? TD_M.cols : [], sum = k => cols.reduce((a, c) => a + c[k], 0);
   const setV = (id, v) => { I(id).textContent = TD_M ? fr(v) : '—'; I(id).parentNode.className = 'td-stat' + (TD_M && v ? (v > 0 ? ' pos' : ' neg') : ''); };
   setV('td-mo', sum('m'));
-  if (d) { I('td-molbl').innerHTML = '<span class="mo-t">This Month · ' + MNAME[+d.slice(5, 7) - 1] + ' · All Strategies' + TIP('Total P&L of ALL strategies (Option Buying + Option Selling) for every trading day so far this month, per lot.') + '</span><small class="mo-s">📈 Buying + 📉 Selling combined</small>'; I('td-mslbl').innerHTML = 'This Month · ' + MNAME[+d.slice(5, 7) - 1] + ' · by category' + TIP('Option Buying = small capital, limited loss. Option Selling = higher capital, steadier income, always hedged.'); }
-  I('td-count').textContent = rows.length; I('td-count').parentNode.className = 'td-stat cnt'; I('td-wl').textContent = '';
+  if (d) { I('td-molbl').innerHTML = '<span class="mo-t">This Month · ' + MNAME[+d.slice(5, 7) - 1] + ' · All Strategies' + TIP('Total P&L of ALL strategies (Option Buying + Option Selling) for every trading day so far this month, per lot.') + '</span><small class="mo-s">📈 Buying + 📉 Selling combined</small>'; I('td-mslbl').innerHTML = '<span>This Month · ' + MNAME[+d.slice(5, 7) - 1] + ' · by Plan' + TIP('Each plan includes the one before it: Pro = Basic + 2 Bank Nifty, Max = all 9 buying strategies. So the plan tiles should not be added together.') + '</span><span class="td-mslbl-r">Today</span>'; }
+  I('td-count').textContent = rows.length; I('td-count').parentNode.className = 'td-ms trig'; I('td-wl').textContent = '';
   I('td-pts').textContent = rows.length ? fr(net) : '₹0';
   I('td-hero').className = 'td-hero' + (rows.length ? (net >= 0 ? ' up' : ' down') : '');
   I('td-wlbar').style.width = rows.length ? (w / rows.length * 100) + '%' : '0';
@@ -5492,10 +5499,10 @@ function renderToday(ok) {
     if (side === 'buy') { const pr = ns => gs.filter(g => ns.includes(g.name)).flatMap(g => g.rows); setMo('td-mob', pr(['Basic Plan'])); setMo('td-mop', pr(['Basic Plan', 'Pro Add-on'])); setMo('td-moe', pr(['Basic Plan', 'Pro Add-on', 'Max Add-on'])); }
     if (side === 'sell') setMo('td-mos', all);
     const single = gs.length < 2, head = side === 'other' ? '' : '<div class="td-side-h ' + side + '"><span>' + SIDE_LBL[side] + (single ? '' : ' · All') + '</span>' + (hasAny ? tri(sd, sw, sm) : '') + '</div>';
-    const PLAN_SUB = { 'Basic Plan': '4 strategies', 'Pro Add-on': 'Basic + 2 Bank Nifty · 6 strategies combined', 'Max Add-on': 'Basic + Pro + 3 · 9 strategies combined' };
+    const PLAN_SUB = { 'Basic Plan': '4 strategies', 'Pro Add-on': 'Basic + these 2 · total of 6', 'Max Add-on': 'Basic + Pro + these 3 · total of 9' };
     const cumRows = (g, i) => side === 'buy' && PLAN_SUB[g.name] ? gs.slice(0, i + 1).filter(x => PLAN_SUB[x.name]).flatMap(x => x.rows) : g.rows;
     return head + (side === 'buy' ? '<div class="td-plans">' : '') + gs.map((g, gi) => { const cr = cumRows(g, gi), [gd, gw, gm] = tot(cr), live = cr.some(r => r.c);
-      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? 'Directional & Non-Directional' : g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
+      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? 'Directional & Non-Directional' : ({ 'Pro Add-on': 'Pro Plan', 'Max Add-on': 'Max Plan' })[g.name] || g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
         '<table class="td-t"><thead><tr><th>Strategy</th><th>Today</th><th>This Month</th></tr></thead><tbody>' +
         g.rows.map(r => '<tr class="' + (r.c && r.c.d ? 'hot' + (r.c.d < 0 ? ' l' : '') : '') + '"><td class="nm">' + qmName(r.nm, esc(r.nm)) + (!r.c ? '<span class="cs-b">Coming soon</span>' : '') + (r.nick ? '<small>' + esc(r.nick) + '</small>' : '') + '</td>' + cell(r.c && r.c.d, !!r.c) + cell(r.c && r.c.m, !!r.c) + '</tr>').join('') +
         '</tbody></table></div>'; }).join('') + (side === 'buy' ? '</div>' : '');
