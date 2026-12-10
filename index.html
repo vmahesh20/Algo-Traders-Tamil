@@ -1138,6 +1138,12 @@ body{padding-bottom:48px}
 .td-gcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px -12px rgba(15,23,42,0.25);border-top:5px solid var(--accent)}
 .td-gcard.sell{border-top-color:var(--purple)}
 .td-gcard.hl{border-top-color:#f59e0b}
+#td-topwrap .td-topcard{margin-top:16px;display:grid;grid-template-columns:1fr 2fr;align-items:center}
+#td-topwrap .td-topcard .td-gcard-h{grid-column:1/-1}
+#td-topwrap .td-star{flex-direction:column;align-items:flex-start;gap:6px;margin:14px 18px}
+#td-topwrap .td-star em{margin-left:0}
+#td-topwrap .td-top{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 22px}
+@media(max-width:700px){#td-topwrap .td-topcard{grid-template-columns:1fr}#td-topwrap .td-top{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
 .td-star{margin:16px 18px 6px;padding:14px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(245,158,11,0.14),rgba(245,158,11,0.04));border:1px solid rgba(245,158,11,0.35);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.9em;color:var(--muted2);font-weight:500}
 .td-star b{font-size:1.25em;color:var(--text)}
 .td-star em{margin-left:auto;font-style:normal;font-family:var(--mono);font-weight:600;font-size:1.35em;color:var(--green)}
@@ -1456,6 +1462,7 @@ body{padding-bottom:48px}
     </div>
     <div class="td-snap-f">algotamil.com · ₹ per lot · For educational purposes only · Not SEBI registered · Past performance ≠ future results</div>
   </div>
+  <div id="td-topwrap"></div>
   </div><!-- /td-capture -->
   <div class="shm" id="shm" style="display:none" onclick="if(event.target===this)shmClose()">
     <div class="shm-box">
@@ -5489,10 +5496,11 @@ function renderToday(ok) {
   const live = cols.filter(c => c.m || c.w || c.d);
   const top = live.slice().sort((a, b) => b.m - a.m).filter(c => c.m > 0).slice(0, 5), mx = Math.max(1, ...top.map(c => c.m));
   const star = live.slice().sort((a, b) => b.d - a.d)[0];
-  const hl = top.length ? '<div class="td-gcard hl"><div class="td-gcard-h"><span>🏆 Top Performers<small>All strategies · this month · per lot</small></span></div>' +
+  const hl = top.length ? '<div class="td-gcard hl td-topcard"><div class="td-gcard-h"><span>🏆 Top Performing Strategies This Month<small>All strategies · per lot</small></span></div>' +
     (star && star.d > 0 ? '<div class="td-star">⭐ Best today<b>' + esc(star.n) + '</b><em>' + fr(star.d) + '</em></div>' : '') +
     '<div class="td-top">' + top.map((c, i) => '<div class="td-top-r"><span class="td-top-n">' + ['🥇', '🥈', '🥉', '4', '5'][i] + '</span><div class="td-top-b"><div class="td-top-l"><span>' + esc(c.n) + '</span><b>' + fr(c.m) + '</b></div><div class="td-top-bar"><i style="width:' + (c.m / mx * 100).toFixed(0) + '%"></i></div></div></div>').join('') + '</div></div>' : '';
-  I('td-side-sell').innerHTML = sideHTML('sell') + hl;
+  I('td-side-sell').innerHTML = sideHTML('sell');
+  I('td-topwrap').innerHTML = hl;
   I('td-side-other').innerHTML = sideHTML('other');
   I('td-ttl').textContent = 'Strategy-wise P&L · Today & This Month';
 }
@@ -5510,7 +5518,7 @@ async function shareToday() {
     await loadH2C();
     const el = I('td-capture');
     const canvas = await html2canvas(el, { scale: Math.min(2, window.devicePixelRatio || 2) * 1.25, backgroundColor: '#eef2f7', useCORS: true, logging: false,
-      onclone: d => { const c = d.getElementById('td-capture'); c.style.padding = '18px'; c.style.width = '1200px'; d.querySelectorAll('.td-dot').forEach(x => x.style.animation = 'none'); d.querySelectorAll('.qm-l i').forEach(x => x.remove()); d.querySelectorAll('.tip').forEach(x => x.remove()); } });
+      onclone: d => { const c = d.getElementById('td-capture'); c.style.padding = '18px'; c.style.width = innerWidth < 700 ? '540px' : '1200px'; d.querySelectorAll('.td-dot').forEach(x => x.style.animation = 'none'); d.querySelectorAll('.qm-l i').forEach(x => x.remove()); d.querySelectorAll('.tip').forEach(x => x.remove()); } });
     SHARE_BLOB = await new Promise(res => canvas.toBlob(res, 'image/png'));
     I('shm-img').src = URL.createObjectURL(SHARE_BLOB);
     I('shm').style.display = 'flex';
