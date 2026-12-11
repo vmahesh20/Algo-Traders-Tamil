@@ -107,7 +107,14 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 .cg{color:var(--green)}.cr{color:var(--red)}.ca{color:var(--amber)}.cc{color:var(--accent)}.cp{color:var(--purple)}
 
 /* ── CHART GRID ── */
-.chart-grid-2{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px}
+.chart-grid-2{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px}.chart-grid-2.one{grid-template-columns:1fr}.chart-grid-2.one .chart-box.tall canvas{height:360px!important}
+.plh.big .plh-g{grid-template-columns:64px repeat(12,minmax(0,1fr));gap:8px}.plh.big .plh-c{height:64px;border-radius:10px}.plh.big .plh-c em{font-size:.85em}.plh.big .plh-y{font-size:1.05em}.plh.big .plh-m{font-size:.85em}
+@media(max-width:600px){.plh.big .plh-g{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}.plh.big .plh-c{height:34px;border-radius:6px}.plh.big .plh-y{font-size:.8em}.plh.big .plh-m{font-size:.58em}}
+.plh{padding:14px 4px 0}.plh-g{display:grid;grid-template-columns:40px repeat(12,minmax(0,1fr));gap:4px;align-items:center}
+.plh-y{font-weight:600;font-size:.82em;color:var(--text)}.plh-m{font-size:.72em;color:var(--muted);text-align:center;padding-top:4px}
+.plh-c{display:flex;align-items:center;justify-content:center;height:52px;border-radius:6px;font-style:normal;cursor:default;min-width:0}.plh-c.nil{background:var(--surface2)}
+.plh-c em{font-style:normal;font-family:var(--mono);font-size:.66em;font-weight:600;color:#0f172a;opacity:.75;white-space:nowrap;overflow:hidden}
+@media(max-width:600px){.plh-g{grid-template-columns:32px repeat(12,minmax(0,1fr));gap:2px}.plh-c{height:30px}.plh-c em{display:none}.plh-m{font-size:.58em}}
 .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
 .chart-grid-22{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .chart-box{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px;position:relative}
@@ -1150,12 +1157,16 @@ body{padding-bottom:48px}
 .td-gcard.sell{border-top-color:var(--purple)}
 .td-gcard.hl{border-top-color:#f59e0b}
 .sr-plan{display:block;font-size:.72em;font-weight:500;opacity:.7;margin-top:2px}
-#td-topwrap .td-topcard{margin-top:16px;display:grid;grid-template-columns:1fr 2fr;align-items:center}
-#td-topwrap .td-topcard .td-gcard-h{grid-column:1/-1}
-#td-topwrap .td-star{flex-direction:column;align-items:flex-start;gap:6px;margin:14px 18px}
-#td-topwrap .td-star em{margin-left:0}
-#td-topwrap .td-top{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 22px}
-@media(max-width:700px){#td-topwrap .td-topcard{grid-template-columns:1fr}#td-topwrap .td-top{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+#td-topwrap .td-topcard{margin-top:16px}
+.tp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:14px 18px 18px}
+.tp-t{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(5,150,105,.3);border-left:4px solid #059669;background:rgba(5,150,105,.06);min-width:0}
+.tp-t.star{border-color:rgba(245,158,11,.4);border-left-color:#f59e0b;background:rgba(245,158,11,.08)}
+.tp-k{font-size:.78em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tp-n{font-weight:600;font-size:.98em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-t b{align-self:flex-start;font-family:var(--mono);font-weight:700;font-size:1.05em;color:#fff;background:#059669;padding:4px 10px;border-radius:8px}
+.tp-t.star b{background:#d97706}
+.tp-bar{display:block;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}.tp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#059669)}.tp-t.star .tp-bar i{background:linear-gradient(90deg,#fbbf24,#d97706)}
+@media(max-width:600px){.tp-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px}.tp-t{grid-column:span 2;padding:10px}.tp-row.c5 .tp-t:nth-child(-n+2),.tp-row.c4 .tp-t,.tp-row.c2 .tp-t,.tp-row.c1 .tp-t{grid-column:span 3}.tp-t b{font-size:.92em;padding:3px 7px}.tp-n{font-size:.9em}}
 .td-star{margin:16px 18px 6px;padding:14px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(245,158,11,0.14),rgba(245,158,11,0.04));border:1px solid rgba(245,158,11,0.35);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.9em;color:var(--muted2);font-weight:500}
 .td-star b{font-size:1.25em;color:var(--text)}
 .td-star em{margin-left:auto;font-style:normal;font-family:var(--mono);font-weight:600;font-size:1.35em;color:var(--green)}
@@ -1370,6 +1381,8 @@ body{padding-bottom:48px}
 .ys-meta{display:flex;justify-content:space-between;font-size:0.7em;color:var(--muted);font-family:var(--mono)}
 .pulse-row{display:grid;grid-template-columns:40px 1fr 74px;gap:8px;align-items:center;margin-bottom:6px}
 .pulse-row svg{width:100%;height:46px;display:block}
+.pulse-big .pulse-row{grid-template-columns:64px 1fr 120px;gap:14px;margin-bottom:12px}.pulse-big .pulse-row svg{height:84px}.pulse-big .pulse-yr{font-size:1.1em}.pulse-big .pulse-tot{font-size:1.1em}.pulse-big .pulse-axis{grid-template-columns:64px 1fr 120px;gap:14px;font-size:.95em}
+@media(max-width:600px){.pulse-big .pulse-row,.pulse-big .pulse-axis{grid-template-columns:38px 1fr 86px;gap:6px}.pulse-big .pulse-row svg{height:56px}.pulse-big .pulse-yr{font-size:.85em}.pulse-big .pulse-tot{font-size:.8em;white-space:nowrap}}
 .pulse-yr{font-size:0.78em;font-weight:600;color:var(--muted2)}
 .pulse-tot{font-family:var(--mono);font-size:0.72em;font-weight:600;text-align:right}
 .pulse-axis{display:grid;grid-template-columns:40px 1fr 74px;gap:8px}
@@ -5558,9 +5571,9 @@ function renderToday(ok) {
   const live = cols.filter(c => c.m || c.w || c.d);
   const top = live.slice().sort((a, b) => b.m - a.m).filter(c => c.m > 0).slice(0, 5), mx = Math.max(1, ...top.map(c => c.m));
   const star = live.slice().sort((a, b) => b.d - a.d)[0];
-  const hl = top.length ? '<div class="td-gcard hl td-topcard"><div class="td-gcard-h"><span>🏆 Top Performing Strategies This Month<small>All strategies · per lot</small></span></div>' +
-    (star && star.d > 0 ? '<div class="td-star">⭐ Best today<b>' + esc(star.n) + '</b><em>' + fr(star.d) + '</em></div>' : '') +
-    '<div class="td-top">' + top.map((c, i) => '<div class="td-top-r"><span class="td-top-n">' + ['🥇', '🥈', '🥉', '4', '5'][i] + '</span><div class="td-top-b"><div class="td-top-l"><span>' + esc(c.n) + '</span><b>' + fr(c.m) + '</b></div><div class="td-top-bar"><i style="width:' + (c.m / mx * 100).toFixed(0) + '%"></i></div></div></div>').join('') + '</div></div>' : '';
+  const hl = top.length ? '<div class="td-gcard hl td-topcard"><div class="td-gcard-h"><span>🏆 Top Performing Strategies This Month<small>All strategies · per lot · ₹ this month</small></span></div><div class="tp-row c' + (top.length + (star && star.d > 0 ? 1 : 0)) + '">' +
+    (star && star.d > 0 ? '<div class="tp-t star"><span class="tp-k">⭐ Best today</span><span class="tp-n">' + esc(star.n) + '</span><b>' + fr(star.d) + '</b><i class="tp-bar"><i style="width:100%"></i></i></div>' : '') +
+    top.map((c, i) => '<div class="tp-t"><span class="tp-k">' + ['🥇 1st', '🥈 2nd', '🥉 3rd', '#4', '#5'][i] + '</span><span class="tp-n">' + esc(c.n) + '</span><b>' + fr(c.m) + '</b><i class="tp-bar"><i style="width:' + (c.m / mx * 100).toFixed(0) + '%"></i></i></div>').join('') + '</div></div>' : '';
   I('td-side-sell').innerHTML = sideHTML('sell');
   I('td-topwrap').innerHTML = hl;
   I('td-side-other').innerHTML = sideHTML('other');
@@ -5617,9 +5630,9 @@ function shmClose() { I('shm').style.display = 'none'; }
    (A "Type" / "Capital" column in the backtest sheet overrides this)
 ════════════════════════════════════════════════ */
 const TYPE_CFG = {
-  buy:  { label: 'Option Buying',  slipMax: 0.5,  slipDef: 0 },
-  sell: { label: 'Option Selling', slipMax: 0.5, slipDef: 0 },
-  weekly: { label: 'Weekly Option Buying', slipMax: 0.5, slipDef: 0 }
+  buy:  { label: 'Option Buying',  slipMax: 1,  slipDef: 0 },
+  sell: { label: 'Option Selling', slipMax: 1, slipDef: 0 },
+  weekly: { label: 'Weekly Option Buying', slipMax: 1, slipDef: 0 }
 };
 const STRAT_CFG = {
   'Nifty Combo':  { type: 'buy', capital: 15000 },
@@ -5678,9 +5691,9 @@ function onSlip() {
 }
 
 const getLots = () => { const el = I('bt-lots'); let v = Math.floor(parseFloat(el.value)); if (isNaN(v) || v < 1) v = 1; if (v > 100) v = 100; if (String(v) !== el.value && document.activeElement !== el) el.value = v; return v; };
-const slipRs = () => { const rs = I('bt-slipmode').value === 'rs'; I('bt-slip').max = rs ? '' : '0.5'; return rs; };
+const slipRs = () => { const rs = I('bt-slipmode').value === 'rs'; I('bt-slip').max = rs ? '' : '1'; return rs; };
 const getCap = () => [...new Set(BT.map(r => r.strategy))].filter(inScope).reduce((a, n) => a + cfgOf(n).capital, 0) * getLots();
-const SLIP_MAX_PCT = 0.5; // max slippage 0.5% for buying & selling
+const SLIP_MAX_PCT = 1; // max slippage 1% for buying & selling
 function getSlip() {
   const el = I('bt-slip'); let v = parseFloat(el.value);
   if (isNaN(v) || v < 0) v = 0;
@@ -5738,10 +5751,11 @@ function drawCurves() {
   destroyChart('btEquity'); destroyChart('btDD');
   if (typeof Chart === 'undefined') return;
   const o1 = opt(kfmt), emn = Math.min(...eq), emx = Math.max(...eq); o1.scales.y.min = emn >= 0 ? 0 : emn - (emx - emn) * 0.04; o1.scales.y.ticks.includeBounds = false;
-  CHARTS.btEquity = new Chart(I('btEquity'), { type: 'line', data: { labels: lab, datasets: [{ data: eq, borderColor: '#0284c7', borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.25, fill: 'origin', backgroundColor: grad('rgba(2,132,199,0.28)', 'rgba(2,132,199,0.01)') }] }, options: o1 });
+  o1.scales.x.ticks.callback = (v, i) => { const [y, m] = dates[i].split('-'); return (+m === 1 || i === 0 ? y + ' ' : '') + MNAME[+m - 1]; }; o1.scales.x.ticks.maxTicksLimit = 14; o1.scales.y.ticks.callback = v => v.toLocaleString('en-IN'); o1.scales.y.ticks.maxTicksLimit = 7;
+  CHARTS.btEquity = new Chart(I('btEquity'), { type: 'line', data: { labels: lab, datasets: [{ data: eq, borderColor: '#16a34a', borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.3, fill: 'origin', backgroundColor: grad('rgba(34,197,94,0.30)', 'rgba(34,197,94,0.02)') }] }, options: o1 });
   const o2 = opt(kfmt);
   o2.scales.y.max = 0; o2.scales.y.grace = '8%';
-  CHARTS.btDD = new Chart(I('btDD'), { type: 'line', data: { labels: lab, datasets: [
+  if (I('btDD')) CHARTS.btDD = new Chart(I('btDD'), { type: 'line', data: { labels: lab, datasets: [
     { data: dd, borderColor: '#ef4444', borderWidth: 1.5, pointRadius: dd.map((_, i) => i === mi && dd_min < 0 ? 5 : 0), pointBackgroundColor: '#ef4444', pointBorderColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 4, tension: 0.3, fill: 'origin', backgroundColor: grad('rgba(239,68,68,0.32)', 'rgba(239,68,68,0.03)', true) }
   ] }, options: o2 });
   const note = I('bt-ddnote'); if (note) note.textContent = dd_min < 0 ? 'Worst ' + kfmt(dd_min) + ' · ' + lab[mi] : 'No drawdown';
@@ -5886,6 +5900,10 @@ function renderAnalytics(months) {
     }
     pl += '<div class="pulse-row"><div class="pulse-yr">' + y + '</div><svg viewBox="0 0 120 46" preserveAspectRatio="none"><line x1="0" x2="120" y1="23" y2="23" stroke="#cbd5e1" stroke-width="0.4"/>' + bars + '</svg><div class="pulse-tot" style="color:' + clr(tot) + '">' + fr(tot) + '</div></div>';
   });
+  { const hx = Math.max(1, ...Object.values(mm).map(Math.abs)); let hm = '<div class="plh-g">';
+    yrs.forEach(y => { hm += '<span class="plh-y">' + y + '</span>'; for (let m = 0; m < 12; m++) { const v = mm[y + '-' + pad(m + 1)]; if (v === undefined) { hm += '<i class="plh-c nil"></i>'; continue; } const a = (0.18 + 0.82 * Math.sqrt(Math.abs(v) / hx)).toFixed(2); hm += '<i class="plh-c" style="background:' + (v >= 0 ? 'rgba(16,185,129,' : 'rgba(239,68,68,') + a + ')" title="' + MNAME[m] + ' ' + y + ' · ' + (v >= 0 ? 'profit ' : 'loss ') + fr(Math.abs(v)) + '"><em>' + kfmt(v).replace('₹', '') + '</em></i>'; } });
+    hm += '<span></span>' + MNAME.map(n => '<span class="plh-m">' + n + '</span>').join('') + '</div>';
+    I('bt-plheat').innerHTML = hm; const pm = Object.values(mm); I('bt-hmnote').textContent = pm.filter(v => v > 0).length + ' / ' + pm.length + ' months in profit'; }
   I('bt-yheat').innerHTML = pl + '<div class="pulse-axis"><div></div><div>' + MNAME.map(n => '<span>' + n[0] + '</span>').join('') + '</div><div></div></div>';
   /* CE vs PE */
   const sg = gstat(r => r.side), ce = sg.CE, pe = sg.PE;
@@ -6530,7 +6548,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <ol class="bth-steps">
         <li class="s1"><i>1</i><div><b>Choose Category</b><span>Option Buying or Option Selling</span></div></li>
         <li class="s2"><i>2</i><div><b>Pick a Strategy</b><span>Or keep “All Strategies” for the full portfolio</span></div></li>
-        <li class="s3"><i>3</i><div><b>Add Slippage &amp; Lots</b><span>Slippage = real-world cost per trade (max 0.5% for buying & selling)</span></div></li>
+        <li class="s3"><i>3</i><div><b>Add Slippage &amp; Lots</b><span>Slippage = real-world cost per trade (max 1% for buying & selling)</span></div></li>
         <li class="s4"><i>4</i><div><b>Read the Results</b><span>Net P&amp;L, win rate, drawdown, year &amp; month tables</span></div></li>
       </ol>
       <button class="bth-go" onclick="document.querySelector('.bt-controls').scrollIntoView({behavior:'smooth',block:'center'})">Try it now ↓</button>
@@ -6551,7 +6569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
     <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="all">All Categories</option><option value="buy">Option Buying</option><option value="sell">Option Selling</option><option value="weekly">Weekly Option Buying</option><optgroup label="Plans"><option value="plan:basic">🎯 Basic Plan · 4 strategies</option><option value="plan:pro">🚀 Pro Plan · 6 strategies</option><option value="plan:max">⚡ Max Plan · 9 strategies</option></optgroup></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
-    <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="0.5" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 0.5% for buying & selling"></div></div>
+    <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="1" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 1% for buying & selling"></div></div>
     <div><label for="bt-lots">No. of Lots</label><input id="bt-lots" type="number" min="1" max="100" step="1" value="1" oninput="onSlip()" onchange="getLots();onSlip()" style="width:80px" title="P&amp;L, slippage and capital scale with lots"></div>
     <div><label for="bt-cap">Approx. Margin Utilized</label><input id="bt-cap" type="text" readonly value="—" style="width:150px;background:var(--surface3);cursor:default;font-weight:600" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"></div>
     <div class="bt-note" id="bt-range">—</div>
@@ -6570,14 +6588,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="kpi g"><div class="kpi-lbl">Profit Factor</div><div class="kpi-val" id="bt-pf">—</div><div class="kpi-sub" id="bt-pf-sub">₹ won per ₹1 lost</div></div>
     </div>
 
-    <div class="chart-grid-2">
+    <div class="chart-grid-2 one">
       <div class="chart-box tall">
-        <div class="chart-hdr"><div class="chart-hdr-left"><div class="chart-ttl">Cumulative P&amp;L</div><div class="chart-sub">Weekly close · net of slippage</div></div><div class="chart-badge" id="bt-badge">—</div></div>
+        <div class="chart-hdr"><div class="chart-hdr-left"><div class="chart-ttl">Run Summary</div><div class="chart-sub">Cumulative P&amp;L · net of slippage</div></div><div class="chart-badge" id="bt-badge">—</div></div>
         <canvas id="btEquity"></canvas>
-      </div>
-      <div class="chart-box tall">
-        <div class="chart-hdr"><div class="chart-hdr-left"><div class="chart-ttl">Drawdown</div><div class="chart-sub">₹ below previous high · weekly worst</div></div><div class="chart-badge" style="color:var(--red)" id="bt-ddnote">—</div></div>
-        <canvas id="btDD"></canvas>
       </div>
     </div>
 
@@ -6602,13 +6616,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     <div class="an-grid">
-      <div class="an-box"><div class="an-ttl"><span>📅 Year Scorecard</span><span class="an-legend">Ring = win rate</span></div><div id="bt-year"></div></div>
-      <div class="an-box"><div class="an-ttl"><span>📈 Monthly Pulse</span><span class="an-legend">Up = profit · Down = loss</span></div><div id="bt-yheat"></div></div>
+      <div class="an-box" style="grid-column:1/-1"><div class="an-ttl"><span>📅 Profit Loss · Month-wise</span><span class="an-legend" id="bt-hmnote">—</span></div><div id="bt-plheat" class="plh big"></div><div id="bt-yheat" hidden></div></div>
     </div>
     <div class="an-grid">
+      <div class="an-box"><div class="an-ttl"><span>📅 Year Scorecard</span><span class="an-legend">Ring = win rate</span></div><div id="bt-year"></div></div>
       <div class="an-box"><div class="an-ttl"><span>⚔️ CE vs PE</span></div><div id="bt-side"></div></div>
-      <div class="an-box"><div class="an-ttl"><span>🗓️ Weekday Edge</span><span class="an-legend">Net P&amp;L · win %</span></div><div id="bt-dow"></div></div>
     </div>
+    <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>🗓️ Weekday Edge</span><span class="an-legend">Net P&amp;L · win %</span></div><div id="bt-dow"></div></div>
     <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>🏆 Strategy Leaderboard</span><span class="an-legend">Ranked by net P&amp;L</span></div><div id="bt-sg"></div></div>
 
     <div class="mtable-wrap">
