@@ -1147,10 +1147,10 @@ body{padding-bottom:48px}
 .td-stat.cnt b{background:var(--accent)}
 .td-board{display:flex;flex-direction:column;gap:18px;margin-bottom:18px}
 #td-side-buy{order:1}#td-side-sell{order:2}
-.td-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.td-plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.td-plans.two .td-gcard-h{flex-direction:row;align-items:center}.td-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .td-plans .td-gcard{margin:0}
 .td-plans .td-gcard-h{flex-direction:column;align-items:flex-start;gap:10px}
-@media(max-width:1000px){.td-plans{grid-template-columns:1fr}}@media(max-width:1000px) and (min-width:601px){.td-plans .td-gcard-h{flex-direction:row;align-items:center}}@media(max-width:600px){.td-plans .td-gcard-h{align-items:stretch}}
+@media(max-width:1000px){.td-plans{grid-template-columns:1fr}}@media(max-width:700px){.td-plans.two{grid-template-columns:1fr}}@media(max-width:1000px) and (min-width:601px){.td-plans .td-gcard-h{flex-direction:row;align-items:center}}@media(max-width:600px){.td-plans .td-gcard-h{align-items:stretch}}
 .td-side{display:flex;flex-direction:column;gap:16px}
 .td-side-h{border-radius:14px}
 .td-gcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px -12px rgba(15,23,42,0.25);border-top:5px solid var(--accent)}
@@ -5496,7 +5496,8 @@ const TD_GROUPS = [
   { side: 'buy',  name: 'Pro Add-on', items: [['Bank Nifty CE'], ['Bank Nifty PE']] },
   { side: 'buy',  name: 'Max Add-on', items: [['Sensex CE & PE', 'Thanos'], ['Nifty PE 2.0', 'Loki'], ['Nifty Bull Rider', '', ['Nifty Combo']]] },
   { side: 'sell', name: 'Option Selling', items: [['Nifty Selling', 'Non-Directional'], ['Bank Nifty Selling', 'Non-Directional'], ['Sensex Selling', 'Directional · Hedged', ['Sensex Hedge']], ['Nifty Hedging 60K', 'Directional · Hedged'], ['Nifty Hedging 1.2L', 'Directional · Hedged', ['Nifty Hedge 1.2L']], ['Nifty Trend Based', 'Directional · Hedged']] },
-  { side: 'other', name: 'Weekly Strategy', items: [['Weekly Nifty', '', ['Nifty Weekly']], ['Weekly Sensex', '', ['Sensex Weekly']]] }
+  { side: 'other', name: 'Weekly Nifty', items: [['Weekly Nifty', '', ['Nifty Weekly']]] },
+  { side: 'other', name: 'Weekly Sensex', items: [['Weekly Sensex', '', ['Sensex Weekly']]] }
 ];
 const SIDE_LBL = { buy: '📈 Option Buying', sell: '📉 Option Selling', other: '🗓️ Weekly Strategy' };
 const nk = s => String(s).toLowerCase().replace(/[^a-z0-9.]/g, '');
@@ -5550,7 +5551,7 @@ function renderToday(ok) {
   const cell = (v, has) => !has ? '<td class="soon">–</td>' : !v ? '<td class="z">0</td>' : '<td style="color:' + clr(v) + '">' + fr(v) + '</td>';
   const tot = rs => ['d', 'w', 'm'].map(k => rs.reduce((a, r) => a + (r.c ? r.c[k] : 0), 0));
   const tri = (d, w, m, col) => { const it = (l, v) => '<i' + (col ? ' class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : 'nil') + '"' : '') + '>' + l + '<b>' + fr(v) + '</b></i>'; return '<span class="td-sh3' + (col ? ' hl' : '') + '">' + it('Today', d) + it('This Month', m) + '</span>'; };
-  const GICON = { 'Basic Plan': '🎯', 'Pro Add-on': '🚀', 'Max Add-on': '⚡', 'Option Selling': '📉', 'Non-Directional Selling': '⚖️', 'Directional Selling': '🧭', 'Weekly Strategy': '🗓️' };
+  const GICON = { 'Basic Plan': '🎯', 'Pro Add-on': '🚀', 'Max Add-on': '⚡', 'Option Selling': '📉', 'Non-Directional Selling': '⚖️', 'Directional Selling': '🧭', 'Weekly Nifty': '🗓️', 'Weekly Sensex': '🗓️', 'Weekly Strategy': '🗓️' };
   const sideHTML = side => {
     const gs = groups.filter(g => g.side === side); if (!gs.length) return '';
     const all = gs.flatMap(g => g.rows), [sd, sw, sm] = tot(all), hasAny = all.some(r => r.c);
@@ -5560,11 +5561,11 @@ function renderToday(ok) {
     const single = gs.length < 2, head = side === 'other' ? '' : '<div class="td-side-h ' + side + '"><span>' + SIDE_LBL[side] + (single ? '' : ' · All') + '</span>' + (hasAny ? tri(sd, sw, sm) : '') + '</div>';
     const PLAN_SUB = { 'Basic Plan': '4 strategies', 'Pro Add-on': 'Basic + these 2 · total of 6', 'Max Add-on': 'Basic + Pro + these 3 · total of 9' };
     const cumRows = (g, i) => side === 'buy' && PLAN_SUB[g.name] ? gs.slice(0, i + 1).filter(x => PLAN_SUB[x.name]).flatMap(x => x.rows) : g.rows;
-    return head + (side === 'buy' ? '<div class="td-plans">' : '') + gs.map((g, gi) => { const cr = cumRows(g, gi), [gd, gw, gm] = tot(cr), live = cr.some(r => r.c);
-      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? 'Directional & Non-Directional' : ({ 'Pro Add-on': 'Pro Plan', 'Max Add-on': 'Max Plan' })[g.name] || g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
+    return head + (side === 'buy' ? '<div class="td-plans">' : side === 'other' && gs.length > 1 ? '<div class="td-plans two">' : '') + gs.map((g, gi) => { const cr = cumRows(g, gi), [gd, gw, gm] = tot(cr), live = cr.some(r => r.c);
+      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? 'Directional & Non-Directional' : ({ 'Pro Add-on': 'Pro Plan', 'Max Add-on': 'Max Plan' })[g.name] || g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : /^Weekly /.test(g.name) ? '1 trade a week · Intraday' : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
         '<table class="td-t"><thead><tr><th>Strategy</th><th>Today</th><th>This Month</th></tr></thead><tbody>' +
         g.rows.map(r => '<tr class="' + (r.c && r.c.d ? 'hot' + (r.c.d < 0 ? ' l' : '') : '') + '"><td class="nm">' + qmName(r.nm, esc(r.nm)) + (!r.c ? '<span class="cs-b">Coming soon</span>' : '') + (r.nick ? '<small>' + esc(r.nick) + '</small>' : '') + '</td>' + cell(r.c && r.c.d, !!r.c) + cell(r.c && r.c.m, !!r.c) + '</tr>').join('') +
-        '</tbody></table></div>'; }).join('') + (side === 'buy' ? '</div>' : '');
+        '</tbody></table></div>'; }).join('') + (side === 'buy' || (side === 'other' && gs.length > 1) ? '</div>' : '');
   };
   I('td-side-buy').innerHTML = sideHTML('buy');
   /* highlights card fills the Selling column */
