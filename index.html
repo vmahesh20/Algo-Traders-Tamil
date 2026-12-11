@@ -1358,6 +1358,13 @@ body{padding-bottom:48px}
 .sec-gap{margin-top:40px}
 #page-backtest .chart-hdr{gap:8px;flex-wrap:wrap}
 #page-backtest .chart-badge{white-space:nowrap}
+.qm-row{display:grid;grid-template-columns:90px minmax(0,1fr) 96px;gap:14px;align-items:end;margin-bottom:14px}.qm-row.y{grid-template-columns:54px minmax(0,1fr) minmax(0,1fr)}
+.qm-k{color:var(--muted2);font-size:.95em;text-align:right;padding-bottom:1px}
+.qm-l{display:flex;justify-content:space-between;gap:6px;font-size:.82em;margin-bottom:4px}.qm-l b{color:var(--text);font-weight:700;white-space:nowrap}.qm-bar.pl .qm-l b{font-family:var(--mono);font-size:.95em}
+.qm-track{height:9px;border-radius:99px;background:#f5a623;overflow:hidden}.qm-track i{display:block;height:100%;background:#1f9e98;border-radius:99px 0 0 99px}
+.qm-bar.pl .qm-track{background:#dc2626}.qm-bar.pl .qm-track i{background:#16a34a}
+.qm-net{font-family:var(--mono);font-weight:600;font-size:.88em;text-align:right;white-space:nowrap}
+@media(max-width:600px){.qm-row{grid-template-columns:72px minmax(0,1fr) 76px;gap:8px}.qm-row.y{grid-template-columns:40px minmax(0,1fr);row-gap:6px}.qm-row.y .qm-bar.pl{grid-column:2}.qm-net{font-size:.78em}.qm-k{font-size:.82em}}
 .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .an-box{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px}
 .an-ttl{font-size:0.8em;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted2);font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -1368,6 +1375,12 @@ body{padding-bottom:48px}
 .an-lbl{font-size:0.8em;color:var(--muted2);font-weight:500}
 .an-bar .t{display:flex;justify-content:space-between;font-size:0.7em;font-family:var(--mono);font-weight:600;color:var(--muted2);margin-bottom:3px;gap:4px}
 .an-bar .b{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface3)}
+.mtable-wrap table{border:1px solid var(--border)}
+.mtable-wrap th,.mtable-wrap td{border:1px solid var(--border)}
+.mtable-wrap thead th{background:#eef2f7;color:#334155;font-weight:700;text-align:center}
+.mtable-wrap tbody tr:nth-child(even) td{background:#f8fafc}
+.mtable-wrap tbody tr:hover td{background:#eef6ff}
+.mtable-wrap td:first-child,.mtable-wrap th:first-child{text-align:left;font-weight:600}
 .ytable td,.ytable th{padding:9px 10px;font-size:0.82em}
 .ytable td{white-space:nowrap}
 .ys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
@@ -5767,7 +5780,7 @@ function renderBacktest() {
   const strat = I('bt-strat').value, slip = getSlip(); LOTS = getLots();
   const per = +I('bt-period').value, from = per ? isoMinusDays(istToday(), per) : '';
   const rows = BT.filter(r => inScope(r.strategy) && (!from || r.date >= from));
-  { const c = getCap(), nS = [...new Set(BT.map(r => r.strategy))].filter(inScope).length; I('bt-cap').value = c ? '₹' + c.toLocaleString('en-IN') + (nS > 1 ? ' · ' + nS : '') : '—'; }
+  { const c = getCap(), nS = [...new Set(BT.map(r => r.strategy))].filter(inScope).length; I('bt-cap').value = c ? '₹' + c.toLocaleString('en-IN') + (nS > 1 ? ' · ' + nS + ' strategies' : ' · 1 strategy') : '—'; }
   I('bt-range').innerHTML = 'Window: ' + (rows.length ? fmtDay(rows[0].date) + ' → ' + fmtDay(rows[rows.length - 1].date) : '—') + ' <i>·</i> 🔒 Last 3 months hidden as per SEBI norms <i>·</i> Slippage ' + (slipRs() ? '₹' + slip + ' flat' : slip + '% of traded value') + ' per trade · ' + LOTS + ' lot' + (LOTS > 1 ? 's' : '') + ' · max 0.5%';
 
   if (!rows.length) {
@@ -5880,12 +5893,9 @@ function renderAnalytics(months) {
   renderYears();
   /* Year scorecard */
   const yg = gstat(r => r.date.slice(0, 4)), yrs = Object.keys(yg).sort();
-  I('bt-year').innerHTML = '<div class="ys-grid">' + yrs.map(y => {
-    const a = yg[y], wr = a.w / a.t * 100, bm = Object.entries(a.mo).sort((x, z) => z[1] - x[1])[0];
-    return '<div class="ys"><div class="ys-top"><div><div class="ys-yr">' + y + '</div><div class="ys-net" style="color:' + clr(a.net) + '">' + fr(a.net) + '</div></div>' + ring(wr, a.net >= 0 ? '#059669' : '#dc2626') + '</div>' +
-      '<div class="ys-meta"><span>' + a.t + ' trades</span><span>PF ' + pfOf(a) + '</span></div>' +
-      '<div class="ys-meta"><span>Best</span><span>' + (bm ? MNAME[+bm[0].slice(5) - 1] + ' ' + fr(bm[1]) : '—') + '</span></div></div>';
-  }).join('') + '</div>';
+  const HM = (w, l, a, b) => '<div class="qm-bar"><div class="qm-l"><b>' + a + '</b><b>' + b + '</b></div><div class="qm-track"><i style="width:' + (w + l ? w / (w + l) * 100 : 0) + '%"></i></div></div>';
+  const PLB = (p, l) => '<div class="qm-bar pl"><div class="qm-l"><b>' + fr(p).replace('+', '') + '</b><b>' + fr(l) + '</b></div><div class="qm-track"><i style="width:' + (p - l ? p / (p - l) * 100 : 0) + '%"></i></div></div>';
+  I('bt-year').innerHTML = yrs.map(y => { const a = yg[y]; return '<div class="qm-row y"><span class="qm-k">' + y + '</span>' + HM(a.w, a.t - a.w, 'Hit ' + a.w, 'Miss ' + (a.t - a.w)) + PLB(a.p, a.l) + '</div>'; }).join('');
   /* Monthly pulse */
   const mm = {};
   TX.forEach(t => { const k = t.r.date.slice(0, 7); mm[k] = (mm[k] || 0) + t.n; });
@@ -5919,12 +5929,8 @@ function renderAnalytics(months) {
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const dg = gstat(r => DOW[new Date(r.date + 'T00:00:00Z').getUTCDay()]), days = DOW.filter(d => dg[d]);
   const dmx = Math.max(1, ...days.map(d => Math.abs(dg[d].net)));
-  I('bt-dow').innerHTML = days.map(d => {
-    const a = dg[d], wpct = Math.abs(a.net) / dmx * 48, wr = a.w / a.t * 100, pos = a.net >= 0;
-    const bar = '<div class="wd-bar" style="' + (pos ? 'left:50%' : 'right:50%') + ';width:' + wpct + '%;background:' + (pos ? '#10b981' : '#ef4444') + '"></div>';
-    const val = '<span class="wd-val" style="' + (pos ? 'right:calc(50% + 6px)' : 'left:calc(50% + 6px)') + ';color:' + clr(a.net) + '">' + fr(a.net) + '</span>';
-    return '<div class="wd-row" title="' + a.t + ' trades"><div class="wd-day">' + d + '</div><div class="wd-track">' + bar + val + '</div><div class="wd-wr" style="background:' + (wr >= 50 ? 'rgba(5,150,105,0.1);color:var(--green)' : 'rgba(220,38,38,0.08);color:var(--red)') + '">' + wr.toFixed(0) + '%</div></div>';
-  }).join('');
+  const DFULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  I('bt-dow').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].filter(d => dg[d]).map(d => { const a = dg[d]; return '<div class="qm-row"><span class="qm-k">' + DFULL[d] + '</span>' + HM(a.w, a.t - a.w, 'Hit ' + a.w, 'Miss ' + (a.t - a.w)) + '<span class="qm-net" style="color:' + clr(a.net) + '">' + fr(a.net) + '</span></div>'; }).join('');
   /* Leaderboard */
   const st = gstat(r => r.strategy), names = Object.keys(st).sort((x, z) => st[z].net - st[x].net);
   I('bt-sg').innerHTML = '<table class="lb"><tbody>' + names.map((n, i) => {
@@ -6572,7 +6578,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
     <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="1" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 1% for buying & selling"></div></div>
     <div><label for="bt-lots">No. of Lots</label><input id="bt-lots" type="number" min="1" max="100" step="1" value="1" oninput="onSlip()" onchange="getLots();onSlip()" style="width:80px" title="P&amp;L, slippage and capital scale with lots"></div>
-    <div><label for="bt-cap">Approx. Margin Utilized</label><input id="bt-cap" type="text" readonly value="—" style="width:150px;background:var(--surface3);cursor:default;font-weight:600" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"></div>
+    <div><label for="bt-cap">Approx. Margin Utilized</label><input id="bt-cap" type="text" readonly value="—" style="width:230px;max-width:100%;background:var(--surface3);cursor:default;font-weight:600" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"></div>
     <div class="bt-note" id="bt-range">—</div>
   </div>
 
@@ -6618,10 +6624,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     <div class="an-grid">
-      <div class="an-box"><div class="an-ttl"><span>📅 Year Scorecard</span><span class="an-legend">Ring = win rate</span></div><div id="bt-year"></div></div>
-      <div class="an-box"><div class="an-ttl"><span>⚔️ CE vs PE</span></div><div id="bt-side"></div></div>
+      <div class="an-box"><div class="an-ttl"><span>📅 Year</span><span class="an-legend">Hit / Miss trades · Profit / Loss ₹</span></div><div id="bt-year"></div></div>
+      <div class="an-box"><div class="an-ttl"><span>🗓️ Day Of Week</span><span class="an-legend">Hit / Miss trades · Net ₹</span></div><div id="bt-dow"></div></div>
     </div>
-    <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>🗓️ Weekday Edge</span><span class="an-legend">Net P&amp;L · win %</span></div><div id="bt-dow"></div></div>
+    <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>⚔️ CE vs PE</span></div><div id="bt-side"></div></div>
     <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>🏆 Strategy Leaderboard</span><span class="an-legend">Ranked by net P&amp;L</span></div><div id="bt-sg"></div></div>
 
     <div class="mtable-wrap">
