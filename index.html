@@ -1374,6 +1374,25 @@ body{padding-bottom:48px}
 .qm-net{font-family:var(--mono);font-weight:600;font-size:.88em;text-align:right;white-space:nowrap}
 @media(max-width:600px){.qm-row{grid-template-columns:72px minmax(0,1fr) 76px;gap:8px}.qm-row.y{grid-template-columns:40px minmax(0,1fr);row-gap:6px}.qm-row.y .qm-bar.pl{grid-column:2}.qm-net{font-size:.78em}.qm-k{font-size:.82em}}
 .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cmp-go{border:1px solid var(--accent);background:rgba(2,132,199,.08);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:.8em;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap}.cmp-go:hover{background:var(--accent);color:#fff}
+.cmp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.cmp-c{border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-top:3px solid var(--k)}
+.cmp-c h4{margin:0 0 2px;font-size:.92em;color:var(--k)}.cmp-c .s{font-size:.72em;color:var(--muted)}
+.cmp-c dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px 10px;margin:10px 0 0}.cmp-c dt{font-size:.66em;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.cmp-c dd{margin:0;font-weight:700;font-size:.9em;white-space:nowrap}
+.cmp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.cmp-tabs button{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 13px;font-size:.78em;cursor:pointer;color:var(--text);font-family:var(--font)}.cmp-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cmp-tw{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.cmp-t{width:100%;border-collapse:collapse;font-size:.8em;white-space:nowrap}.cmp-t th,.cmp-t td{padding:8px 10px;border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);text-align:right}
+.cmp-t th{background:var(--surface2);font-size:.86em;color:var(--muted2);font-weight:600;cursor:pointer;user-select:none}.cmp-t th.on{color:var(--accent)}
+.cmp-t th:first-child,.cmp-t td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;font-weight:600}.cmp-t th:first-child{background:var(--surface2)}
+.cmp-t td.best{background:rgba(16,185,129,.13);color:#047857;font-weight:700}
+.cmp-t .tg{display:inline-block;font-size:.72em;padding:1px 6px;border-radius:8px;margin-left:5px;font-weight:600}
+.cmp-h{margin-top:16px;border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.cmp-h .hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:10px}.cmp-h select{width:100%;padding:7px 8px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:.82em;background:var(--surface);color:var(--text)}
+.cmp-h .vs{font-weight:800;color:var(--muted2);font-size:.8em}
+.cmp-r{display:grid;grid-template-columns:1fr 130px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border2);font-size:.82em}.cmp-r:last-child{border:0}
+.cmp-r .m{text-align:center;color:var(--muted);font-size:.86em}.cmp-r .a{text-align:right}.cmp-r .w{color:#047857;font-weight:700}.cmp-r .w:after{content:' ✓'}
+.cmp-sum{margin-top:8px;text-align:center;font-size:.82em;font-weight:600}
+@media(max-width:700px){.cmp-c dl{grid-template-columns:1fr 1fr}.cmp-t th:first-child,.cmp-t td:first-child{max-width:118px;white-space:normal;font-size:.95em}.cmp-t .tg{display:none}.cmp-t th,.cmp-t td{padding:7px 8px}.cmp-g{grid-template-columns:1fr}.cmp-r{grid-template-columns:1fr 92px 1fr}.cmp-h .hd{grid-template-columns:1fr}.cmp-h .vs{text-align:center}}
 .an-box{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px}
 .an-ttl{font-size:0.8em;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted2);font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .an-legend{display:flex;gap:10px;font-size:0.85em;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
@@ -7544,8 +7563,49 @@ function renderAnalytics(months) {
     return '<tr><td class="rk ' + (i < 3 ? 'g' + (i + 1) : '') + '">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1)) + '</td><td class="nm">' + esc(n) + ' <span class="pill" style="font-size:0.66em;padding:1px 6px;background:' + (typeOf(n) === 'sell' ? 'rgba(124,58,237,0.1);color:var(--purple)' : typeOf(n) === 'weekly' ? 'rgba(217,119,6,0.12);color:#b45309' : 'rgba(2,132,199,0.1);color:var(--accent)') + '">' + (typeOf(n) === 'sell' ? 'SELL' : typeOf(n) === 'weekly' ? 'WEEKLY BUY' : 'BUY') + '</span><div class="muted">' + a.t + ' trades · ₹' + ((cfgOf(n).capital * LOTS) / 1000) + 'K capital</div></td><td class="sp">' + spark(a.eq) + '</td>' +
       '<td class="num"><div class="muted">Win</div>' + (a.w / a.t * 100).toFixed(1) + '%</td><td class="num"><div class="muted">PF</div>' + pfOf(a) + '</td><td class="num" style="color:' + clr(a.net) + '"><div class="muted">Net</div><strong>' + fr(a.net) + '</strong></td><td class="num"><div class="muted">Return</div>' + (a.net / (cfgOf(n).capital * LOTS) * 100).toFixed(0) + '%</td></tr>';
   }).join('') + '</tbody></table>';
+  renderCmp();
 }
 
+
+/* ── Compare strategies ── */
+function goCmp() { showPage('backtest'); setTimeout(() => { const b = I('bt-cmp-box'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
+let CMP = { tab: 'all', sort: 'ry', dir: -1, a: '', b: '' };
+function cmpStats(names) {
+  const slip = getSlip(), per = +I('bt-period').value, from = per ? isoMinusDays(istToday(), per) : '';
+  const rows = BT.filter(r => names.includes(r.strategy) && (!from || r.date >= from));
+  if (!rows.length) return null;
+  let cum = 0, pk = 0, dd = 0; const dm = new Map(), mo = {};
+  rows.forEach(r => { const L = LOTS, gp = r.pnl * L, tv = r.tv * L, tm = TYPE_CFG[typeOf(r.strategy)].slipMax, cap1 = tv * tm / 100, sc = slipRs() ? (tv ? Math.min(slip * L, cap1) : slip * L) : tv * Math.min(slip, tm) / 100, n = gp - sc;
+    cum += n; pk = Math.max(pk, cum); dd = Math.max(dd, pk - cum); const k = r.date + '|' + r.strategy; dm.set(k, (dm.get(k) || 0) + n); const m = r.date.slice(0, 7); mo[m] = (mo[m] || 0) + n; });
+  let w = 0, sw = 0, sl = 0; dm.forEach(v => { if (v > 0) { w++; sw += v; } else sl += v; });
+  const t = dm.size, mv = Object.values(mo), cap = capOf(names) * LOTS, d0 = rows[0].date, d1 = rows[rows.length - 1].date;
+  const yrs = Math.max(30, (new Date(d1) - new Date(d0)) / 864e5) / 365.25;
+  return { net: cum, t, wr: w / t * 100, avg: cum / t, dd, cap, ddp: cap ? dd / cap * 100 : 0, ry: cap ? cum / cap / yrs * 100 : 0, rdd: dd ? cum / dd : 0, pf: sl ? sw / -sl : 99, pm: mv.filter(v => v > 0).length, tm: mv.length, bm: Math.max(...mv), wm: Math.min(...mv), d0 };
+}
+function renderCmp() {
+  const all = [...new Set(BT.map(r => r.strategy))], fmtP = v => v.toFixed(1) + '%';
+  const TG = { buy: ['Option Buying', '#0284c7'], sell: ['Option Selling', '#7c3aed'], weekly: ['Weekly Buying', '#b45309'] };
+  const grp = Object.keys(TG).map(k => { const ns = all.filter(n => typeOf(n) === k), s = ns.length ? cmpStats(ns) : null; if (!s) return '';
+    return '<div class="cmp-c" style="--k:' + TG[k][1] + '"><h4>' + TG[k][0] + ' · All ' + ns.length + '</h4><div class="s">Approx. margin ₹' + s.cap.toLocaleString('en-IN') + '</div><dl>' +
+      [['Net P&amp;L', '<span style="color:' + clr(s.net) + '">' + fr(s.net) + '</span>'], ['Return / Yr', fmtP(s.ry)], ['Win %', fmtP(s.wr)], ['Max DD', '<span style="color:var(--red)">' + fr(-s.dd) + '</span>'], ['Profit Factor', s.pf.toFixed(2)], ['Profit Months', s.pm + '/' + s.tm]].map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl></div>'; }).join('');
+  const st = all.map(n => ({ n, ty: typeOf(n), s: cmpStats([n]) })).filter(x => x.s);
+  const COL = [['cap', 'Margin', 0, v => '₹' + v.toLocaleString('en-IN')], ['net', 'Net P&amp;L', 1, fr], ['ry', 'Return / Yr', 1, fmtP], ['wr', 'Win %', 1, fmtP], ['t', 'Trades', 0, v => v], ['avg', 'Avg / Trade', 1, fr], ['dd', 'Max DD', -1, v => fr(-v)], ['ddp', 'DD % Margin', -1, fmtP], ['rdd', 'Return / DD', 1, v => v.toFixed(2)], ['pf', 'Profit Factor', 1, v => v.toFixed(2)], ['pm', 'Profit Months', 0, (v, s) => v + '/' + s.tm], ['bm', 'Best Month', 1, fr], ['wm', 'Worst Month', 1, fr], ['d0', 'Data From', 0, fmtDay]];
+  const list = st.filter(x => CMP.tab === 'all' || x.ty === CMP.tab).sort((x, z) => { const a = x.s[CMP.sort], b = z.s[CMP.sort]; return (a > b ? 1 : a < b ? -1 : 0) * CMP.dir; });
+  const best = {}; COL.forEach(c => { if (c[2] && list.length > 1) best[c[0]] = (c[2] > 0 ? Math.max : Math.min)(...list.map(x => x.s[c[0]])); });
+  const tabs = [['all', 'All'], ['buy', 'Option Buying'], ['sell', 'Option Selling'], ['weekly', 'Weekly']].filter(t => t[0] === 'all' || st.some(x => x.ty === t[0]));
+  let h = '<div class="cmp-g">' + grp + '</div><div class="cmp-tabs">' + tabs.map(t => '<button class="' + (CMP.tab === t[0] ? 'on' : '') + '" onclick="CMP.tab=\'' + t[0] + '\';renderCmp()">' + t[1] + '</button>').join('') + '</div>';
+  h += '<div class="cmp-tw"><table class="cmp-t"><thead><tr><th>Strategy</th>' + COL.map(c => '<th class="' + (CMP.sort === c[0] ? 'on' : '') + '" onclick="CMP.dir=CMP.sort===\'' + c[0] + '\'?-CMP.dir:-1;CMP.sort=\'' + c[0] + '\';renderCmp()">' + c[1] + (CMP.sort === c[0] ? (CMP.dir < 0 ? ' ▾' : ' ▴') : '') + '</th>').join('') + '</tr></thead><tbody>' +
+    list.map(x => '<tr><td>' + esc(x.n) + '<span class="tg" style="background:' + TG[x.ty][1] + '1a;color:' + TG[x.ty][1] + '">' + (x.ty === 'sell' ? 'Sell' : x.ty === 'weekly' ? 'Weekly' : 'Buy') + '</span></td>' + COL.map(c => { const v = x.s[c[0]]; return '<td class="' + (best[c[0]] === v ? 'best' : '') + '"' + (/net|avg|bm|wm/.test(c[0]) ? ' style="color:' + clr(v) + '"' : '') + '>' + c[3](v, x.s) + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>';
+  const ns = st.map(x => x.n); if (!ns.includes(CMP.a)) CMP.a = (st.find(x => x.ty === 'buy') || st[0]).n; if (!ns.includes(CMP.b) || CMP.b === CMP.a) CMP.b = (st.find(x => x.ty === 'sell' && x.n !== CMP.a) || st.find(x => x.n !== CMP.a) || st[0]).n;
+  const A = st.find(x => x.n === CMP.a).s, B = st.find(x => x.n === CMP.b).s, opt = v => ns.map(n => '<option' + (n === v ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
+  let wa = 0, wb = 0;
+  const rws = COL.filter(c => c[2]).map(c => { const a = A[c[0]], b = B[c[0]], aw = c[2] > 0 ? a > b : a < b, bw = c[2] > 0 ? b > a : b < a; wa += aw; wb += bw; return '<div class="cmp-r"><span class="a' + (aw ? ' w' : '') + '">' + c[3](a, A) + '</span><span class="m">' + c[1] + '</span><span class="' + (bw ? 'w' : '') + '">' + c[3](b, B) + '</span></div>'; }).join('');
+  h += '<div class="cmp-h"><div class="hd"><select onchange="CMP.a=this.value;renderCmp()">' + opt(CMP.a) + '</select><span class="vs">VS</span><select onchange="CMP.b=this.value;renderCmp()">' + opt(CMP.b) + '</select></div>' +
+    '<div class="cmp-r" style="font-weight:600"><span class="a">₹' + A.cap.toLocaleString('en-IN') + '</span><span class="m">Approx. Margin</span><span>₹' + B.cap.toLocaleString('en-IN') + '</span></div>' + rws +
+    '<div class="cmp-sum">' + (wa === wb ? 'Even · ' + wa + ' each' : esc(wa > wb ? CMP.a : CMP.b) + ' leads in ' + Math.max(wa, wb) + ' of ' + (COL.filter(c => c[2]).length) + ' metrics') + '</div></div>';
+  h += '<div style="font-size:.72em;color:var(--muted);margin-top:8px">Hypothetical backtest for education only · not a recommendation · Return / Yr = Net ÷ Margin ÷ years in window.</div>';
+  I('bt-cmp').innerHTML = h;
+}
 /* drawdown of a trade list → { dd, days } (days = peak → recovery, or → last trade) */
 function ddOf(list) {
   let c = 0, pk = 0, pkD = list.length ? list[0].r.date : '', dd = 0, sD = '', eI = -1, pv = 0;
@@ -8066,7 +8126,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="page-section" id="page-strategies">
 <div class="perf-wrap">
   <div class="hub-head"><div class="section-title">Strategy Hub</div><span class="section-label">Margin &amp; Deployment Guide</span></div>
-  <p class="section-sub hub-sub">Approx. margin utilized, premium range, segment and Quantman credits for each strategy — per lot.</p>
+  <p class="section-sub hub-sub">Approx. margin utilized, premium range, segment and Quantman credits for each strategy — per lot. <button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button></p>
   <div class="sr-kpis">
     <div class="sr-kg buy"><div class="sr-kg-h">📈 Option Buying · Plans <span>small margin · limited loss</span></div><div class="sr-kg-row">
     <div class="sr-kpi buy"><small>🎯 Basic Plan · 4 strategies</small><b>≈ ₹30,000</b><span>4 Quantman credits · ⭐ Best for beginners</span></div>
@@ -8183,7 +8243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   <button class="bth-show" id="bth-show" onclick="btGuide(1)">❔ How to use the backtest</button>
   <div class="bt-controls">
-    <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings<span class="bt-upd" title="All strategies backtested again with their latest rules as of this date">🔄 Latest strategy update: 31 Oct 2026 · Backtest adjusted to latest rules</span></span><span class="bt-head-m" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker">Approx. Margin Utilized <b id="bt-cap">—</b><small id="bt-capnote" class="bt-capnote"></small></span></div>
+    <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings<span class="bt-upd" title="All strategies backtested again with their latest rules as of this date">🔄 Latest strategy update: 31 Oct 2026 · Backtest adjusted to latest rules</span><button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button></span><span class="bt-head-m" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker">Approx. Margin Utilized <b id="bt-cap">—</b><small id="bt-capnote" class="bt-capnote"></small></span></div>
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
     <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="all">All Categories</option><option value="buy">Option Buying</option><option value="sell">Option Selling</option><option value="weekly">Weekly Option Buying</option><optgroup label="Plans"><option value="plan:basic" selected>🎯 Basic Plan · 4 strategies · ⭐ Recommended</option><option value="plan:pro">🚀 Pro Plan · 6 strategies</option><option value="plan:max">⚡ Max Plan · 9 strategies</option></optgroup></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
@@ -8239,6 +8299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>⚔️ CE vs PE</span></div><div id="bt-side"></div></div>
     <div class="an-box" style="margin-bottom:16px"><div class="an-ttl"><span>🏆 Strategy Leaderboard</span><span class="an-legend">Ranked by net P&amp;L</span></div><div id="bt-sg"></div></div>
+    <div class="an-box" id="bt-cmp-box" style="margin-bottom:16px;scroll-margin-top:150px"><div class="an-ttl"><span>⚖️ Compare Strategies</span><span class="an-legend">Same period, slippage &amp; lots · Tap a column to sort</span></div><div id="bt-cmp"></div></div>
 
     <div class="mtable-wrap">
       <div class="mtable-hdr"><span class="mtable-title">Transaction Details</span>
