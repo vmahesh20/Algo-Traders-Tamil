@@ -1086,6 +1086,7 @@ body{padding-bottom:48px}
     <li><a href="#" id="nav-backtest" onclick="showPage('backtest');closeNav();return false">📈 Backtest</a></li>
     <li><a href="#" id="nav-booster" onclick="showPage('booster');closeNav();return false">🛠️ Tools</a></li>
     <li><a href="#" id="nav-strategies" onclick="showPage('strategies');closeNav();return false">🧩 Strategy Hub</a></li>
+    <li><a href="#" id="nav-course" onclick="showPage('course');closeNav();return false">🎓 Course</a></li>
     <li><a href="#" id="nav-plans" onclick="showPage('plans');closeNav();return false">📊 Indicators</a></li>
     <li><a href="#" id="nav-testimonials" onclick="showPage('testimonials');closeNav();return false">⭐ Reviews</a></li>
     <li><a href="#" id="nav-faq" onclick="showPage('faq');closeNav();return false">❓ FAQ</a></li>
@@ -1374,6 +1375,28 @@ body{padding-bottom:48px}
 .qm-net{font-family:var(--mono);font-weight:600;font-size:.88em;text-align:right;white-space:nowrap}
 @media(max-width:600px){.qm-row{grid-template-columns:72px minmax(0,1fr) 76px;gap:8px}.qm-row.y{grid-template-columns:40px minmax(0,1fr);row-gap:6px}.qm-row.y .qm-bar.pl{grid-column:2}.qm-net{font-size:.78em}.qm-k{font-size:.82em}}
 .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ── Course page ── */
+.cr-hero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.cr-hero .section-title{margin:0}.cr-hero .section-label{margin:0;padding:3px 10px;border-radius:999px;background:rgba(2,132,199,.08)}
+.cr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 22px}
+.cr-step{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px}.cr-step b{display:flex;align-items:center;gap:8px;font-size:.92em;margin-bottom:4px}.cr-step b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8em}.cr-step p{margin:0;font-size:.8em;color:var(--muted);line-height:1.5}
+.cr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.cr-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--k);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;position:relative}
+.cr-card.hot{box-shadow:0 6px 22px rgba(2,132,199,.16);border-color:var(--k)}
+.cr-tag{position:absolute;top:-12px;right:14px;background:var(--k);color:#fff;font-size:.68em;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
+.cr-card h3{margin:0;font-size:1.02em;color:var(--k)}.cr-card .who{font-size:.76em;color:var(--muted);margin:2px 0 10px}
+.cr-price{font-family:'Playfair Display',Georgia,serif;font-size:1.9em;font-weight:700;color:var(--text);line-height:1.1}.cr-price small{font-family:var(--font);font-size:.4em;color:var(--muted);font-weight:500;margin-left:4px}
+.cr-save{font-size:.74em;color:#047857;font-weight:600;min-height:1.2em;margin:2px 0 8px}
+.cr-meta{font-size:.76em;color:var(--muted2);background:var(--surface2);border-radius:8px;padding:6px 9px;margin-bottom:10px}
+.cr-card ul{list-style:none;padding:0;margin:0 0 12px;font-size:.8em;line-height:1.55}.cr-card ul li:before{content:'✓ ';color:var(--k);font-weight:700}
+.cr-card .st{font-size:.7em;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600;margin:4px 0 4px}
+.cr-btn{margin-top:auto;display:block;text-align:center;background:var(--k);color:#fff;border-radius:9px;padding:10px;font-weight:600;font-size:.86em;text-decoration:none}
+.cr-btn:hover{filter:brightness(1.08)}
+.cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
+.cr-inc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:.82em}
+.cr-note{margin-top:16px;font-size:.76em;color:var(--muted);background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25);border-radius:10px;padding:10px 14px;line-height:1.55}
+@media(max-width:1000px){.cr-grid,.cr-steps{grid-template-columns:repeat(2,1fr)}.cr-inc div{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cr-grid,.cr-steps,.cr-inc div{grid-template-columns:1fr}.cr-card.hot{order:-1}}
 .cmp-go{border:1px solid var(--accent);background:rgba(2,132,199,.08);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:.8em;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap}.cmp-go:hover{background:var(--accent);color:#fff}
 .cmp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
 .cmp-c{border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-top:3px solid var(--k)}
@@ -7567,6 +7590,29 @@ function renderAnalytics(months) {
 }
 
 
+
+/* ── Course page ── */
+const COURSES = [
+  { id: 'basic', k: '#0284c7', name: 'Basic Course', who: 'Option Buying · Best for beginners', price: 4999, list: PLANS.basic },
+  { id: 'adv', k: '#0891b2', name: 'Advanced Option Buying', who: 'After Basic · Bank Nifty & multi-leg', price: 6999, list: ['BankNifty CE', 'BankNifty PE', 'Nifty PE 2.0 - Loki', 'Sensex CE & PE - Thanos', 'Nifty Combo'] },
+  { id: 'sell', k: '#7c3aed', name: 'Option Selling Course', who: 'Hedged selling · Higher margin', price: 9999, list: ['Nifty Selling', 'BankNifty Selling', 'Sensex Selling', 'Nifty Hedging 60K', 'Nifty Hedging 1.2L', 'Nifty Trend Based'] },
+];
+COURSES.push({ id: 'all', k: '#059669', name: 'Complete Course', who: 'All buying + selling strategies', price: 17999, hot: 1, list: COURSES.flatMap(c => c.list) });
+function renderCourse() {
+  const g = I('cr-grid'); if (!g) return;
+  const full = COURSES.slice(0, 3).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
+  g.innerHTML = COURSES.map(c => {
+    const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' (' + inr(c.price) + ').');
+    const sl = c.id === 'all' ? '<li>Basic + Advanced Buying + Selling</li><li>All ' + c.list.length + ' strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
+    return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.hot ? '<span class="cr-tag">BEST VALUE</span>' : '') +
+      '<h3>' + c.name + '</h3><div class="who">' + c.who + '</div>' +
+      '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
+      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs buying separately' : '') + '</div>' +
+      '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
+      '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
+      '<a class="cr-btn" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
+  }).join('');
+}
 /* ── Compare strategies ── */
 function goCmp() { showPage('backtest'); setTimeout(() => { const b = I('bt-cmp-box'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
 let CMP = { tab: 'all', sort: 'ry', dir: -1, a: '', b: '' };
@@ -7949,7 +7995,8 @@ const PAGE_HASHES = {
   'contact': '#contact',
   'backtest': '#backtest',
   'strategies': '#strategies',
-  'booster': '#tools'
+  'booster': '#tools',
+  'course': '#course'
 };
 const HASH_PAGES = {
   '#performance': 'performance',
@@ -7962,7 +8009,8 @@ const HASH_PAGES = {
   '#backtest': 'backtest',
   '#strategies': 'strategies',
   '#booster': 'booster',
-  '#tools': 'booster'
+  '#tools': 'booster',
+  '#course': 'course'
 };
 
 function showPage(id) {
@@ -7973,6 +8021,7 @@ function showPage(id) {
   const nav = document.getElementById('nav-' + id);
   if (nav) nav.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'course') renderCourse();
   if (id === 'booster' && typeof loadBooster === 'function') loadBooster();
   if (id === 'backtest' && typeof renderBacktest === 'function' && BT.length) setTimeout(renderBacktest, 50);
   // Update URL hash without triggering scroll
@@ -8313,6 +8362,28 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 </div><!-- /page-backtest -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: COURSE
+══════════════════════════════════════════════════ -->
+<div class="page-section" id="page-course">
+<div class="perf-wrap">
+  <div class="cr-hero"><div class="section-title">Algo Strategy Course</div><span class="section-label">Learn · Build · Deploy</span></div>
+  <p class="section-sub" style="margin-top:6px">Every strategy fully disclosed — entry, exit, stop-loss and re-entry rules — taught step by step in Tamil, so you can build, test and run it yourself.</p>
+  <div class="cr-steps">
+    <div class="cr-step"><b><i>1</i>Full strategy logic</b><p>Every rule explained — why it enters, where it exits, how risk is controlled. Nothing hidden.</p></div>
+    <div class="cr-step"><b><i>2</i>Build it yourself</b><p>Create each strategy on Quantman from scratch, screen by screen. No coding needed.</p></div>
+    <div class="cr-step"><b><i>3</i>Deploy safely</b><p>Lots, max loss, stop-loss, timing and broker setup — run it in your own account.</p></div>
+    <div class="cr-step"><b><i>4</i>Backtest &amp; review</b><p>Test it yourself, read the results, and adjust rules on your own.</p></div>
+  </div>
+  <div class="cr-grid" id="cr-grid"></div>
+  <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
+    <span>🎥 Tamil video lessons</span><span>♾️ Lifetime access to recordings</span><span>🧱 Step-by-step Quantman build</span>
+    <span>🛠️ Live deployment session</span><span>🔄 Rule updates for 12 months</span><span>💬 WhatsApp doubt support</span>
+  </div></div>
+  <div class="cr-note">📘 <b>Education only.</b> You learn the rules and run the strategies yourself, in your own account. We do not give buy/sell tips, manage accounts or promise any returns. Not SEBI registered. Options trading carries substantial risk of loss — practise with 1 lot first. Margin shown is approximate, per lot, and varies with premium and broker.</div>
+</div>
+</div>
 
 <!-- ══════════════════════════════════════════════════
      PAGE: PLANS
