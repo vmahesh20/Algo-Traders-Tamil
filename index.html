@@ -1380,7 +1380,7 @@ body{padding-bottom:48px}
 .cr-hero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.cr-hero .section-title{margin:0}.cr-hero .section-label{margin:0;padding:3px 10px;border-radius:999px;background:rgba(2,132,199,.08)}
 .cr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 22px}
 .cr-step{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px}.cr-step b{display:flex;align-items:center;gap:8px;font-size:.92em;margin-bottom:4px}.cr-step b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8em}.cr-step p{margin:0;font-size:.8em;color:var(--muted);line-height:1.5}
-.cr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:stretch}
 .cr-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--k);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;position:relative}
 .cr-card.hot{box-shadow:0 6px 22px rgba(2,132,199,.16);border-color:var(--k)}
 .cr-tag{position:absolute;top:-12px;right:14px;background:var(--k);color:#fff;font-size:.68em;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
@@ -11134,21 +11134,23 @@ function renderPlanBT() {
 
 /* ── Course page ── */
 const COURSES = [
-  { id: 'basic', k: '#0284c7', name: 'Basic Course', who: 'Basic plan · Option Buying · Best for beginners', price: 4999, list: PLANS.basic },
-  { id: 'adv', k: '#0891b2', name: 'Advanced Option Buying', who: 'After Basic · Premium & Pro plan strategies', price: 6999, list: [...new Set([...PLANS.premium, ...PLANS.pro])].filter(n => !PLANS.basic.includes(n)) },
-  { id: 'sell', k: '#7c3aed', name: 'Option Selling Course', who: 'Pro Max - Selling plan · Hedged selling · Higher margin', price: 9999, list: PLANS.promax },
+  { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Basic plan · Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
+  { id: 'premium', k: '#0891b2', name: 'Premium', who: 'Premium plan · Option Buying', price: 7999, list: PLANS.premium },
+  { id: 'pro', k: '#ea580c', name: 'Pro Plan', who: 'Pro plan · Option Buying', price: 7999, list: PLANS.pro },
+  { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Pro Max - Selling plan · Hedged selling · Higher margin', price: 9999, list: PLANS.promax },
 ];
-COURSES.push({ id: 'all', k: '#059669', name: 'Complete Course', who: 'All buying + selling strategies', price: 17999, hot: 1, list: [...new Set(COURSES.flatMap(c => c.list))] });
+const CR_BUY = ['basic', 'premium', 'pro'];
+COURSES.push({ id: 'all', k: '#059669', name: 'Complete Option Buying Package', who: 'All Basic, Premium and Pro strategies · Option Buying', price: 14999, hot: 1, list: [...new Set([...PLANS.basic, ...PLANS.premium, ...PLANS.pro])] });
 function renderCourse() {
   const g = I('cr-grid'); if (!g) return;
-  const full = COURSES.slice(0, 3).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
+  const full = COURSES.filter(c => CR_BUY.includes(c.id)).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
   g.innerHTML = COURSES.map(c => {
     const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' (' + inr(c.price) + ').');
-    const sl = c.id === 'all' ? '<li>Basic + Advanced Buying + Selling</li><li>All ' + c.list.length + ' strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
+    const sl = c.id === 'all' ? '<li>Basic + Premium + Pro</li><li>All ' + c.list.length + ' buying strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
     return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.hot ? '<span class="cr-tag">BEST VALUE</span>' : '') +
       '<h3>' + c.name + '</h3><div class="who">' + c.who + '</div>' +
       '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
-      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs buying separately' : '') + '</div>' +
+      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Basic + Premium + Pro' : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
       '<a class="cr-btn" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
