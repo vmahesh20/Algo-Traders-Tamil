@@ -1390,8 +1390,9 @@ body{padding-bottom:48px}
 .cr-meta{font-size:.76em;color:var(--muted2);background:var(--surface2);border-radius:8px;padding:6px 9px;margin-bottom:10px}
 .cr-card ul{list-style:none;padding:0;margin:0 0 12px;font-size:.8em;line-height:1.55}.cr-card ul li:before{content:'✓ ';color:var(--k);font-weight:700}
 .cr-card .st{font-size:.7em;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600;margin:4px 0 4px}
-.cr-btn{margin-top:auto;display:block;text-align:center;background:var(--k);color:#fff;border-radius:9px;padding:10px;font-weight:600;font-size:.86em;text-decoration:none}
+.cr-btn{margin-top:auto;display:block;width:100%;border:0;cursor:pointer;font-family:inherit;text-align:center;background:var(--k);color:#fff;border-radius:9px;padding:10px;font-weight:600;font-size:.86em;text-decoration:none}
 .cr-btn:hover{filter:brightness(1.08)}
+.cr-wa{display:block;text-align:center;margin-top:8px;font-size:.78em;color:var(--muted2);text-decoration:underline}
 .cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
 .cr-inc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:.82em}
 .cr-note{margin-top:16px;font-size:.76em;color:var(--muted);background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25);border-radius:10px;padding:10px 14px;line-height:1.55}
@@ -11153,9 +11154,11 @@ function renderCourse() {
       '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Basic + Premium + Pro' : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
-      '<a class="cr-btn" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
+      '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
+      '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
   }).join('');
 }
+function crPay(id) { const c = COURSES.find(x => x.id === id); if (c) openModal(c.name, '₹' + c.price.toLocaleString('en-IN') + ' one-time'); }
 /* ── Compare strategies ── */
 function goCmp() { showPage('backtest'); setTimeout(() => { const b = I('bt-cmp-box'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
 let CMP = { tab: 'all', sort: 'ry', dir: -1, a: '', b: '' };
@@ -11607,6 +11610,7 @@ function openModal(plan, price, desc) {
   document.getElementById('ms2-plan').textContent = plan;
   document.getElementById('ms2-price').textContent = '₹' + _mAmt.toLocaleString('en-IN');
   document.getElementById('mupi-amt').textContent = '₹' + _mAmt.toLocaleString('en-IN');
+  document.getElementById('mupi-amt2').textContent = '₹' + _mAmt.toLocaleString('en-IN');
   // sync the plan selector dropdown
   const sel = document.getElementById('mPlanSelect');
   for (let opt of sel.options) { if (opt.value.startsWith(plan + '|')) { opt.selected = true; break; } }
@@ -11635,6 +11639,7 @@ function mGoStep2() {
   document.getElementById('ms2-plan').textContent = _mPlan;
   document.getElementById('ms2-price').textContent = '₹' + _mAmt.toLocaleString('en-IN');
   document.getElementById('mupi-amt').textContent = '₹' + _mAmt.toLocaleString('en-IN');
+  document.getElementById('mupi-amt2').textContent = '₹' + _mAmt.toLocaleString('en-IN');
   showMStep(2);
   selUpiTab('qr');
 }
@@ -12647,10 +12652,19 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="mfield" style="margin-bottom:14px">
         <label>Select Plan</label>
         <select id="mPlanSelect" onchange="mUpdatePlan(this)" style="width:100%;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font);font-size:0.88em;outline:none;transition:.2s;font-weight:500;cursor:pointer">
+          <optgroup label="Courses (one-time)">
+          <option value="Basic|3999|₹3,999 one-time">Basic — ₹3,999 one-time</option>
+          <option value="Premium|7999|₹7,999 one-time">Premium — ₹7,999 one-time</option>
+          <option value="Pro Plan|7999|₹7,999 one-time">Pro Plan — ₹7,999 one-time</option>
+          <option value="Pro Max Selling|9999|₹9,999 one-time">Pro Max Selling — ₹9,999 one-time</option>
+          <option value="Complete Option Buying Package|14999|₹14,999 one-time">Complete Option Buying Package — ₹14,999 one-time</option>
+          </optgroup>
+          <optgroup label="Yearly plans">
           <option value="Trader Plan|4999|₹4,999/year">Trader Plan — ₹4,999/year</option>
           <option value="Advanced Trader|6999|₹6,999/year" selected>Advanced Trader — ₹6,999/year</option>
           <option value="Premium Seller|11999|₹11,999/year">Premium Seller — ₹11,999/year</option>
           <option value="Pro Seller|11999|₹11,999/year">Pro Seller — ₹11,999/year</option>
+          </optgroup>
         </select>
       </div>
       <div class="modal-plan-pill">
