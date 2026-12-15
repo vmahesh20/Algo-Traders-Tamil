@@ -1392,6 +1392,9 @@ body{padding-bottom:48px}
 .cr-card .st{font-size:.7em;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600;margin:4px 0 4px}
 .cr-btn{margin-top:auto;display:block;width:100%;border:0;cursor:pointer;font-family:inherit;text-align:center;background:var(--k);color:#fff;border-radius:9px;padding:10px;font-weight:600;font-size:.86em;text-decoration:none}
 .cr-btn:hover{filter:brightness(1.08)}
+.cr-free{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,rgba(180,83,9,0.12),rgba(5,150,105,0.08));border:1px solid rgba(180,83,9,0.35);font-size:.95em;color:var(--text)}
+.cr-free b{color:#b45309}
+.cr-gift{margin:2px 0 10px;padding:7px 10px;border-radius:8px;background:rgba(180,83,9,0.09);color:#b45309;font-size:.8em;font-weight:600}
 .cr-wa{display:block;text-align:center;margin-top:8px;font-size:.78em;color:var(--muted2);text-decoration:underline}
 .cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
 .cr-inc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:.82em}
@@ -1584,6 +1587,12 @@ body{padding-bottom:48px}
     <div class="ab-txt"><span class="ab-pill">FREE ACCESS</span><strong>1 Month FREE access with a new Alice Blue account</strong><span class="ab-desc">Open your account using our referral link and get 1-month FREE access to all Algo Traders Tamil strategies and indicators.</span>
       <div class="ab-brokers"><b>✅ Alice Blue</b><i>Dhan · Zerodha · Upstox — coming soon</i></div></div>
     <a class="ab-btn" href="https://ekyc.aliceblueonline.com/?source=NDEL2080" target="_blank" rel="noopener">Open Free Account ↗</a>
+  </div>
+
+  <div class="ab-free ">
+    <div class="ab-gift">🎁</div>
+    <div class="ab-txt"><span class="ab-pill">FREE WITH ANY PLAN</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy any plan and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
+    <a class="ab-btn" href="#course" onclick="showPage('course');return false">View Plans ↗</a>
   </div>
 
   <div class="td-cta">
@@ -6953,9 +6962,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-02,Nifty CE Pro 11,CE,65,255.6,389.55,8706.75,buy,15000
 2025-01-02,Nifty CE Pro 4,CE,65,255.6,389.55,8706.75,buy,15000
 2025-01-03,BankNifty PE,PE,30,703.6,673.9,-891.0,buy,25000
+2025-01-03,Nifty Hedging 60K,CE+PE,65,431.65,453.85,-1677.0,sell,75000
 2025-01-03,Nifty Weekly,PE,65,213.5,183.5,-1950.0,weekly,15000
 2025-01-03,Sensex Weekly,PE,20,347.2,257.2,-1800.0,weekly,15000
-2025-01-03,Nifty Hedging 60K,CE+PE,65,431.65,453.85,-1677.0,sell,75000
 2025-01-06,BankNifty PE,PE,30,705.3,650.3,-1650.0,buy,25000
 2025-01-06,Nifty PE,PE,65,248.9,218.9,-1950.0,buy,15000
 2025-01-06,Nifty Selling,CE+PE,65,196.75,268.9,-4689.75,sell,265000
@@ -6982,8 +6991,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-09,Nifty PE 2.0 - Loki,PE,65,238.75,243.75,325.0,buy,15000
 2025-01-10,BankNifty PE,PE,30,702.35,747.45,1353.0,buy,25000
 2025-01-10,Sensex CE & PE - Thanos,PE,20,693.25,724.95,634.0,buy,15000
-2025-01-10,Nifty Weekly,PE,65,194.9,262.9,4420.0,weekly,15000
-2025-01-10,Sensex Weekly,PE,20,512.15,560.15,960.0,weekly,15000
 2025-01-10,Nifty PE,PE,65,258.25,311.65,3471.0,buy,15000
 2025-01-10,BankNifty Selling,CE+PE,30,1652.15,1406.0,7384.5,sell,265000
 2025-01-10,Sensex Selling,CE,20,534.5,492.65,821.0,sell,75000
@@ -6992,6 +6999,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-10,Nifty Combo,PE,65,258.25,284.1,1680.25,buy,15000
 2025-01-10,Nifty PE Pro 1,PE,65,258.25,284.1,1680.25,buy,15000
 2025-01-10,Nifty PE 2.0 - Loki,PE,65,258.25,318.6,3922.75,buy,15000
+2025-01-10,Nifty Weekly,PE,65,194.9,262.9,4420.0,weekly,15000
+2025-01-10,Sensex Weekly,PE,20,512.15,560.15,960.0,weekly,15000
 2025-01-13,Sensex CE & PE - Thanos,PE,20,711.05,611.05,-2000.0,buy,15000
 2025-01-13,Sensex CE & PE - Thanos,PE,20,686.8,664.95,-437.0,buy,15000
 2025-01-13,Nifty PE,PE,65,264.75,234.75,-1950.0,buy,15000
@@ -7034,8 +7043,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-17,Sensex CE & PE - Thanos,PE,20,707.65,812.65,2100.0,buy,15000
 2025-01-17,Sensex CE & PE - Thanos,PE,20,715.0,820.0,2100.0,buy,15000
 2025-01-17,BankNifty CE,CE,30,779.8,764.65,-454.5,buy,25000
-2025-01-17,Nifty Weekly,PE,65,173.25,230.25,3705.0,weekly,15000
-2025-01-17,Sensex Weekly,PE,20,431.75,631.75,4000.0,weekly,15000
 2025-01-17,Nifty PE,PE,65,257.5,227.5,-1950.0,buy,15000
 2025-01-17,BankNifty Selling,CE+PE,30,1322.5,1231.1,2742.0,sell,265000
 2025-01-17,Sensex Selling,CE,20,511.65,378.65,2340.0,sell,75000
@@ -7046,6 +7053,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-17,Nifty PE Pro 1,PE,65,257.5,218.9,-2509.0,buy,15000
 2025-01-17,Nifty PE Pro 1,PE,65,261.95,248.9,-848.25,buy,15000
 2025-01-17,Nifty PE 2.0 - Loki,PE,65,257.5,227.5,-1950.0,buy,15000
+2025-01-17,Nifty Weekly,PE,65,173.25,230.25,3705.0,weekly,15000
+2025-01-17,Sensex Weekly,PE,20,431.75,504.75,1460.0,weekly,15000
 2025-01-20,Sensex CE,CE,20,604.25,635,615.0,buy,15000
 2025-01-20,BankNifty CE,CE,30,826.6,975.4,4464.0,buy,25000
 2025-01-20,BankNifty CE,CE,30,796.65,852.45,1674.0,buy,25000
@@ -7081,14 +7090,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-01-24,Sensex CE & PE - Thanos,PE,20,716.1,616.1,-2000.0,buy,15000
 2025-01-24,Sensex CE & PE - Thanos,PE,20,732.45,712.0,-409.0,buy,15000
 2025-01-24,BankNifty CE,CE,30,513.3,453.3,-1800.0,buy,25000
-2025-01-24,Nifty Weekly,PE,65,206.9,208.9,130.0,weekly,15000
-2025-01-24,Sensex Weekly,PE,20,559.05,469.05,-1800.0,weekly,15000
 2025-01-24,BankNifty Selling,CE+PE,30,961.45,781.15,5409.0,sell,265000
 2025-01-24,Sensex Selling,PE,20,432.95,453.8,-453.0,sell,75000
 2025-01-24,Nifty Hedging 60K,CE+PE,65,453.5,417.7,1053.0,sell,75000
 2025-01-24,Nifty Hedging 1.2L,PE,65,155.25,166.9,-705.25,sell,75000
 2025-01-24,Nifty Trend Based,CE,65,252.85,287.8,-2278.25,sell,75000
 2025-01-24,Nifty PE 2.0 - Loki,PE,65,235.95,298.5,4065.75,buy,15000
+2025-01-24,Nifty Weekly,PE,65,206.9,208.9,130.0,weekly,15000
+2025-01-24,Sensex Weekly,PE,20,559.05,469.05,-1800.0,weekly,15000
 2025-01-27,Nifty Selling,CE+PE,65,206.15,169.3,2395.25,sell,265000
 2025-01-27,Nifty Hedging 60K,CE+PE,65,420.95,438.95,-1170.0,sell,75000
 2025-01-28,Sensex CE,CE,20,594.8,494.8,-2000.0,buy,15000
@@ -7158,13 +7167,13 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-06,Nifty Trend Based,CE,65,82.9,2.55,4124.25,sell,75000
 2025-02-07,Sensex CE & PE - Thanos,PE,20,728.8,833.8,2100.0,buy,15000
 2025-02-07,Sensex CE & PE - Thanos,PE,20,674.3,618.95,-1107.0,buy,15000
-2025-02-07,Nifty Weekly,PE,65,179.2,149.2,-1950.0,weekly,15000
-2025-02-07,Sensex Weekly,PE,20,457.1,367.1,-1800.0,weekly,15000
 2025-02-07,BankNifty Selling,CE+PE,30,1635.6,1543.25,2770.5,sell,265000
 2025-02-07,Sensex Selling,CE,20,528.85,479.2,795.0,sell,75000
 2025-02-07,Nifty Hedging 60K,CE+PE,65,379.6,345.4,1157.0,sell,75000
 2025-02-07,Nifty Trend Based,CE,65,227.75,263.45,-2229.5,sell,75000
 2025-02-07,Nifty PE 2.0 - Loki,PE,65,241.45,220.2,-1381.25,buy,15000
+2025-02-07,Nifty Weekly,PE,65,179.2,149.2,-1950.0,weekly,15000
+2025-02-07,Sensex Weekly,PE,20,457.1,367.1,-1800.0,weekly,15000
 2025-02-10,BankNifty CE,CE,30,800.15,765.95,-1026.0,buy,25000
 2025-02-10,Nifty Selling,CE+PE,65,212.45,194.25,1183.0,sell,265000
 2025-02-10,Nifty Hedging 60K,CE+PE,65,340.15,371.8,-1842.75,sell,75000
@@ -7192,12 +7201,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-13,Sensex Selling,PE,20,420.35,439.15,-350.0,sell,75000
 2025-02-13,Nifty Hedging 60K,CE+PE,65,98.65,138.25,-2626.0,sell,75000
 2025-02-13,Nifty PE 2.0 - Loki,PE,65,265.75,270.75,325.0,buy,15000
-2025-02-14,Nifty Weekly,PE,65,185.4,218.4,2145.0,weekly,15000
-2025-02-14,Sensex Weekly,PE,20,449.95,548.95,1980.0,weekly,15000
 2025-02-14,BankNifty Selling,CE+PE,30,1284.6,1186.9,2931.0,sell,265000
 2025-02-14,Nifty Hedging 60K,CE,65,224.3,183.9,1924.0,sell,75000
 2025-02-14,Nifty Trend Based,CE,65,232.4,204.55,1589.25,sell,75000
 2025-02-14,Nifty PE 2.0 - Loki,PE,65,240.05,296.85,3692.0,buy,15000
+2025-02-14,Nifty Weekly,PE,65,185.4,218.4,2145.0,weekly,15000
+2025-02-14,Sensex Weekly,PE,20,449.95,551.95,2040.0,weekly,15000
 2025-02-17,BankNifty CE,CE,30,484.1,459.15,-748.5,buy,25000
 2025-02-17,Nifty Selling,CE+PE,65,195.2,193.55,107.25,sell,265000
 2025-02-17,Nifty Hedging 60K,CE+PE,65,389.1,362.4,864.5,sell,75000
@@ -7221,13 +7230,13 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-21,Sensex CE & PE - Thanos,PE,20,675.95,780.95,2100.0,buy,15000
 2025-02-21,Sensex CE & PE - Thanos,PE,20,703.55,614.3,-1785.0,buy,15000
 2025-02-21,BankNifty CE,CE,30,471.9,420.9,-1530.0,buy,25000
-2025-02-21,Nifty Weekly,PE,65,153.6,206.6,3445.0,weekly,15000
-2025-02-21,Sensex Weekly,PE,20,393.75,593.75,4000.0,weekly,15000
 2025-02-21,BankNifty Selling,CE+PE,30,841.35,668.4,5188.5,sell,265000
 2025-02-21,Sensex Selling,CE,20,538.5,404.6,2322.0,sell,75000
 2025-02-21,Nifty Hedging 60K,CE,65,202.95,164.1,2024.75,sell,75000
 2025-02-21,Nifty Trend Based,CE,65,221.75,162.85,3328.0,sell,75000
 2025-02-21,Nifty PE 2.0 - Loki,PE,65,256.2,316.85,3942.25,buy,15000
+2025-02-21,Nifty Weekly,PE,65,153.6,206.6,3445.0,weekly,15000
+2025-02-21,Sensex Weekly,PE,20,393.75,593.75,4000.0,weekly,15000
 2025-02-24,Sensex CE & PE - Thanos,PE,20,667.1,772.1,2100.0,buy,15000
 2025-02-24,BankNifty PE,PE,30,679.65,624.65,-1650.0,buy,25000
 2025-02-24,BankNifty CE,CE,30,484.05,492.05,240.0,buy,25000
@@ -7253,8 +7262,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-28,Sensex CE & PE - Thanos,PE,20,681.45,786.45,2100.0,buy,15000
 2025-02-28,BankNifty PE,PE,30,701.5,646.5,-1650.0,buy,25000
 2025-02-28,Sensex CE & PE - Thanos,PE,20,672.85,777.85,2100.0,buy,15000
-2025-02-28,Nifty Weekly,PE,65,133.75,209.75,4940.0,weekly,15000
-2025-02-28,Sensex Weekly,PE,20,368,568,4000.0,weekly,15000
 2025-02-28,Nifty PE,PE,65,264.4,315.0,3289.0,buy,15000
 2025-02-28,Sensex Selling,CE,20,498.8,498.8,0.0,sell,75000
 2025-02-28,Nifty Hedging 60K,CE,65,203.0,161.7,1865.5,sell,75000
@@ -7264,6 +7271,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-02-28,Nifty PE Pro 1,PE,65,264.4,304.1,2580.5,buy,15000
 2025-02-28,Nifty PE Pro 1,PE,65,238.5,282.0,2827.5,buy,15000
 2025-02-28,Nifty PE 2.0 - Loki,PE,65,264.4,322.85,3799.25,buy,15000
+2025-02-28,Nifty Weekly,PE,65,133.75,209.75,4940.0,weekly,15000
+2025-02-28,Sensex Weekly,PE,20,99.5,99.5,0.0,weekly,15000
 2025-03-03,BankNifty PE,PE,30,699.45,644.45,-1650.0,buy,25000
 2025-03-03,BankNifty CE,CE,30,783.2,779,-126.0,buy,25000
 2025-03-03,Nifty Selling,CE+PE,65,210.9,196.4,942.5,sell,265000
@@ -7411,8 +7420,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-03-27,Nifty Selling,CE+PE,65,221.75,211.45,669.5,sell,265000
 2025-03-28,Sensex CE & PE - Thanos,PE,20,729.7,629.7,-2000.0,buy,15000
 2025-03-28,Sensex CE & PE - Thanos,PE,20,703.1,680.8,-446.0,buy,15000
-2025-03-28,Nifty Weekly,PE,65,179.3,149.3,-1950.0,weekly,15000
-2025-03-28,Sensex Weekly,PE,20,352.25,262.25,-1800.0,weekly,15000
 2025-03-28,Sensex Selling,CE,20,543.05,636.6,-1729.0,sell,75000
 2025-03-28,Nifty Hedging 60K,CE+PE,65,322.2,299.15,1101.75,sell,75000
 2025-03-28,Nifty Hedging 1.2L,PE,65,169.75,191.95,-1391.0,sell,75000
@@ -7421,6 +7428,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-03-28,Nifty Combo,CE,65,246.65,218.85,-1807.0,buy,15000
 2025-03-28,Nifty CE,CE,65,246.65,218.85,-1807.0,buy,15000
 2025-03-28,Nifty PE 2.0 - Loki,PE,65,256.3,261.3,325.0,buy,15000
+2025-03-28,Nifty Weekly,PE,65,179.3,149.3,-1950.0,weekly,15000
+2025-03-28,Sensex Weekly,PE,20,353.3,263.3,-1800.0,weekly,15000
 2025-04-01,BankNifty PE,PE,30,708.7,811.5,3084.0,buy,25000
 2025-04-01,Sensex CE & PE - Thanos,PE,20,673.4,778.4,2100.0,buy,15000
 2025-04-01,Sensex CE & PE - Thanos,PE,20,725.0,625.0,-2000.0,buy,15000
@@ -7439,8 +7448,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-04,BankNifty PE,PE,30,686.1,631.1,-1650.0,buy,25000
 2025-04-04,Sensex CE & PE - Thanos,PE,20,699.25,599.25,-2000.0,buy,15000
 2025-04-04,Sensex CE & PE - Thanos,PE,20,675.0,651.1,-478.0,buy,15000
-2025-04-04,Nifty Weekly,PE,65,172.8,245.8,4745.0,weekly,15000
-2025-04-04,Sensex Weekly,PE,20,496.6,406.6,-1800.0,weekly,15000
 2025-04-04,Nifty PE,PE,65,248.9,302.1,3458.0,buy,15000
 2025-04-04,BankNifty Selling,CE+PE,30,1459.7,1666.4,-6201.0,sell,265000
 2025-04-04,Sensex Selling,CE,20,499.65,586.15,-1870.0,sell,75000
@@ -7449,6 +7456,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-04,Nifty Combo,PE,65,248.9,261.35,809.25,buy,15000
 2025-04-04,Nifty PE Pro 1,PE,65,248.9,261.35,809.25,buy,15000
 2025-04-04,Nifty PE 2.0 - Loki,PE,65,248.9,309.0,3906.5,buy,15000
+2025-04-04,Nifty Weekly,PE,65,172.8,245.8,4745.0,weekly,15000
+2025-04-04,Sensex Weekly,PE,20,496.6,406.6,-1800.0,weekly,15000
 2025-04-07,Nifty Hedging 60K,CE,65,1013.0,435.15,35805.25,sell,75000
 2025-04-08,Nifty Selling,CE+PE,65,202.55,178.0,1595.75,sell,265000
 2025-04-08,BankNifty Selling,CE+PE,30,1888.85,2091.7,-6085.5,sell,265000
@@ -7540,8 +7549,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-24,Nifty PE 2.0 - Loki,PE,65,258.25,253.0,-341.25,buy,15000
 2025-04-25,Sensex CE & PE - Thanos,PE,20,680.6,785.6,2100.0,buy,15000
 2025-04-25,Sensex CE & PE - Thanos,PE,20,677.0,782.0,2100.0,buy,15000
-2025-04-25,Nifty Weekly,PE,65,180.25,300.25,7800.0,weekly,15000
-2025-04-25,Sensex Weekly,PE,20,527.4,727.4,4000.0,weekly,15000
 2025-04-25,Nifty CE Pro 5,CE,65,250.6,213.05,-2440.75,buy,15000
 2025-04-25,Sensex Selling,CE,20,502.65,373.7,2421.0,sell,75000
 2025-04-25,Nifty Hedging 60K,CE+PE,65,424.5,397.1,819.0,sell,75000
@@ -7551,6 +7558,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-04-25,Nifty Combo,CE,65,250.6,213.05,-2440.75,buy,15000
 2025-04-25,Nifty CE Pro 2,CE,65,250.6,218.05,-2115.75,buy,15000
 2025-04-25,Nifty CE,CE,65,250.6,210.6,-2600.0,buy,15000
+2025-04-25,Nifty Weekly,PE,65,180.25,300.25,7800.0,weekly,15000
+2025-04-25,Sensex Weekly,PE,20,527.4,727.4,4000.0,weekly,15000
 2025-04-28,Sensex CE,CE,20,568.3,558.2,-202.0,buy,15000
 2025-04-28,Nifty Selling,CE+PE,65,191.05,196.4,-347.75,sell,265000
 2025-04-28,Sensex Selling,PE,20,412.05,437.3,-345.0,sell,75000
@@ -7566,7 +7575,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-02,Sensex CE & PE - Thanos,PE,20,705.55,605.55,-2000.0,buy,15000
 2025-05-02,Sensex CE,CE,20,586.35,601.95,312.0,buy,15000
 2025-05-02,BankNifty CE,CE,30,811.8,901.1,2679.0,buy,25000
-2025-05-02,Nifty Weekly,PE,65,215.1,185.1,-1950.0,weekly,15000
 2025-05-02,Sensex CE Pro 7,CE,20,525.65,551.95,526.0,buy,15000
 2025-05-02,Sensex Selling,PE,20,424.05,410.5,417.0,sell,75000
 2025-05-02,Nifty Hedging 60K,PE,65,274.5,219.75,1641.25,sell,75000
@@ -7577,6 +7585,7 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-02,Nifty CE Pro 11,CE,65,238.65,274.45,2327.0,buy,15000
 2025-05-02,Nifty CE Pro 4,CE,65,238.65,255.4,1088.75,buy,15000
 2025-05-02,Nifty PE 2.0 - Loki,PE,65,240.2,245.2,325.0,buy,15000
+2025-05-02,Nifty Weekly,PE,65,215.1,185.1,-1950.0,weekly,15000
 2025-05-05,Nifty Selling,CE+PE,65,216.55,149.25,4374.5,sell,265000
 2025-05-05,Nifty Hedging 60K,CE+PE,65,257.95,234.15,1053.0,sell,75000
 2025-05-06,BankNifty PE,PE,30,705.2,749.7,1335.0,buy,25000
@@ -7595,10 +7604,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-08,Nifty Combo,PE,65,254.4,255.45,68.25,buy,15000
 2025-05-08,Nifty PE Pro 1,PE,65,254.4,241.7,-825.5,buy,15000
 2025-05-08,Nifty PE 2.0 - Loki,PE,65,268.5,323.25,3558.75,buy,15000
-2025-05-09,Nifty Weekly,PE,65,291.15,311.15,1300.0,weekly,15000
-2025-05-09,Sensex Weekly,PE,20,747.5,795.5,960.0,weekly,15000
 2025-05-09,BankNifty Selling,CE+PE,30,2048.3,1993.55,1642.5,sell,265000
 2025-05-09,Nifty Hedging 60K,CE+PE,65,701.55,729.85,-2060.5,sell,75000
+2025-05-09,Nifty Weekly,PE,65,291.15,311.15,1300.0,weekly,15000
+2025-05-09,Sensex Weekly,PE,20,747.5,795.5,960.0,weekly,15000
 2025-05-12,Sensex CE,CE,20,625,976.2,7024.0,buy,15000
 2025-05-12,BankNifty CE,CE,30,798,869.85,2155.5,buy,25000
 2025-05-12,BankNifty CE,CE,30,784.55,800.25,471.0,buy,25000
@@ -7725,11 +7734,11 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-05-29,Bank Nifty CE Pro 9,CE,30,735.0,624.75,-3307.5,buy,25000
 2025-05-29,Nifty CE,CE,65,246.25,206.25,-2600.0,buy,15000
 2025-05-29,Nifty PE 2.0 - Loki,PE,65,253.85,239.6,-926.25,buy,15000
-2025-05-30,Nifty Weekly,PE,65,208.4,241.4,2145.0,weekly,15000
-2025-05-30,Sensex Weekly,PE,20,570.25,652.25,1640.0,weekly,15000
 2025-05-30,Nifty Hedging 60K,CE+PE,65,515.2,545.2,-1950.0,sell,75000
 2025-05-30,Nifty Hedging 1.2L,PE,65,161.6,182.9,-1131.0,sell,75000
 2025-05-30,Nifty Trend Based,CE,65,266.5,238.45,1550.25,sell,75000
+2025-05-30,Nifty Weekly,PE,65,208.4,245.4,2405.0,weekly,15000
+2025-05-30,Sensex Weekly,PE,20,570.25,654.25,1680.0,weekly,15000
 2025-06-02,Sensex CE & PE - Thanos,PE,20,706.9,606.9,-2000.0,buy,15000
 2025-06-02,Sensex CE & PE - Thanos,PE,20,699.2,671.1,-562.0,buy,15000
 2025-06-02,Nifty PE,PE,65,252.3,222.3,-1950.0,buy,15000
@@ -7775,12 +7784,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-06-06,Sensex CE,CE,20,628.8,815.7,3738.0,buy,15000
 2025-06-06,BankNifty CE,CE,30,781,702.9,-2343.0,buy,25000
 2025-06-06,BankNifty CE,CE,30,818,916.2,2946.0,buy,25000
-2025-06-06,Nifty Weekly,PE,65,196.1,220.1,1560.0,weekly,15000
-2025-06-06,Sensex Weekly,PE,20,532.8,584.8,1040.0,weekly,15000
 2025-06-06,BankNifty Selling,CE+PE,30,1643.3,1899.25,-7678.5,sell,265000
 2025-06-06,Sensex Selling,PE,20,433.0,334.65,1863.0,sell,75000
 2025-06-06,Nifty Hedging 60K,CE+PE,65,345.4,458.55,3454.75,sell,75000
 2025-06-06,Nifty Hedging 1.2L,PE,65,162.75,174.45,-760.5,sell,75000
+2025-06-06,Nifty Weekly,PE,65,196.1,222.1,1690.0,weekly,15000
+2025-06-06,Sensex Weekly,PE,20,532.8,591.8,1180.0,weekly,15000
 2025-06-09,Nifty Selling,CE+PE,65,197.55,149.3,3136.25,sell,265000
 2025-06-09,Nifty Hedging 60K,CE+PE,65,381.25,376.1,-484.25,sell,75000
 2025-06-09,Nifty CE Pro 2,CE,65,264.6,230.25,-2232.75,buy,15000
@@ -7810,9 +7819,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-06-12,Nifty Combo,PE,65,243.5,353.1,7124.0,buy,15000
 2025-06-12,Nifty PE Pro 1,PE,65,243.5,353.1,7124.0,buy,15000
 2025-06-12,Nifty PE 2.0 - Loki,PE,65,272.8,251.45,-1387.75,buy,15000
+2025-06-13,BankNifty Selling,CE+PE,30,1359.75,1300.0,1792.5,sell,265000
 2025-06-13,Nifty Weekly,PE,65,222.45,226.45,260.0,weekly,15000
 2025-06-13,Sensex Weekly,PE,20,577.95,600.95,460.0,weekly,15000
-2025-06-13,BankNifty Selling,CE+PE,30,1359.75,1300.0,1792.5,sell,265000
 2025-06-16,Sensex CE,CE,20,576,670.75,1895.0,buy,15000
 2025-06-16,BankNifty CE,CE,30,803.55,835.7,964.5,buy,25000
 2025-06-16,BankNifty CE,CE,30,778.15,732.25,-1377.0,buy,25000
@@ -7941,14 +7950,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-03,Nifty PE 2.0 - Loki,PE,65,269.45,248.0,-1394.25,buy,15000
 2025-07-04,BankNifty PE,PE,30,720.0,665.0,-1650.0,buy,25000
 2025-07-04,Sensex CE & PE - Thanos,PE,20,693.5,593.5,-2000.0,buy,15000
-2025-07-04,Nifty Weekly,PE,65,174.6,188.6,910.0,weekly,15000
-2025-07-04,Sensex Weekly,PE,20,422.15,477.15,1100.0,weekly,15000
 2025-07-04,Nifty PE,PE,65,266.45,246.7,-1283.75,buy,15000
 2025-07-04,Sensex PE,PE,20,693.5,593.5,-2000.0,buy,15000
 2025-07-04,Sensex Selling,CE,20,503.4,607.95,-1509.0,sell,75000
 2025-07-04,Nifty Hedging 60K,CE+PE,65,315.8,286.0,1443.0,sell,75000
 2025-07-04,Nifty Trend Based,CE,65,193.5,230.7,-2132.0,sell,75000
 2025-07-04,Nifty PE 2.0 - Loki,PE,65,258.2,313.65,3604.25,buy,15000
+2025-07-04,Nifty Weekly,PE,65,174.6,189.6,975.0,weekly,15000
+2025-07-04,Sensex Weekly,PE,20,422.15,479.15,1140.0,weekly,15000
 2025-07-07,Nifty Selling,CE+PE,65,203.8,183.95,1290.25,sell,265000
 2025-07-07,Nifty Trend Based,CE,65,174.9,190.15,-906.75,sell,75000
 2025-07-08,Sensex CE,CE,20,600.75,608.55,156.0,buy,15000
@@ -7982,14 +7991,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-11,Sensex CE & PE - Thanos,PE,20,706.15,811.15,2100.0,buy,15000
 2025-07-11,Sensex CE & PE - Thanos,PE,20,698.4,803.4,2100.0,buy,15000
 2025-07-11,BankNifty CE,CE,30,787.15,751.4,-1072.5,buy,25000
-2025-07-11,Nifty Weekly,PE,65,138.1,209.1,4615.0,weekly,15000
-2025-07-11,Sensex Weekly,PE,20,324.6,524.6,4000.0,weekly,15000
 2025-07-11,Sensex PE,PE,20,706.15,806.15,2000.0,buy,15000
 2025-07-11,Sensex PE,PE,20,698.4,798.4,2000.0,buy,15000
 2025-07-11,BankNifty Selling,CE+PE,30,1302.25,1282.6,589.5,sell,265000
 2025-07-11,Sensex Selling,CE,20,499.75,364.6,2297.0,sell,75000
 2025-07-11,Nifty Hedging 60K,CE,65,157.9,120.65,2128.75,sell,75000
 2025-07-11,Nifty Trend Based,CE,65,189.2,130.3,3445.0,sell,75000
+2025-07-11,Nifty Weekly,PE,65,138.1,210.1,4680.0,weekly,15000
+2025-07-11,Sensex Weekly,PE,20,324.6,524.6,4000.0,weekly,15000
 2025-07-14,Sensex CE & PE - Thanos,PE,20,678.15,578.15,-2000.0,buy,15000
 2025-07-14,BankNifty CE,CE,30,793.7,797.85,124.5,buy,25000
 2025-07-14,Nifty PE,PE,65,265.3,312.75,3084.25,buy,15000
@@ -8024,8 +8033,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-17,Nifty Trend Based,CE,65,99.25,30.55,3451.5,sell,75000
 2025-07-18,Sensex CE & PE - Thanos,PE,20,690.2,795.2,2100.0,buy,15000
 2025-07-18,Sensex CE & PE - Thanos,PE,20,720.0,825.0,2100.0,buy,15000
-2025-07-18,Nifty Weekly,PE,65,145.7,225.7,5200.0,weekly,15000
-2025-07-18,Sensex Weekly,PE,20,309.9,509.9,4000.0,weekly,15000
 2025-07-18,Nifty PE,PE,65,250.7,309.0,3789.5,buy,15000
 2025-07-18,Sensex PE,PE,20,690.2,790.2,2000.0,buy,15000
 2025-07-18,Sensex PE,PE,20,720.0,820.0,2000.0,buy,15000
@@ -8036,6 +8043,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-18,Nifty Combo,PE,65,250.7,338.3,5694.0,buy,15000
 2025-07-18,Nifty PE Pro 1,PE,65,250.7,338.3,5694.0,buy,15000
 2025-07-18,Nifty PE 2.0 - Loki,PE,65,235.95,294.0,3773.25,buy,15000
+2025-07-18,Nifty Weekly,PE,65,145.7,226.7,5265.0,weekly,15000
+2025-07-18,Sensex Weekly,PE,20,309.9,509.9,4000.0,weekly,15000
 2025-07-21,Sensex CE & PE - Thanos,PE,20,655.15,555.15,-2000.0,buy,15000
 2025-07-21,Nifty PE,PE,65,237.2,283.45,3006.25,buy,15000
 2025-07-21,Sensex PE,PE,20,655.15,555.15,-2000.0,buy,15000
@@ -8068,8 +8077,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-24,Nifty PE 2.0 - Loki,PE,65,255.9,310.8,3568.5,buy,15000
 2025-07-25,Sensex CE & PE - Thanos,PE,20,717.85,617.85,-2000.0,buy,15000
 2025-07-25,BankNifty PE,PE,30,737.3,841.05,3112.5,buy,25000
-2025-07-25,Nifty Weekly,PE,65,144.05,218.05,4810.0,weekly,15000
-2025-07-25,Sensex Weekly,PE,20,342.15,542.15,4000.0,weekly,15000
 2025-07-25,Nifty PE,PE,65,248.75,218.75,-1950.0,buy,15000
 2025-07-25,Sensex PE,PE,20,717.85,552.6,-3305.0,buy,15000
 2025-07-25,BankNifty Selling,CE+PE,30,654.7,752.9,-2946.0,sell,265000
@@ -8077,6 +8084,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-25,Nifty Hedging 60K,CE+PE,65,260.6,296.5,-1566.5,sell,75000
 2025-07-25,Nifty Trend Based,CE,65,161.2,106.9,3315.0,sell,75000
 2025-07-25,Nifty PE 2.0 - Loki,PE,65,248.75,218.75,-1950.0,buy,15000
+2025-07-25,Nifty Weekly,PE,65,144.05,219.05,4875.0,weekly,15000
+2025-07-25,Sensex Weekly,PE,20,342.15,542.15,4000.0,weekly,15000
 2025-07-28,Sensex CE & PE - Thanos,PE,20,670.0,775.0,2100.0,buy,15000
 2025-07-28,Sensex CE & PE - Thanos,PE,20,736.65,841.65,2100.0,buy,15000
 2025-07-28,Nifty PE,PE,65,243.5,213.5,-1950.0,buy,15000
@@ -8105,11 +8114,11 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-07-31,Nifty Combo,PE,65,256.05,217.65,-2496.0,buy,15000
 2025-07-31,Nifty PE Pro 1,PE,65,256.05,217.65,-2496.0,buy,15000
 2025-07-31,Nifty PE 2.0 - Loki,PE,65,256.05,226.05,-1950.0,buy,15000
-2025-08-01,Nifty Weekly,PE,65,175.65,145.65,-1950.0,weekly,15000
-2025-08-01,Sensex Weekly,PE,20,393.1,303.1,-1800.0,weekly,15000
 2025-08-01,Nifty Hedging 60K,CE+PE,65,318.4,348.4,-1950.0,sell,75000
 2025-08-01,Nifty Trend Based,CE,65,201.75,167.7,1849.25,sell,75000
 2025-08-01,Nifty PE 2.0 - Loki,PE,65,248.3,253.0,305.5,buy,15000
+2025-08-01,Nifty Weekly,PE,65,175.65,145.65,-1950.0,weekly,15000
+2025-08-01,Sensex Weekly,PE,20,393.1,303.1,-1800.0,weekly,15000
 2025-08-04,Nifty Selling,CE+PE,65,208.9,186.35,1465.75,sell,265000
 2025-08-04,Nifty Hedging 60K,PE,65,146.5,150.85,-341.25,sell,75000
 2025-08-05,Sensex CE & PE - Thanos,PE,20,702.1,807.1,2100.0,buy,15000
@@ -8145,10 +8154,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-07,Nifty PE Pro 1,PE,65,264.2,264.2,0.0,buy,15000
 2025-08-07,Nifty PE Pro 1,PE,65,256.35,269.2,835.25,buy,15000
 2025-08-07,Nifty PE 2.0 - Loki,PE,65,264.2,269.2,325.0,buy,15000
-2025-08-08,Nifty Weekly,PE,65,139.5,155.5,1040.0,weekly,15000
-2025-08-08,Sensex Weekly,PE,20,340.45,376.45,720.0,weekly,15000
 2025-08-08,BankNifty Selling,CE+PE,30,1150.3,1028.75,3646.5,sell,265000
 2025-08-08,Nifty Hedging 60K,CE,65,158.4,120.95,2115.75,sell,75000
+2025-08-08,Nifty Weekly,PE,65,139.5,156.5,1105.0,weekly,15000
+2025-08-08,Sensex Weekly,PE,20,340.45,377.45,740.0,weekly,15000
 2025-08-11,Sensex CE,CE,20,577.45,690.3,2257.0,buy,15000
 2025-08-11,Nifty Selling,CE+PE,65,205.4,221.4,-1040.0,sell,265000
 2025-08-11,Sensex Selling,PE,20,441.35,312.1,2343.0,sell,75000
@@ -8208,8 +8217,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-22,Sensex CE & PE - Thanos,PE,20,708.6,813.6,2100.0,buy,15000
 2025-08-22,Sensex CE & PE - Thanos,PE,20,686.4,791.4,2100.0,buy,15000
 2025-08-22,BankNifty PE,PE,30,735.8,737.1,39.0,buy,25000
-2025-08-22,Nifty Weekly,PE,65,123.85,133.85,650.0,weekly,15000
-2025-08-22,Sensex Weekly,PE,20,373.35,416.35,860.0,weekly,15000
 2025-08-22,Nifty PE,PE,65,239.05,288.05,3185.0,buy,15000
 2025-08-22,Sensex PE,PE,20,708.6,808.6,2000.0,buy,15000
 2025-08-22,Sensex PE,PE,20,686.4,786.4,2000.0,buy,15000
@@ -8220,6 +8227,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-22,Nifty Combo,PE,65,239.05,318.25,5148.0,buy,15000
 2025-08-22,Nifty PE Pro 1,PE,65,239.05,318.25,5148.0,buy,15000
 2025-08-22,Nifty PE 2.0 - Loki,PE,65,239.05,306.65,4394.0,buy,15000
+2025-08-22,Nifty Weekly,PE,65,123.85,133.85,650.0,weekly,15000
+2025-08-22,Sensex Weekly,PE,20,373.35,416.35,860.0,weekly,15000
 2025-08-25,Nifty Selling,CE+PE,65,197.35,156.55,2652.0,sell,265000
 2025-08-25,Nifty Trend Based,CE,65,146.9,183.1,-2197.0,sell,75000
 2025-08-26,Sensex CE & PE - Thanos,PE,20,700.25,805.25,2100.0,buy,15000
@@ -8247,8 +8256,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-28,Nifty Trend Based,CE,65,80.9,74.25,55.25,sell,75000
 2025-08-28,Nifty PE 2.0 - Loki,PE,65,234.55,239.55,325.0,buy,15000
 2025-08-29,BankNifty PE,PE,30,708.0,653.0,-1650.0,buy,25000
-2025-08-29,Nifty Weekly,PE,65,120.35,133.35,845.0,weekly,15000
-2025-08-29,Sensex Weekly,PE,20,432.25,466.25,680.0,weekly,15000
 2025-08-29,Nifty CE Pro 5,CE,65,232.1,197.3,-2262.0,buy,15000
 2025-08-29,Nifty Hedging 60K,CE+PE,65,201.75,225.75,-1560.0,sell,75000
 2025-08-29,Nifty Hedging 1.2L,PE,65,151.55,182.5,-1673.75,sell,75000
@@ -8257,6 +8264,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-08-29,Nifty Combo,CE,65,232.1,197.3,-2262.0,buy,15000
 2025-08-29,Nifty CE,CE,65,232.1,192.1,-2600.0,buy,15000
 2025-08-29,Nifty PE 2.0 - Loki,PE,65,257.0,227.0,-1950.0,buy,15000
+2025-08-29,Nifty Weekly,PE,65,120.35,135.35,975.0,weekly,15000
+2025-08-29,Sensex Weekly,PE,20,432.25,469.25,740.0,weekly,15000
 2025-09-01,Sensex CE,CE,20,623.05,629.8,135.0,buy,15000
 2025-09-01,BankNifty CE,CE,30,807.35,779.8,-826.5,buy,25000
 2025-09-01,Nifty Selling,CE+PE,65,199.6,194.7,318.5,sell,265000
@@ -8294,14 +8303,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-05,BankNifty PE,PE,30,723.9,825.85,3058.5,buy,25000
 2025-09-05,Sensex CE & PE - Thanos,PE,20,680.3,785.3,2100.0,buy,15000
 2025-09-05,BankNifty CE,CE,30,805.7,894.35,2659.5,buy,25000
-2025-09-05,Nifty Weekly,PE,65,104.4,136.4,2080.0,weekly,15000
-2025-09-05,Sensex Weekly,PE,20,407.05,509.05,2040.0,weekly,15000
 2025-09-05,Sensex PE,PE,20,680.3,780.3,2000.0,buy,15000
 2025-09-05,Sensex PE,PE,20,701.35,601.35,-2000.0,buy,15000
 2025-09-05,Sensex Selling,CE,20,553.65,421.95,2366.0,sell,75000
 2025-09-05,Nifty Hedging 60K,CE+PE,65,187.15,210.4,-1608.75,sell,75000
 2025-09-05,Nifty Trend Based,CE,65,151.0,186.05,-2271.75,sell,75000
 2025-09-05,Nifty PE 2.0 - Loki,PE,65,243.35,310.0,4332.25,buy,15000
+2025-09-05,Nifty Weekly,PE,65,104.4,137.4,2145.0,weekly,15000
+2025-09-05,Sensex Weekly,PE,20,407.05,511.05,2080.0,weekly,15000
 2025-09-08,Sensex CE,CE,20,624.8,527.95,-1937.0,buy,15000
 2025-09-08,BankNifty CE,CE,30,818.4,754.25,-1924.5,buy,25000
 2025-09-08,BankNifty CE,CE,30,829.05,837.35,249.0,buy,25000
@@ -8383,12 +8392,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-18,Nifty CE Pro 2,CE,65,228.5,238.4,643.5,buy,15000
 2025-09-18,Nifty CE Pro 4,CE,65,228.8,232.0,208.0,buy,15000
 2025-09-18,Nifty CE,CE,65,228.5,238.4,643.5,buy,15000
-2025-09-19,Nifty Weekly,PE,65,85.9,104.9,1235.0,weekly,15000
-2025-09-19,Sensex Weekly,PE,20,358.4,398.4,800.0,weekly,15000
 2025-09-19,BankNifty Selling,CE+PE,30,727.65,690.7,1108.5,sell,265000
 2025-09-19,Nifty Hedging 60K,CE,65,89.85,76.4,861.25,sell,75000
 2025-09-19,Nifty Trend Based,CE,65,142.0,166.1,-1495.0,sell,75000
 2025-09-19,Nifty PE 2.0 - Loki,PE,65,243.55,242.7,-55.25,buy,15000
+2025-09-19,Nifty Weekly,PE,65,85.9,104.9,1235.0,weekly,15000
+2025-09-19,Sensex Weekly,PE,20,358.4,399.4,820.0,weekly,15000
 2025-09-22,BankNifty PE,PE,30,674.05,775.65,3048.0,buy,25000
 2025-09-22,Sensex CE & PE - Thanos,PE,20,694.9,799.9,2100.0,buy,15000
 2025-09-22,Sensex CE & PE - Thanos,PE,20,730.5,679.55,-1019.0,buy,15000
@@ -8443,8 +8452,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-26,Sensex CE & PE - Thanos,PE,20,667.25,772.25,2100.0,buy,15000
 2025-09-26,Sensex CE & PE - Thanos,PE,20,687.75,671.85,-318.0,buy,15000
 2025-09-26,BankNifty PE,PE,30,676.9,777.95,3031.5,buy,25000
-2025-09-26,Nifty Weekly,PE,65,84.65,204.65,7800.0,weekly,15000
-2025-09-26,Sensex Weekly,PE,20,338.25,538.25,4000.0,weekly,15000
 2025-09-26,Nifty PE,PE,65,268.9,262.1,-442.0,buy,15000
 2025-09-26,Sensex PE,PE,20,667.25,767.25,2000.0,buy,15000
 2025-09-26,Sensex PE,PE,20,687.75,671.85,-318.0,buy,15000
@@ -8453,6 +8460,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-09-26,Nifty Hedging 60K,CE+PE,65,192.95,216.95,-1560.0,sell,75000
 2025-09-26,Nifty Trend Based,CE,65,168.65,90.25,4881.5,sell,75000
 2025-09-26,Nifty PE 2.0 - Loki,PE,65,268.9,262.1,-442.0,buy,15000
+2025-09-26,Nifty Weekly,PE,65,84.65,204.65,7800.0,weekly,15000
+2025-09-26,Sensex Weekly,PE,20,338.25,538.25,4000.0,weekly,15000
 2025-09-29,Sensex CE & PE - Thanos,PE,20,735.3,840.3,2100.0,buy,15000
 2025-09-29,Sensex CE & PE - Thanos,PE,20,688.2,588.2,-2000.0,buy,15000
 2025-09-29,Sensex PE,PE,20,735.3,835.3,2000.0,buy,15000
@@ -8481,8 +8490,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-01,Sensex CE Pro 6,CE,20,482.45,648.05,3312.0,buy,15000
 2025-10-01,Nifty Combo,CE,65,232.6,221.0,-754.0,buy,15000
 2025-10-01,Nifty CE,CE,65,232.6,233.6,65.0,buy,15000
-2025-10-03,Nifty Weekly,PE,65,87.15,57.15,-1950.0,weekly,15000
 2025-10-03,Nifty Hedging 60K,CE+PE,65,192.1,171.6,1261.0,sell,75000
+2025-10-03,Nifty Weekly,PE,65,87.15,57.15,-1950.0,weekly,15000
 2025-10-06,Sensex CE,CE,20,616.95,726.25,2186.0,buy,15000
 2025-10-06,Nifty Selling,CE+PE,65,212.8,284.8,-4680.0,sell,265000
 2025-10-06,Sensex Selling,PE,20,420.7,346.2,1512.0,sell,75000
@@ -8604,10 +8613,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-23,Nifty CE Pro 2,CE,65,246.15,275.55,1911.0,buy,15000
 2025-10-23,Bank Nifty CE Pro 9,CE,30,722.25,940.0,6532.5,buy,25000
 2025-10-24,BankNifty PE,PE,30,679.45,779.5,3001.5,buy,25000
-2025-10-24,Nifty Weekly,PE,65,92.6,112.6,1300.0,weekly,15000
-2025-10-24,Sensex Weekly,PE,20,447,514,1340.0,weekly,15000
 2025-10-24,BankNifty Selling,CE+PE,30,521.35,599.5,-2344.5,sell,265000
 2025-10-24,Nifty Hedging 60K,CE+PE,65,239.7,263.7,-1560.0,sell,75000
+2025-10-24,Nifty Weekly,PE,65,92.6,113.6,1365.0,weekly,15000
+2025-10-24,Sensex Weekly,PE,20,447,514,1340.0,weekly,15000
 2025-10-27,Sensex CE & PE - Thanos,PE,20,733.65,661.95,-1434.0,buy,15000
 2025-10-27,BankNifty PE,PE,30,731.9,676.9,-1650.0,buy,25000
 2025-10-27,Sensex CE,CE,20,612.1,619.15,141.0,buy,15000
@@ -8645,9 +8654,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-10-30,Nifty PE 2.0 - Loki,PE,65,237.0,291.35,3532.75,buy,15000
 2025-10-31,BankNifty PE,PE,30,694.7,693.2,-45.0,buy,25000
 2025-10-31,BankNifty CE,CE,30,790.7,730.1,-1818.0,buy,25000
+2025-10-31,Nifty Hedging 60K,CE,65,132.85,97.05,2223.0,sell,75000
 2025-10-31,Nifty Weekly,PE,65,112.7,177.7,4225.0,weekly,15000
 2025-10-31,Sensex Weekly,PE,20,404.7,604.7,4000.0,weekly,15000
-2025-10-31,Nifty Hedging 60K,CE,65,132.85,97.05,2223.0,sell,75000
 2025-11-03,Nifty PE,PE,65,228.6,198.6,-1950.0,buy,15000
 2025-11-03,Nifty Selling,CE+PE,65,189.4,158.85,1985.75,sell,265000
 2025-11-03,Nifty Hedging 60K,CE+PE,65,218.05,197.8,1283.75,sell,75000
@@ -8669,8 +8678,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-07,Sensex CE & PE - Thanos,PE,20,727.15,627.15,-2000.0,buy,15000
 2025-11-07,BankNifty CE,CE,30,827.95,910.75,2484.0,buy,25000
 2025-11-07,BankNifty CE,CE,30,826.75,876.4,1489.5,buy,25000
-2025-11-07,Nifty Weekly,PE,65,112.15,82.15,-1950.0,weekly,15000
-2025-11-07,Sensex Weekly,PE,20,430.65,340.65,-1800.0,weekly,15000
 2025-11-07,Nifty PE,PE,65,268.9,323.0,3516.5,buy,15000
 2025-11-07,Sensex PE,PE,20,727.15,627.15,-2000.0,buy,15000
 2025-11-07,BankNifty Selling,CE+PE,30,1260.1,1168.6,2745.0,sell,265000
@@ -8679,6 +8686,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-07,Nifty Combo,PE,65,268.9,282.35,874.25,buy,15000
 2025-11-07,Nifty PE Pro 1,PE,65,268.9,282.35,874.25,buy,15000
 2025-11-07,Nifty PE 2.0 - Loki,PE,65,268.9,323.0,3516.5,buy,15000
+2025-11-07,Nifty Weekly,PE,65,112.15,82.15,-1950.0,weekly,15000
+2025-11-07,Sensex Weekly,PE,20,430.65,340.65,-1800.0,weekly,15000
 2025-11-10,Sensex CE & PE - Thanos,PE,20,695.25,595.25,-2000.0,buy,15000
 2025-11-10,Sensex CE,CE,20,632.15,678.05,918.0,buy,15000
 2025-11-10,Sensex PE,PE,20,695.25,595.25,-2000.0,buy,15000
@@ -8719,14 +8728,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-13,Nifty Hedging 1.2L,PE,65,164.95,162.4,295.75,sell,75000
 2025-11-13,Nifty PE 2.0 - Loki,PE,65,235.9,236.95,68.25,buy,15000
 2025-11-14,Sensex CE & PE - Thanos,PE,20,727.05,627.05,-2000.0,buy,15000
-2025-11-14,Nifty Weekly,PE,65,130,100,-1950.0,weekly,15000
-2025-11-14,Sensex Weekly,PE,20,475,385,-1800.0,weekly,15000
 2025-11-14,Nifty PE,PE,65,240.1,210.1,-1950.0,buy,15000
 2025-11-14,Sensex PE,PE,20,727.05,627.05,-2000.0,buy,15000
 2025-11-14,BankNifty Selling,CE+PE,30,1049.35,978.4,2128.5,sell,265000
 2025-11-14,Sensex Selling,CE,20,513.0,605.05,-1759.0,sell,75000
 2025-11-14,Nifty Hedging 60K,CE+PE,65,263.9,287.9,-1560.0,sell,75000
 2025-11-14,Nifty PE 2.0 - Loki,PE,65,240.1,210.1,-1950.0,buy,15000
+2025-11-14,Nifty Weekly,PE,65,130,100,-1950.0,weekly,15000
+2025-11-14,Sensex Weekly,PE,20,475,385,-1800.0,weekly,15000
 2025-11-17,Sensex CE,CE,20,582.9,507.35,-1511.0,buy,15000
 2025-11-17,Nifty Selling,CE+PE,65,200.9,161.9,2535.0,sell,265000
 2025-11-17,Sensex Selling,PE,20,404.45,464.3,-1085.0,sell,75000
@@ -8750,12 +8759,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-11-20,Finnifty CE Pro 8,CE,60,146.2,196.95,3045.0,buy,15000
 2025-11-21,BankNifty PE,PE,30,673.0,732.0,1770.0,buy,25000
 2025-11-21,BankNifty CE,CE,30,491.5,503.5,360.0,buy,25000
-2025-11-21,Nifty Weekly,PE,65,129.75,158.75,1885.0,weekly,15000
-2025-11-21,Sensex Weekly,PE,20,484.25,569.25,1700.0,weekly,15000
 2025-11-21,BankNifty Selling,CE+PE,30,554.8,441.95,3385.5,sell,265000
 2025-11-21,Nifty Hedging 60K,CE+PE,65,245.0,256.0,-845.0,sell,75000
 2025-11-21,Nifty PE Pro 1,PE,65,250.1,251.0,58.5,buy,15000
 2025-11-21,Nifty PE 2.0 - Loki,PE,65,241.35,241.3,-3.25,buy,15000
+2025-11-21,Nifty Weekly,PE,65,129.75,159.75,1950.0,weekly,15000
+2025-11-21,Sensex Weekly,PE,20,484.25,573.25,1780.0,weekly,15000
 2025-11-24,BankNifty PE,PE,30,701.85,741.4,1186.5,buy,25000
 2025-11-24,BankNifty CE,CE,30,484,529,1350.0,buy,25000
 2025-11-24,BankNifty CE,CE,30,514.7,454.7,-1800.0,buy,25000
@@ -8947,14 +8956,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2025-12-26,BankNifty PE,PE,30,658.15,638.75,-582.0,buy,25000
 2025-12-26,Sensex CE & PE - Thanos,PE,20,685.1,790.1,2100.0,buy,15000
 2025-12-26,Sensex CE & PE - Thanos,PE,20,705.2,683.35,-437.0,buy,15000
-2025-12-26,Nifty Weekly,PE,65,110.5,159.8,3204.5,weekly,15000
-2025-12-26,Sensex Weekly,PE,20,389.35,510.6,2425.0,weekly,15000
 2025-12-26,Sensex PE,PE,20,685.1,785.1,2000.0,buy,15000
 2025-12-26,Sensex PE,PE,20,705.2,683.35,-437.0,buy,15000
 2025-12-26,BankNifty Selling,CE+PE,30,409.5,338.45,2131.5,sell,265000
 2025-12-26,Sensex Selling,CE,20,526.0,453.8,1280.0,sell,75000
 2025-12-26,Nifty Hedging 60K,CE,65,82.2,47.0,2262.0,sell,75000
 2025-12-26,Nifty PE 2.0 - Loki,PE,65,272.25,273.6,87.75,buy,15000
+2025-12-26,Nifty Weekly,PE,65,110.5,159.8,3204.5,weekly,15000
+2025-12-26,Sensex Weekly,PE,20,389.35,510.6,2425.0,weekly,15000
 2025-12-29,BankNifty PE,PE,30,716.1,717.0,27.0,buy,25000
 2025-12-29,BankNifty CE,CE,30,515,455,-1800.0,buy,25000
 2025-12-29,BankNifty CE,CE,30,545,554,270.0,buy,25000
@@ -9035,10 +9044,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-08,Nifty PE Pro 1,PE,65,265.0,304.75,2583.75,buy,15000
 2026-01-08,Nifty PE 2.0 - Loki,PE,65,260.0,230.0,-1950.0,buy,15000
 2026-01-09,BankNifty PE,PE,30,722.1,707.85,-427.5,buy,25000
-2026-01-09,Nifty Weekly,PE,65,103.95,223.95,7800.0,weekly,15000
-2026-01-09,Sensex Weekly,PE,20,319.4,519.4,4000.0,weekly,15000
 2026-01-09,BankNifty Selling,CE+PE,30,1096.9,1005.5,2742.0,sell,265000
 2026-01-09,Nifty Hedging 60K,CE,65,123.1,87.55,2239.25,sell,75000
+2026-01-09,Nifty Weekly,PE,65,103.95,223.95,7800.0,weekly,15000
+2026-01-09,Sensex Weekly,PE,20,319.4,519.4,4000.0,weekly,15000
 2026-01-12,Sensex CE & PE - Thanos,PE,20,667.55,772.55,2100.0,buy,15000
 2026-01-12,Sensex CE & PE - Thanos,PE,20,664.7,564.7,-2000.0,buy,15000
 2026-01-12,BankNifty CE,CE,30,827,918,2730.0,buy,25000
@@ -9066,12 +9075,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-14,Nifty PE 2.0 - Loki,PE,65,257.45,311.95,3542.5,buy,15000
 2026-01-16,Sensex CE & PE - Thanos,PE,20,670.0,570.0,-2000.0,buy,15000
 2026-01-16,Sensex CE,CE,20,578.25,521.95,-1126.0,buy,15000
-2026-01-16,Nifty Weekly,PE,65,124.1,126.3,143.0,weekly,15000
 2026-01-16,Sensex PE,PE,20,670.0,570.0,-2000.0,buy,15000
 2026-01-16,BankNifty Selling,CE+PE,30,960.3,947.7,378.0,sell,265000
 2026-01-16,Sensex Selling,PE,20,405.3,408.25,-5.0,sell,75000
 2026-01-16,Nifty Hedging 60K,CE+PE,65,218.55,238.55,-1300.0,sell,75000
 2026-01-16,Nifty Hedging 1.2L,PE,65,159.2,146.3,890.5,sell,75000
+2026-01-16,Nifty Weekly,PE,65,124.1,126.3,143.0,weekly,15000
 2026-01-19,Sensex CE & PE - Thanos,PE,20,709.7,814.7,2100.0,buy,15000
 2026-01-19,Sensex PE,PE,20,709.7,809.7,2000.0,buy,15000
 2026-01-19,Nifty Selling,CE+PE,65,206.5,155.85,3292.25,sell,265000
@@ -9104,8 +9113,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-23,Sensex CE & PE - Thanos,PE,20,670.35,570.35,-2000.0,buy,15000
 2026-01-23,Sensex CE & PE - Thanos,PE,20,700.35,805.35,2100.0,buy,15000
 2026-01-23,BankNifty PE,PE,30,682.0,792.3,3309.0,buy,25000
-2026-01-23,Nifty Weekly,PE,65,109,229,7800.0,weekly,15000
-2026-01-23,Sensex Weekly,PE,20,444.3,644.3,4000.0,weekly,15000
 2026-01-23,Nifty PE,PE,65,240.1,236.9,-208.0,buy,15000
 2026-01-23,Sensex PE,PE,20,670.35,570.35,-2000.0,buy,15000
 2026-01-23,Sensex PE,PE,20,700.35,800.35,2000.0,buy,15000
@@ -9115,6 +9122,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-23,Nifty Combo,PE,65,240.1,228.1,-780.0,buy,15000
 2026-01-23,Nifty PE Pro 1,PE,65,240.1,228.1,-780.0,buy,15000
 2026-01-23,Nifty PE 2.0 - Loki,PE,65,258.95,277.6,1212.25,buy,15000
+2026-01-23,Nifty Weekly,PE,65,109,229,7800.0,weekly,15000
+2026-01-23,Sensex Weekly,PE,20,444.3,644.3,4000.0,weekly,15000
 2026-01-27,Nifty Selling,CE+PE,65,190.45,97.25,6058.0,sell,265000
 2026-01-27,BankNifty Selling,CE+PE,30,543.4,443.8,2988.0,sell,265000
 2026-01-27,Nifty Hedging 60K,CE,65,115.15,79.05,2203.5,sell,75000
@@ -9132,9 +9141,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-01-29,Sensex Selling,PE,20,426.5,515.25,-1825.0,sell,75000
 2026-01-29,Nifty Hedging 60K,CE+PE,65,506.7,474.2,1267.5,sell,75000
 2026-01-29,Nifty Hedging 1.2L,PE,65,158.8,153.2,58.5,sell,75000
-2026-01-30,Nifty Weekly,PE,65,204.05,206.05,130.0,weekly,15000
-2026-01-30,Sensex Weekly,PE,20,687.05,728.05,820.0,weekly,15000
 2026-01-30,Nifty Hedging 60K,CE+PE,65,469.9,503.8,-136.5,sell,75000
+2026-01-30,Nifty Weekly,PE,65,204.05,205.05,65.0,weekly,15000
+2026-01-30,Sensex Weekly,PE,20,687.05,729.05,840.0,weekly,15000
 2026-02-01,BankNifty PE,PE,30,703.2,803.9,3021.0,buy,25000
 2026-02-01,Sensex CE & PE - Thanos,PE,20,725.45,830.45,2100.0,buy,15000
 2026-02-01,Sensex CE & PE - Thanos,PE,20,710.6,815.6,2100.0,buy,15000
@@ -9167,12 +9176,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-06,Sensex CE & PE - Thanos,PE,20,694.25,631.3,-1259.0,buy,15000
 2026-02-06,BankNifty CE,CE,30,796.85,755,-1255.5,buy,25000
 2026-02-06,BankNifty CE,CE,30,798.55,823.7,754.5,buy,25000
-2026-02-06,Nifty Weekly,PE,65,151.9,164.9,845.0,weekly,15000
-2026-02-06,Sensex Weekly,PE,20,470,474,80.0,weekly,15000
 2026-02-06,Sensex PE,PE,20,694.25,631.3,-1259.0,buy,15000
 2026-02-06,BankNifty Selling,CE+PE,30,1282.5,1342.65,-1804.5,sell,265000
 2026-02-06,Sensex Selling,CE,20,521.7,606.35,-1907.0,sell,75000
 2026-02-06,Nifty Hedging 60K,CE,65,138.8,101.05,2096.25,sell,75000
+2026-02-06,Nifty Weekly,PE,65,151.9,164.9,845.0,weekly,15000
+2026-02-06,Sensex Weekly,PE,20,470,476,120.0,weekly,15000
 2026-02-09,Nifty Selling,CE+PE,65,201.55,170.2,2037.75,sell,265000
 2026-02-09,Nifty Hedging 60K,PE,65,81.9,54.25,2024.75,sell,75000
 2026-02-09,Nifty Hedging 1.2L,PE,65,172.75,146.05,1677.0,sell,75000
@@ -9214,8 +9223,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-12,Nifty PE Pro 1,PE,65,244.15,208.2,-2336.75,buy,15000
 2026-02-12,Nifty PE 2.0 - Loki,PE,65,245.0,250.0,325.0,buy,15000
 2026-02-13,Sensex CE & PE - Thanos,PE,20,674.6,779.6,2100.0,buy,15000
-2026-02-13,Nifty Weekly,PE,65,111.15,169.8,3812.25,weekly,15000
-2026-02-13,Sensex Weekly,PE,20,425.9,480.9,1100.0,weekly,15000
 2026-02-13,Nifty PE,PE,65,251.2,299.1,3113.5,buy,15000
 2026-02-13,Sensex PE,PE,20,674.6,774.6,2000.0,buy,15000
 2026-02-13,BankNifty Selling,CE+PE,30,868.1,841.6,795.0,sell,265000
@@ -9224,6 +9231,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-13,Nifty Combo,PE,65,251.2,276.35,1634.75,buy,15000
 2026-02-13,Nifty PE Pro 1,PE,65,251.2,276.35,1634.75,buy,15000
 2026-02-13,Nifty PE 2.0 - Loki,PE,65,251.2,318.85,4397.25,buy,15000
+2026-02-13,Nifty Weekly,PE,65,111.15,169.8,3812.2,weekly,15000
+2026-02-13,Sensex Weekly,PE,20,425.9,484.9,1180.0,weekly,15000
 2026-02-16,Sensex CE,CE,20,587.25,527.35,-1198.0,buy,15000
 2026-02-16,BankNifty CE,CE,30,528.4,495.1,-999.0,buy,25000
 2026-02-16,BankNifty CE,CE,30,502.3,639.3,4110.0,buy,25000
@@ -9263,9 +9272,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-19,Nifty Combo,PE,65,266.75,240.1,-1732.25,buy,15000
 2026-02-19,Nifty PE Pro 1,PE,65,266.75,240.1,-1732.25,buy,15000
 2026-02-19,Nifty PE 2.0 - Loki,PE,65,266.75,236.75,-1950.0,buy,15000
-2026-02-20,Nifty Weekly,PE,65,135,105,-1950.0,weekly,15000
-2026-02-20,Sensex Weekly,PE,20,508.1,514.1,120.0,weekly,15000
 2026-02-20,BankNifty Selling,CE+PE,30,619.0,711.8,-2784.0,sell,265000
+2026-02-20,Nifty Weekly,PE,65,135,141,390.0,weekly,15000
+2026-02-20,Sensex Weekly,PE,20,508.1,514.1,120.0,weekly,15000
 2026-02-23,Sensex CE Pro 7,CE,20,507.5,431.4,-1522.0,buy,15000
 2026-02-23,Nifty Selling,CE+PE,65,208.95,169.55,2561.0,sell,265000
 2026-02-23,Nifty Hedging 60K,CE+PE,65,211.55,211.5,-3.25,sell,75000
@@ -9304,11 +9313,11 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-02-26,BankNifty CE,CE,30,801.15,849.9,1462.5,buy,25000
 2026-02-26,Nifty Selling,CE+PE,65,192.7,172.4,1319.5,sell,265000
 2026-02-26,Nifty Hedging 60K,CE+PE,65,303.5,332.45,-2018.25,sell,75000
-2026-02-27,Nifty Weekly,PE,65,137.5,183.5,2990.0,weekly,15000
-2026-02-27,Sensex Weekly,PE,20,548.85,656.85,2160.0,weekly,15000
 2026-02-27,Nifty Hedging 60K,CE,65,117.0,80.95,2206.75,sell,75000
 2026-02-27,Nifty PE Pro 1,PE,65,253.55,228.2,-1647.75,buy,15000
 2026-02-27,Nifty PE 2.0 - Loki,PE,65,232.8,288.8,3640.0,buy,15000
+2026-02-27,Nifty Weekly,PE,65,137.5,184.5,3055.0,weekly,15000
+2026-02-27,Sensex Weekly,PE,20,548.85,657.85,2180.0,weekly,15000
 2026-03-02,BankNifty PE,PE,30,683.0,783.0,3000.0,buy,25000
 2026-03-02,Nifty Selling,CE+PE,65,202.95,114.45,5752.5,sell,265000
 2026-03-02,Nifty Hedging 60K,CE+PE,65,147.9,177.4,-1982.5,sell,75000
@@ -9332,12 +9341,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-05,Nifty CE,CE,65,254.6,293.45,2525.25,buy,15000
 2026-03-06,BankNifty PE,PE,30,694.2,796.75,3076.5,buy,25000
 2026-03-06,Sensex CE & PE - Thanos,PE,20,714.9,725.75,217.0,buy,15000
-2026-03-06,Nifty Weekly,PE,65,237.15,245.15,520.0,weekly,15000
-2026-03-06,Sensex Weekly,PE,20,899.95,915.95,320.0,weekly,15000
 2026-03-06,Sensex PE,PE,20,714.9,735.0,402.0,buy,15000
 2026-03-06,Sensex Selling,CE,20,523.4,507.95,323.0,sell,75000
 2026-03-06,Nifty Hedging 60K,CE+PE,65,520.1,544.1,-1560.0,sell,75000
 2026-03-06,Nifty PE 2.0 - Loki,PE,65,247.4,227.35,-1303.25,buy,15000
+2026-03-06,Nifty Weekly,PE,65,237.15,247.15,650.0,weekly,15000
+2026-03-06,Sensex Weekly,PE,20,899.95,915.95,320.0,weekly,15000
 2026-03-09,Sensex CE & PE - Thanos,PE,20,689.7,589.7,-2000.0,buy,15000
 2026-03-09,Nifty PE,PE,65,249.2,219.2,-1950.0,buy,15000
 2026-03-09,Sensex PE,PE,20,689.7,589.7,-2000.0,buy,15000
@@ -9363,8 +9372,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-13,Sensex CE & PE - Thanos,PE,20,697.95,802.95,2100.0,buy,15000
 2026-03-13,BankNifty PE,PE,30,692.1,692.55,13.5,buy,25000
 2026-03-13,Sensex CE & PE - Thanos,PE,20,705.45,810.45,2100.0,buy,15000
-2026-03-13,Nifty Weekly,PE,65,238.5,306.5,4420.0,weekly,15000
-2026-03-13,Sensex Weekly,PE,20,936,1136,4000.0,weekly,15000
 2026-03-13,Nifty PE,PE,65,242.9,212.9,-1950.0,buy,15000
 2026-03-13,Sensex PE,PE,20,697.95,797.95,2000.0,buy,15000
 2026-03-13,Sensex PE,PE,20,705.45,805.45,2000.0,buy,15000
@@ -9373,6 +9380,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-13,Nifty Combo,PE,65,242.9,206.5,-2366.0,buy,15000
 2026-03-13,Nifty PE Pro 1,PE,65,242.9,206.5,-2366.0,buy,15000
 2026-03-13,Nifty PE 2.0 - Loki,PE,65,242.9,212.9,-1950.0,buy,15000
+2026-03-13,Nifty Weekly,PE,65,238.5,307.5,4485.0,weekly,15000
+2026-03-13,Sensex Weekly,PE,20,936,1136,4000.0,weekly,15000
 2026-03-16,Sensex CE,CE,20,594.3,749.8,3110.0,buy,15000
 2026-03-16,Nifty Selling,CE+PE,65,196.35,280.9,-5495.75,sell,265000
 2026-03-16,Nifty Hedging 60K,CE,65,222.55,182.2,1927.25,sell,75000
@@ -9405,13 +9414,13 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-20,Sensex CE & PE - Thanos,PE,20,710.0,742.45,649.0,buy,15000
 2026-03-20,BankNifty CE,CE,30,500.55,522.55,660.0,buy,25000
 2026-03-20,BankNifty CE,CE,30,512.75,537.75,750.0,buy,25000
-2026-03-20,Nifty Weekly,PE,65,278.9,248.9,-1950.0,weekly,15000
-2026-03-20,Sensex Weekly,PE,20,948.05,1022.05,1480.0,weekly,15000
 2026-03-20,Nifty PE,PE,65,251.25,244.9,-412.75,buy,15000
 2026-03-20,Sensex PE,PE,20,709.95,641.55,-1368.0,buy,15000
 2026-03-20,Sensex PE,PE,20,710.0,740.8,616.0,buy,15000
 2026-03-20,BankNifty Selling,CE+PE,30,1861.6,1611.15,7513.5,sell,265000
 2026-03-20,Sensex Selling,CE,20,511.45,599.4,-1841.0,sell,75000
+2026-03-20,Nifty Weekly,PE,65,278.9,248.9,-1950.0,weekly,15000
+2026-03-20,Sensex Weekly,PE,20,948.05,1024.05,1520.0,weekly,15000
 2026-03-23,Sensex CE & PE - Thanos,PE,20,688.85,793.85,2100.0,buy,15000
 2026-03-23,Nifty PE,PE,65,243.95,295.6,3357.25,buy,15000
 2026-03-23,Sensex PE,PE,20,688.85,788.85,2000.0,buy,15000
@@ -9442,8 +9451,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-27,Sensex CE & PE - Thanos,PE,20,691.4,796.4,2100.0,buy,15000
 2026-03-27,BankNifty PE,PE,30,714.3,659.3,-1650.0,buy,25000
 2026-03-27,Sensex CE & PE - Thanos,PE,20,698.35,632.45,-1318.0,buy,15000
-2026-03-27,Nifty Weekly,PE,65,283.4,297.4,910.0,weekly,15000
-2026-03-27,Sensex Weekly,PE,20,1148.1,1190.1,840.0,weekly,15000
 2026-03-27,Nifty PE,PE,65,257.15,306.25,3191.5,buy,15000
 2026-03-27,Sensex PE,PE,20,691.4,791.4,2000.0,buy,15000
 2026-03-27,Sensex PE,PE,20,698.35,632.45,-1318.0,buy,15000
@@ -9453,6 +9460,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-03-27,Nifty Combo,PE,65,257.15,270.05,838.5,buy,15000
 2026-03-27,Nifty PE Pro 1,PE,65,257.15,270.05,838.5,buy,15000
 2026-03-27,Nifty PE 2.0 - Loki,PE,65,257.15,312.25,3581.5,buy,15000
+2026-03-27,Nifty Weekly,PE,65,283.4,298.4,975.0,weekly,15000
+2026-03-27,Sensex Weekly,PE,20,1148.1,1190.1,840.0,weekly,15000
 2026-03-30,Nifty Selling,CE+PE,65,186.6,266.45,-5190.25,sell,265000
 2026-03-30,Nifty Hedging 60K,CE+PE,65,178.0,201.65,-1582.75,sell,75000
 2026-04-01,Nifty CE Pro 5,CE,65,240.85,219.0,-1420.25,buy,15000
@@ -9561,8 +9570,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-04-23,Sensex Selling,CE,20,496.9,589.85,-1741.0,sell,75000
 2026-04-24,Sensex CE & PE - Thanos,PE,20,704.75,809.75,2100.0,buy,15000
 2026-04-24,Sensex CE & PE - Thanos,PE,20,696.4,801.4,2100.0,buy,15000
-2026-04-24,Nifty Weekly,PE,65,203.9,259.9,3640.0,weekly,15000
-2026-04-24,Sensex Weekly,PE,20,787.35,838.35,1020.0,weekly,15000
 2026-04-24,Nifty PE,PE,65,244.1,291.0,3048.5,buy,15000
 2026-04-24,Sensex PE,PE,20,704.75,804.75,2000.0,buy,15000
 2026-04-24,Sensex PE,PE,20,696.4,796.4,2000.0,buy,15000
@@ -9572,6 +9579,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-04-24,Nifty Combo,PE,65,244.1,280.75,2382.25,buy,15000
 2026-04-24,Nifty PE Pro 1,PE,65,244.1,280.75,2382.25,buy,15000
 2026-04-24,Nifty PE 2.0 - Loki,PE,65,248.0,305.25,3721.25,buy,15000
+2026-04-24,Nifty Weekly,PE,65,203.9,260.9,3705.0,weekly,15000
+2026-04-24,Sensex Weekly,PE,20,787.35,839.35,1040.0,weekly,15000
 2026-04-27,BankNifty CE,CE,30,524.65,464.65,-1800.0,buy,25000
 2026-04-27,BankNifty CE,CE,30,521.5,569.5,1440.0,buy,25000
 2026-04-27,Nifty Selling,CE+PE,65,205.45,168.1,2427.75,sell,265000
@@ -9646,10 +9655,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-06,Nifty CE,CE,65,251.25,369.55,7689.5,buy,15000
 2026-05-07,Nifty Selling,CE+PE,65,207.9,196.4,747.5,sell,265000
 2026-05-08,BankNifty PE,PE,30,697.55,642.55,-1650.0,buy,25000
-2026-05-08,Nifty Weekly,PE,65,175.25,189.25,910.0,weekly,15000
-2026-05-08,Sensex Weekly,PE,20,716.5,773.5,1140.0,weekly,15000
 2026-05-08,BankNifty Selling,CE+PE,30,1902.4,1868.05,1030.5,sell,265000
 2026-05-08,Nifty Hedging 60K,CE+PE,65,366.7,390.25,-1589.25,sell,75000
+2026-05-08,Nifty Weekly,PE,65,175.25,190.25,975.0,weekly,15000
+2026-05-08,Sensex Weekly,PE,20,716.5,774.5,1160.0,weekly,15000
 2026-05-11,Sensex CE & PE - Thanos,PE,20,688.9,793.9,2100.0,buy,15000
 2026-05-11,Nifty PE,PE,65,263.25,318.0,3558.75,buy,15000
 2026-05-11,Sensex PE,PE,20,688.9,788.9,2000.0,buy,15000
@@ -9678,9 +9687,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-14,Sensex Selling,PE,20,456.9,175.35,5023.0,sell,75000
 2026-05-14,Nifty Hedging 60K,PE,65,209.9,162.3,2106.0,sell,75000
 2026-05-14,Nifty Hedging 1.2L,PE,65,157.2,115.0,2463.5,sell,75000
+2026-05-15,BankNifty Selling,CE+PE,30,1701.65,1913.9,-6367.5,sell,265000
 2026-05-15,Nifty Weekly,PE,65,217.75,187.75,-1950.0,weekly,15000
 2026-05-15,Sensex Weekly,PE,20,794.2,704.2,-1800.0,weekly,15000
-2026-05-15,BankNifty Selling,CE+PE,30,1701.65,1913.9,-6367.5,sell,265000
 2026-05-18,Sensex CE & PE - Thanos,PE,20,688.45,793.45,2100.0,buy,15000
 2026-05-18,Nifty PE,PE,65,255.75,302.45,3035.5,buy,15000
 2026-05-18,Sensex PE,PE,20,688.45,788.45,2000.0,buy,15000
@@ -9743,8 +9752,6 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-29,Sensex CE & PE - Thanos,PE,20,709.85,682.8,-541.0,buy,15000
 2026-05-29,BankNifty CE,CE,30,820.25,734,-2587.5,buy,25000
 2026-05-29,BankNifty CE,CE,30,795,736,-1770.0,buy,25000
-2026-05-29,Nifty Weekly,PE,65,124.35,181.35,3705.0,weekly,15000
-2026-05-29,Sensex Weekly,PE,20,567.1,767.1,4000.0,weekly,15000
 2026-05-29,Nifty PE,PE,65,250.7,259.4,565.5,buy,15000
 2026-05-29,Sensex PE,PE,20,674.1,774.1,2000.0,buy,15000
 2026-05-29,Sensex PE,PE,20,709.85,682.8,-541.0,buy,15000
@@ -9754,6 +9761,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-05-29,Nifty PE Pro 1,PE,65,250.7,238.2,-812.5,buy,15000
 2026-05-29,Nifty PE Pro 1,PE,65,240.9,216.85,-1563.25,buy,15000
 2026-05-29,Nifty PE 2.0 - Loki,PE,65,232.7,287.2,3542.5,buy,15000
+2026-05-29,Nifty Weekly,PE,65,124.35,182.35,3770.0,weekly,15000
+2026-05-29,Sensex Weekly,PE,20,567.1,767.1,4000.0,weekly,15000
 2026-06-01,BankNifty PE,PE,30,711.5,746.9,1062.0,buy,25000
 2026-06-01,Nifty Selling,CE+PE,65,197.05,266.35,-4504.5,sell,265000
 2026-06-01,Nifty Hedging 60K,CE+PE,65,205.35,236.15,-1898.0,sell,75000
@@ -9763,10 +9772,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-06-03,Nifty Hedging 60K,CE,65,274.55,231.7,1764.75,sell,75000
 2026-06-04,Nifty Selling,CE+PE,65,185.75,150.6,2284.75,sell,265000
 2026-06-04,Nifty PE 2.0 - Loki,PE,65,249.95,219.95,-1950.0,buy,15000
-2026-06-05,Nifty Weekly,PE,65,170.45,177.45,455.0,weekly,15000
-2026-06-05,Sensex Weekly,PE,20,614.15,643.15,580.0,weekly,15000
 2026-06-05,Nifty Hedging 60K,CE+PE,65,328.95,299.65,1475.5,sell,75000
 2026-06-05,Nifty PE 2.0 - Loki,PE,65,261.65,266.65,325.0,buy,15000
+2026-06-05,Nifty Weekly,PE,65,170.45,179.45,585.0,weekly,15000
+2026-06-05,Sensex Weekly,PE,20,614.15,646.15,640.0,weekly,15000
 2026-06-08,Sensex CE & PE - Thanos,PE,20,687.95,587.95,-2000.0,buy,15000
 2026-06-08,Sensex CE & PE - Thanos,PE,20,697.65,677.0,-413.0,buy,15000
 2026-06-08,Nifty PE,PE,65,260.3,230.3,-1950.0,buy,15000
@@ -9859,13 +9868,13 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-06-18,Sensex CE F1,CE,40,625.45,610.2,-610.0,buy,15000
 2026-06-18,Sensex CE Pro 6,CE,20,523.55,511.95,-232.0,buy,15000
 2026-06-19,Sensex CE & PE - Thanos,PE,20,719.25,824.25,2100.0,buy,15000
-2026-06-19,Nifty Weekly,PE,65,137.1,107.1,-1950.0,weekly,15000
-2026-06-19,Sensex Weekly,PE,20,559,562,60.0,weekly,15000
 2026-06-19,Sensex PE,PE,20,719.25,819.25,2000.0,buy,15000
 2026-06-19,BankNifty Selling,CE+PE,30,1111.1,1147.5,-1092.0,sell,265000
 2026-06-19,Sensex Selling,CE,20,545.25,427.1,2147.0,sell,75000
 2026-06-19,Nifty Hedging 60K,CE+PE,65,275.0,305.0,-1950.0,sell,75000
 2026-06-19,Nifty PE 2.0 - Loki,PE,65,251.5,251.1,-26.0,buy,15000
+2026-06-19,Nifty Weekly,PE,65,137.1,107.1,-1950.0,weekly,15000
+2026-06-19,Sensex Weekly,PE,20,559,563,80.0,weekly,15000
 2026-06-22,BankNifty CE,CE,30,473.4,459,-432.0,buy,25000
 2026-06-22,Sensex CE Pro 7,CE,20,478.95,482.75,76.0,buy,15000
 2026-06-22,Nifty Selling,CE+PE,65,194.55,152.45,2736.5,sell,265000
@@ -10074,12 +10083,12 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-07-24,Sensex CE & PE - Thanos,PE,20,692.5,797.5,2100.0,buy,15000
 2026-07-24,BankNifty CE,CE,30,502.85,737.85,7050.0,buy,25000
 2026-07-24,BankNifty CE,CE,30,492.35,432.35,-1800.0,buy,25000
-2026-07-24,Nifty Weekly,PE,65,141.2,169.2,1820.0,weekly,15000
-2026-07-24,Sensex Weekly,PE,20,584.4,683.4,1980.0,weekly,15000
 2026-07-24,Sensex PE,PE,20,692.5,792.5,2000.0,buy,15000
 2026-07-24,BankNifty Selling,CE+PE,30,757.35,870.9,-3406.5,sell,265000
 2026-07-24,Sensex Selling,CE,20,503.05,374.45,2428.0,sell,75000
 2026-07-24,Nifty Hedging 60K,CE+PE,65,276.55,240.55,1820.0,sell,75000
+2026-07-24,Nifty Weekly,PE,65,141.2,169.2,1820.0,weekly,15000
+2026-07-24,Sensex Weekly,PE,20,584.4,684.4,2000.0,weekly,15000
 2026-07-27,Sensex CE,CE,20,592.85,554.6,-765.0,buy,15000
 2026-07-27,Nifty CE Pro 5,CE,65,269.0,243.05,-1686.75,buy,15000
 2026-07-27,Nifty Selling,CE+PE,65,190.3,173.6,1085.5,sell,265000
@@ -10165,11 +10174,11 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-06,BankNifty CE,CE,30,811.05,830.7,589.5,buy,25000
 2026-08-06,Nifty Selling,CE+PE,65,185.55,187.65,-136.5,sell,265000
 2026-08-07,BankNifty CE,CE,30,785.6,751.1,-1035.0,buy,25000
-2026-08-07,Nifty Weekly,PE,65,142,147,325.0,weekly,15000
-2026-08-07,Sensex Weekly,PE,20,542.05,580.05,760.0,weekly,15000
 2026-08-07,BankNifty Selling,CE+PE,30,1322.3,1262.05,1807.5,sell,265000
 2026-08-07,Nifty Hedging 60K,CE+PE,65,269.45,299.45,-1950.0,sell,75000
 2026-08-07,Nifty PE 2.0 - Loki,PE,65,252.25,251.9,-22.75,buy,15000
+2026-08-07,Nifty Weekly,PE,65,142,147,325.0,weekly,15000
+2026-08-07,Sensex Weekly,PE,20,542.05,580.05,760.0,weekly,15000
 2026-08-10,Sensex PE,PE,20,702.1,676.85,-505.0,buy,15000
 2026-08-10,Nifty Selling,CE+PE,65,196.7,154.4,2749.5,sell,265000
 2026-08-10,Sensex Selling,CE,20,539.15,556.95,-300.0,sell,75000
@@ -10200,14 +10209,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-13,Nifty Selling,CE+PE,65,192.15,161.1,2018.25,sell,265000
 2026-08-13,Nifty Hedging 60K,CE+PE,65,246.7,236.05,419.25,sell,75000
 2026-08-14,BankNifty CE,CE,30,478.35,475.6,-82.5,buy,25000
-2026-08-14,Nifty Weekly,PE,65,88.7,58.7,-1950.0,weekly,15000
-2026-08-14,Sensex Weekly,PE,20,376.6,286.6,-1800.0,weekly,15000
 2026-08-14,Nifty PE,PE,65,256.5,239.35,-1114.75,buy,15000
 2026-08-14,BankNifty Selling,CE+PE,30,996.05,906.2,2695.5,sell,265000
 2026-08-14,Nifty Hedging 60K,CE+PE,65,204.2,197.8,331.5,sell,75000
 2026-08-14,Nifty Combo,PE,65,265.7,237.1,-1859.0,buy,15000
 2026-08-14,Nifty PE Pro 1,PE,65,265.7,237.1,-1859.0,buy,15000
 2026-08-14,Nifty PE 2.0 - Loki,PE,65,256.5,239.35,-1114.75,buy,15000
+2026-08-14,Nifty Weekly,PE,65,88.7,58.7,-1950.0,weekly,15000
+2026-08-14,Sensex Weekly,PE,20,376.6,286.6,-1800.0,weekly,15000
 2026-08-17,BankNifty CE,CE,30,489.4,738.4,7470.0,buy,25000
 2026-08-17,Nifty PE,PE,65,246.5,296.0,3217.5,buy,15000
 2026-08-17,Sensex PE,PE,20,727.2,640.95,-1725.0,buy,15000
@@ -10252,9 +10261,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-20,Bank Nifty CE Pro 9,CE,30,742.85,818.0,2254.5,buy,25000
 2026-08-20,Nifty CE,CE,65,233.15,236.7,230.75,buy,15000
 2026-08-20,Nifty CE,CE,65,263.1,241.55,-1400.75,buy,15000
+2026-08-21,BankNifty Selling,CE+PE,30,515.45,592.7,-2317.5,sell,265000
 2026-08-21,Nifty Weekly,PE,65,90.25,86.15,-266.5,weekly,15000
 2026-08-21,Sensex Weekly,PE,20,366.15,305.25,-1218.0,weekly,15000
-2026-08-21,BankNifty Selling,CE+PE,30,515.45,592.7,-2317.5,sell,265000
 2026-08-24,Nifty PE,PE,65,261.1,310.0,3178.5,buy,15000
 2026-08-24,Sensex PE,PE,20,680.35,780.35,2000.0,buy,15000
 2026-08-24,Sensex PE,PE,20,714.45,646.05,-1368.0,buy,15000
@@ -10292,9 +10301,9 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-08-27,Nifty Combo,PE,65,244.4,230.85,-880.75,buy,15000
 2026-08-27,Nifty PE Pro 1,PE,65,244.4,230.85,-880.75,buy,15000
 2026-08-27,Nifty PE 2.0 - Loki,PE,65,244.4,228.55,-1030.25,buy,15000
-2026-08-28,Nifty Weekly,PE,65,85.95,101.95,1040.0,weekly,15000
-2026-08-28,Sensex Weekly,PE,20,333.35,334.35,20.0,weekly,15000
 2026-08-28,Nifty PE 2.0 - Loki,PE,65,233.35,260.15,1742.0,buy,15000
+2026-08-28,Nifty Weekly,PE,65,85.95,104.95,1235.0,weekly,15000
+2026-08-28,Sensex Weekly,PE,20,333.35,336.35,60.0,weekly,15000
 2026-08-31,Nifty PE,PE,65,235.1,256.7,1404.0,buy,15000
 2026-08-31,Sensex PE,PE,20,695.5,564.5,-2620.0,buy,15000
 2026-08-31,Nifty Selling,CE+PE,65,202.7,207.3,-299.0,sell,265000
@@ -10324,10 +10333,10 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-09-03,Nifty CE Pro 2,CE,65,254.05,262.0,516.75,buy,15000
 2026-09-03,Bank Nifty CE Pro 9,CE,30,694.75,688.25,-195.0,buy,25000
 2026-09-03,Nifty PE 2.0 - Loki,PE,65,236.8,236.6,-13.0,buy,15000
-2026-09-04,Nifty Weekly,PE,65,96.45,66.45,-1950.0,weekly,15000
 2026-09-04,Sensex Selling,PE,20,414.35,403.15,226.0,sell,75000
 2026-09-04,Nifty Hedging 60K,CE+PE,65,206.45,229.95,-1651.0,sell,75000
 2026-09-04,Nifty Hedging 1.2L,PE,65,148.7,164.35,-867.75,sell,75000
+2026-09-04,Nifty Weekly,PE,65,96.45,66.45,-1950.0,weekly,15000
 2026-09-07,Nifty PE,PE,65,261.7,289.5,1807.0,buy,15000
 2026-09-07,Sensex PE,PE,20,716.1,816.1,2000.0,buy,15000
 2026-09-07,Sensex PE,PE,20,688.15,625.55,-1252.0,buy,15000
@@ -10360,14 +10369,14 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-09-10,Sensex Selling,CE,20,527.95,610.8,-1943.0,sell,75000
 2026-09-10,Nifty Hedging 60K,CE+PE,65,233.45,263.45,-1950.0,sell,75000
 2026-09-10,Nifty PE 2.0 - Loki,PE,65,263.2,243.0,-1313.0,buy,15000
-2026-09-11,Nifty Weekly,PE,65,124,94,-1950.0,weekly,15000
-2026-09-11,Sensex Weekly,PE,20,531.2,441.2,-1800.0,weekly,15000
 2026-09-11,Nifty PE,PE,65,233.6,203.6,-1950.0,buy,15000
 2026-09-11,BankNifty Selling,CE+PE,30,1369.45,1210.85,4758.0,sell,265000
 2026-09-11,Nifty Hedging 60K,CE+PE,65,233.4,210.95,1140.75,sell,75000
 2026-09-11,Nifty Combo,PE,65,233.6,198.6,-2275.0,buy,15000
 2026-09-11,Nifty PE Pro 1,PE,65,233.6,198.6,-2275.0,buy,15000
 2026-09-11,Nifty PE 2.0 - Loki,PE,65,233.6,203.6,-1950.0,buy,15000
+2026-09-11,Nifty Weekly,PE,65,124,94,-1950.0,weekly,15000
+2026-09-11,Sensex Weekly,PE,20,531.2,441.2,-1800.0,weekly,15000
 2026-09-15,Sensex PE,PE,20,725.4,825.4,2000.0,buy,15000
 2026-09-15,Sensex PE,PE,20,663.35,673.05,194.0,buy,15000
 2026-09-15,Nifty Selling,CE+PE,65,167.6,241.4,-4797.0,sell,265000
@@ -10418,6 +10427,8 @@ const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
 2026-09-24,Nifty PE 2.0 - Loki,PE,65,262.55,281.8,1251.25,buy,15000
 2026-09-25,BankNifty Selling,CE+PE,30,677.0,778.55,-3046.5,sell,265000
 2026-09-25,Nifty PE 2.0 - Loki,PE,65,262.35,235.9,-1719.25,buy,15000
+2026-09-25,Nifty Weekly,PE,65,116.3,124.3,520.0,weekly,15000
+2026-09-25,Sensex Weekly,PE,20,436.8,449.8,260.0,weekly,15000
 2026-09-28,Nifty PE,PE,65,231.5,280.85,3207.75,buy,15000
 2026-09-28,Sensex PE,PE,20,671.2,771.2,2000.0,buy,15000
 2026-09-28,Sensex PE,PE,20,729.65,829.65,2000.0,buy,15000
@@ -11154,6 +11165,7 @@ function renderCourse() {
       '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Basic + Premium + Pro' : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
+      '<div class="cr-gift">🎁 + Nifty &amp; Sensex Weekly strategies with conditions, free</div>' +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
   }).join('');
@@ -11925,6 +11937,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cr-step"><b><i>3</i>Deploy safely</b><p>Lots, max loss, stop-loss, timing and broker setup — run it in your own account.</p></div>
     <div class="cr-step"><b><i>4</i>Backtest &amp; review</b><p>Test it yourself, read the results, and adjust rules on your own.</p></div>
   </div>
+  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span><b>FREE with any plan:</b> Both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions.</span></div>
   <div class="cr-grid" id="cr-grid"></div>
   <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
     <span>🎥 Tamil video lessons</span><span>♾️ Lifetime access to recordings</span><span>🧱 Step-by-step Quantman build</span>
