@@ -11134,11 +11134,11 @@ function renderPlanBT() {
 
 /* ── Course page ── */
 const COURSES = [
-  { id: 'basic', k: '#0284c7', name: 'Basic Course', who: 'Option Buying · Best for beginners', price: 4999, list: PLANS.basic },
-  { id: 'adv', k: '#0891b2', name: 'Advanced Option Buying', who: 'After Basic · Bank Nifty & multi-leg', price: 6999, list: ['BankNifty CE', 'BankNifty PE', 'Nifty PE 2.0 - Loki', 'Sensex CE & PE - Thanos', 'Nifty Combo'] },
-  { id: 'sell', k: '#7c3aed', name: 'Option Selling Course', who: 'Hedged selling · Higher margin', price: 9999, list: ['Nifty Selling', 'BankNifty Selling', 'Sensex Selling', 'Nifty Hedging 60K', 'Nifty Hedging 1.2L', 'Nifty Trend Based'] },
+  { id: 'basic', k: '#0284c7', name: 'Basic Course', who: 'Basic plan · Option Buying · Best for beginners', price: 4999, list: PLANS.basic },
+  { id: 'adv', k: '#0891b2', name: 'Advanced Option Buying', who: 'After Basic · Premium & Pro plan strategies', price: 6999, list: [...new Set([...PLANS.premium, ...PLANS.pro])].filter(n => !PLANS.basic.includes(n)) },
+  { id: 'sell', k: '#7c3aed', name: 'Option Selling Course', who: 'Pro Max - Selling plan · Hedged selling · Higher margin', price: 9999, list: PLANS.promax },
 ];
-COURSES.push({ id: 'all', k: '#059669', name: 'Complete Course', who: 'All buying + selling strategies', price: 17999, hot: 1, list: COURSES.flatMap(c => c.list) });
+COURSES.push({ id: 'all', k: '#059669', name: 'Complete Course', who: 'All buying + selling strategies', price: 17999, hot: 1, list: [...new Set(COURSES.flatMap(c => c.list))] });
 function renderCourse() {
   const g = I('cr-grid'); if (!g) return;
   const full = COURSES.slice(0, 3).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
