@@ -1059,6 +1059,61 @@ body{padding-bottom:48px}
 @media(max-width:600px){.wa-float{bottom:58px!important}}
 .tip::after{display:none}.tip:hover::after,.tip:focus::after{display:block}.sr-cap .tip::after,.td-hero-r .tip::after{left:auto;right:-8px;transform:none}
 </style>
+<style>
+/* ── Layout polish · Dec 2026 ── */
+/* Backtest header: title left, margin + actions right */
+.bt-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-bottom:18px}
+.bt-top .section-sub{margin:4px 0 12px!important}
+.bt-top .bt-upd{display:inline-block;font-size:.8em}
+.bt-top-r{display:flex;align-items:stretch;gap:12px}
+.bt-capcard{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border:1px solid #bae6fd;border-radius:14px;padding:14px 20px;min-width:270px;box-shadow:0 12px 26px -22px rgba(3,105,161,.7)}
+.bt-capcard small{display:block;font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0369a1}
+.bt-capcard b{display:block;font-size:1.5em;font-weight:700;color:#0c4a6e;margin:4px 0 2px;letter-spacing:-.02em;white-space:nowrap}
+.bt-capcard .bt-capnote{display:block;text-align:left;margin:0;font-size:.78em;color:var(--muted)}
+.bt-capcard .bt-capnote:empty{display:none}
+.bt-top-act{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.bt-top-act button{padding:8px 14px;font-size:.82em;border-radius:20px;text-align:left}
+.bt-howto{border:1px dashed #93c5fd;background:#f0f7ff;color:#0369a1;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.bt-howto:hover{background:#e0f2fe}
+.bt-controls .bt-head{padding-bottom:10px}
+@media(max-width:900px){.bt-top{grid-template-columns:1fr;gap:14px}.bt-top-r{flex-wrap:wrap}.bt-capcard{flex:1 1 240px;min-width:0}.bt-top-act{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:600px){.bt-top-act{width:100%}.bt-top-act button{flex:1;text-align:center}.bt-capcard b{font-size:1.3em;white-space:normal}}
+
+/* Reviews: cards first, rating + submit form side by side at the bottom */
+#approved-reviews-section .testi-grid{margin-bottom:0}
+.rv-bottom{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start;margin-top:44px;padding-top:36px;border-top:1px solid var(--border)}
+.rv-side{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:sticky;top:96px}
+.rv-side .rating-hero{flex-wrap:nowrap;gap:22px;margin:10px 0 22px}
+.rv-side .rating-bars{flex:1}
+.rv-side .rbar-track{width:auto;flex:1}
+.rv-explore{width:100%;max-width:none!important;margin:0!important}
+.rv-main-h{margin-bottom:16px}
+@media(max-width:900px){.rv-bottom{grid-template-columns:1fr;gap:22px;margin-top:32px;padding-top:28px}.rv-side{position:static}}
+@media(max-width:600px){.rv-side .rating-hero{flex-direction:row;gap:16px}.rv-side .rating-num{font-size:2.8em}#review-form-wrap{padding:22px!important}}
+
+/* Indicators header: offer card beside the title */
+.ind-hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:24px;align-items:center;margin-bottom:26px}
+.ind-hdr .page-sub{margin-bottom:0!important}
+.ind-hdr .ind-free{flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:18px 20px}
+.ind-hdr .ab-btn{text-align:center;padding:11px 18px;font-size:.95em}
+@media(max-width:900px){.ind-hdr{grid-template-columns:1fr;gap:16px}}
+
+.ind-vids{margin-bottom:30px}
+.ind-vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ind-vcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ind-vcap{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.ind-vcap b{font-size:1em;font-weight:600;color:var(--text);line-height:1.35}
+.ind-vcap ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1}
+.ind-vcap li{position:relative;padding-left:22px;font-size:.86em;color:var(--muted);line-height:1.45}
+.ind-vcap li::before{content:'✓';position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:.72em;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ind-vcap a{align-self:flex-start;margin-top:4px;font-size:.84em;font-weight:600;color:#dc2626;text-decoration:none;white-space:nowrap}
+.ind-vcap a:hover{text-decoration:underline}
+@media(max-width:1000px){.ind-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ind-vgrid{grid-template-columns:1fr}}
+
+/* Desktop nav: keep every tab and the CTA inside the window */
+@media(min-width:1101px) and (max-width:1500px){.nav-links-row{gap:3px!important}.nav-links-row a{padding:6px 7px!important;font-size:.77em!important}.nav-brand{margin-right:6px}}
+</style>
 </head>
 <body>
 
@@ -11822,10 +11877,17 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="page-section" id="page-backtest">
 <div class="perf-wrap">
   <!-- ══════════ BACKTEST ══════════ -->
-  <div>
-    <div class="section-label">Hypothetical · Historical Backtest</div>
-    <div class="section-title">Strategy Backtest</div>
-    <p class="section-sub">Full history or a chosen period, in ₹, with slippage deducted on every trade.</p>
+  <div class="bt-top">
+    <div class="bt-top-l">
+      <div class="section-label">Hypothetical · Historical Backtest</div>
+      <div class="section-title">Strategy Backtest</div>
+      <p class="section-sub">Full history or a chosen period, in ₹, with slippage deducted on every trade.</p>
+      <span class="bt-upd" title="All strategies backtested again with their latest rules as of this date">🔄 Latest strategy update: 31 Oct 2026 · Backtest adjusted to latest rules</span>
+    </div>
+    <div class="bt-top-r">
+      <div class="bt-capcard" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"><small>Approx. Margin Utilized</small><b id="bt-cap">—</b><span id="bt-capnote" class="bt-capnote"></span></div>
+      <div class="bt-top-act"><button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button><button class="bt-howto" onclick="btGuide(1)">❔ How to use</button></div>
+    </div>
   </div>
   <div class="bth hide" id="bth">
     <div class="bth-l">
@@ -11850,9 +11912,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </div>
   </div>
-  <button class="bth-show" id="bth-show" onclick="btGuide(1)">❔ How to use the backtest</button>
   <div class="bt-controls">
-    <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings<span class="bt-upd" title="All strategies backtested again with their latest rules as of this date">🔄 Latest strategy update: 31 Oct 2026 · Backtest adjusted to latest rules</span><button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button></span><span class="bt-head-m" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker">Approx. Margin Utilized <b id="bt-cap">—</b><small id="bt-capnote" class="bt-capnote"></small></span></div>
+    <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings</span></div>
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
     <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="all">All Categories</option><option value="buy">Option Buying</option><option value="sell">Option Selling</option><option value="weekly">Weekly Option Buying</option><optgroup label="Plans"><option value="plan:basic" selected>🎯 Basic Plan · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium Plan · 9 strategies</option><option value="plan:pro">🚀 Pro Plan · 8 strategies</option><option value="plan:promax">⚖️ Pro Max - Selling · 6 strategies</option></optgroup></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
@@ -12084,13 +12145,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div class="page-section" id="page-plans">
 <div class="section-wrap">
+  <div class="ind-hdr">
+  <div>
   <div class="page-eyebrow">TradingView Indicators</div>
   <div class="page-h1">Algo Traders Tamil Indicators</div>
   <p class="page-sub">Built by us, used in our own trading. Clean charts, clear levels, real-time alerts — on Nifty, Bank Nifty &amp; Sensex.</p>
+  </div>
 
   <div class="ind-free">
     <div class="ind-free-l"><span class="ab-pill">LAUNCH OFFER</span><strong>Strategies + Indicators · 1 Month FREE</strong><span>Open a new Alice Blue account with our referral link and get 1-month FREE access to all Algo Traders Tamil strategies and indicators.</span></div>
     <a class="ab-btn" href="https://ekyc.aliceblueonline.com/?source=NDEL2080" target="_blank" rel="noopener">Open Free Account ↗</a>
+  </div>
   </div>
 
   <div class="ind-grid">
@@ -12120,6 +12185,24 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
 
+  <div class="ind-vids">
+    <div class="ind-h2">🎬 Useful Videos</div>
+    <div class="ind-vgrid">
+      <div class="ind-vcard">
+        <div class="ind-video"><iframe src="https://www.youtube.com/embed/V-0jc7H4xeE" title="What is Algo Trading and How it Works" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="ind-vcap"><b>What is Algo Trading and How it Works</b><ul><li>What algo trading means, in simple words</li><li>How rule-based entries and exits run automatically</li><li>Why it takes emotion out of trading</li></ul><a href="https://youtu.be/V-0jc7H4xeE" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
+      </div>
+      <div class="ind-vcard">
+        <div class="ind-video"><iframe src="https://www.youtube.com/embed/K38fY-cRCIY" title="Camarilla + CPR Setup" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="ind-vcap"><b>Camarilla + CPR Setup</b><ul><li>What CPR and Camarilla levels are</li><li>How the two work together on one chart</li><li>Reading the key levels before the market opens</li></ul><a href="https://youtu.be/K38fY-cRCIY" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
+      </div>
+      <div class="ind-vcard">
+        <div class="ind-video"><iframe src="https://www.youtube.com/embed/y4M2R99AK2k" title="Pivot Master Backtest vs Live Trading" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="ind-vcap"><b>Pivot Master Backtest vs Live Trading</b><ul><li>Pivot Master backtest and live trades, side by side</li><li>What changes when a strategy goes live</li><li>Why past results are not a promise of future returns</li></ul><a href="https://youtu.be/y4M2R99AK2k" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
+      </div>
+    </div>
+  </div>
+
   <div class="ind-steps-wrap">
     <div class="ind-h2">How to get 1-month free access</div>
     <div class="ind-steps">
@@ -12145,38 +12228,47 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="page-h1">What Our Traders Say</div>
   <p class="page-sub">Honest feedback from active subscribers. We show every review — good months and bad.</p>
 
-  <!-- rating hero -->
-  <div class="rating-hero">
-    <div class="rating-score">
-      <div class="rating-num">4.8</div>
-      <div class="rating-stars">★★★★★</div>
-      <div class="rating-count">Based on 200+ subscribers</div>
+  <!-- reviews first -->
+    <div id="approved-reviews-section" style="margin-top:0;display:block">
+    <div id="no-reviews-msg" style="display:none;text-align:center;padding:48px 24px;color:var(--muted)">
+      <div style="font-size:2.5em;margin-bottom:12px">⭐</div>
+      <div style="font-weight:600;font-size:1em;margin-bottom:6px;color:var(--text)">No Reviews Yet</div>
+      <div style="font-size:0.85em">Be the first to share your experience with Algo Traders Tamil!</div>
     </div>
-    <div class="rating-bars">
-      <div class="rbar"><span class="rbar-label">5★</span><div class="rbar-track"><div class="rbar-fill" style="width:85%"></div></div><span class="rbar-count">102</span></div>
-      <div class="rbar"><span class="rbar-label">4★</span><div class="rbar-track"><div class="rbar-fill" style="width:10%"></div></div><span class="rbar-count">12</span></div>
-      <div class="rbar"><span class="rbar-label">3★</span><div class="rbar-track"><div class="rbar-fill" style="width:4%"></div></div><span class="rbar-count">5</span></div>
-      <div class="rbar"><span class="rbar-label">2★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-count">1</span></div>
-      <div class="rbar"><span class="rbar-label">1★</span><div class="rbar-track"><div class="rbar-fill" style="width:0%"></div></div><span class="rbar-count">0</span></div>
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="page-eyebrow">Verified Reviews</div>
+      <div style="font-size:1.2em;font-weight:600;letter-spacing:-0.5px">Recent Community Reviews</div>
     </div>
+    <div id="approved-reviews-grid" class="testi-grid"></div>
   </div>
 
-  
-
-
-  <div style="text-align:center;margin-top:8px">
-    <button class="plan-btn pb-accent" style="max-width:320px;margin:0 auto" onclick="showPage('strategies');return false">Explore Our Strategies →</button>
-  </div>
-
-  <!-- ── SUBMIT A REVIEW ── -->
-  <div style="margin-top:56px;padding-top:40px;border-top:1px solid var(--border)">
-    <div style="text-align:center;margin-bottom:32px">
-      <div class="page-eyebrow">Share Your Experience</div>
-      <div class="page-h1" style="font-size:1.6em">Submit a Review</div>
-      <p class="page-sub" style="margin:0 auto">Your review will be visible after Mahesh approves it. All genuine reviews are published.</p>
+  <!-- ── RATING + SUBMIT A REVIEW (bottom) ── -->
+  <div class="rv-bottom">
+    <div class="rv-side">
+      <div class="page-eyebrow">Overall Rating</div>
+      <div class="rating-hero">
+        <div class="rating-score">
+          <div class="rating-num">4.8</div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">Based on 200+ subscribers</div>
+        </div>
+        <div class="rating-bars">
+          <div class="rbar"><span class="rbar-label">5★</span><div class="rbar-track"><div class="rbar-fill" style="width:85%"></div></div><span class="rbar-count">102</span></div>
+          <div class="rbar"><span class="rbar-label">4★</span><div class="rbar-track"><div class="rbar-fill" style="width:10%"></div></div><span class="rbar-count">12</span></div>
+          <div class="rbar"><span class="rbar-label">3★</span><div class="rbar-track"><div class="rbar-fill" style="width:4%"></div></div><span class="rbar-count">5</span></div>
+          <div class="rbar"><span class="rbar-label">2★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-count">1</span></div>
+          <div class="rbar"><span class="rbar-label">1★</span><div class="rbar-track"><div class="rbar-fill" style="width:0%"></div></div><span class="rbar-count">0</span></div>
+        </div>
+      </div>
+      <button class="plan-btn pb-accent rv-explore" onclick="showPage('strategies');return false">Explore Our Strategies →</button>
     </div>
-
-    <div id="review-form-wrap" style="max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px">
+    <div class="rv-main">
+      <div class="rv-main-h">
+        <div class="page-eyebrow">Share Your Experience</div>
+        <div class="page-h1" style="font-size:1.6em">Submit a Review</div>
+        <p class="page-sub" style="margin:0">Your review will be visible after Mahesh approves it. All genuine reviews are published.</p>
+      </div>
+    <div id="review-form-wrap" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px">
 
       <!-- Star selector -->
       <div style="margin-bottom:20px">
@@ -12238,25 +12330,12 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 
     <!-- Success state -->
-    <div id="review-success" style="display:none;max-width:480px;margin:0 auto;text-align:center;background:var(--surface);border:1px solid rgba(5,150,105,0.25);border-radius:16px;padding:40px">
+    <div id="review-success" style="display:none;text-align:center;background:var(--surface);border:1px solid rgba(5,150,105,0.25);border-radius:16px;padding:40px">
       <div style="font-size:3em;margin-bottom:12px">✅</div>
       <div style="font-size:1.2em;font-weight:600;margin-bottom:8px">Review Submitted!</div>
       <div style="font-size:0.88em;color:var(--muted2);line-height:1.6">Thank you! Mahesh will review and approve it shortly. Genuine reviews are always published.</div>
       <button onclick="resetReviewForm()" style="margin-top:20px;padding:10px 24px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:0.85em;font-weight:500;color:var(--muted2);cursor:pointer">Submit Another</button>
     </div>
-
-    <!-- Dynamic approved reviews from sheet -->
-    <div id="approved-reviews-section" style="margin-top:48px;display:block">
-      <div id="no-reviews-msg" style="display:none;text-align:center;padding:48px 24px;color:var(--muted)">
-        <div style="font-size:2.5em;margin-bottom:12px">⭐</div>
-        <div style="font-weight:600;font-size:1em;margin-bottom:6px;color:var(--text)">No Reviews Yet</div>
-        <div style="font-size:0.85em">Be the first to share your experience with Algo Traders Tamil!</div>
-      </div>
-      <div style="text-align:center;margin-bottom:24px">
-        <div class="page-eyebrow">Verified Reviews</div>
-        <div style="font-size:1.2em;font-weight:600;letter-spacing:-0.5px">Recent Community Reviews</div>
-      </div>
-      <div id="approved-reviews-grid" class="testi-grid"></div>
     </div>
   </div>
 
