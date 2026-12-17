@@ -1454,6 +1454,7 @@ body{padding-bottom:48px}
 .cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
 .cr-inc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:.82em}
 .cr-note{margin-top:16px;font-size:.76em;color:var(--muted);background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25);border-radius:10px;padding:10px 14px;line-height:1.55}
+#page-course .section-sub{font-size:1.02em;color:var(--muted2)}#page-course .cr-step b{font-size:1.05em}#page-course .cr-step p,#page-course .cr-card ul{font-size:.95em;color:var(--text)}#page-course .cr-card h3{font-size:1.2em}#page-course .cr-card .who,#page-course .cr-meta,#page-course .cr-gift,#page-course .cr-inc div{font-size:.9em;color:var(--muted2)}#page-course .cr-card .st{font-size:.8em;color:var(--muted2)}#page-course .cr-save,#page-course .cr-btn{font-size:.95em}#page-course .cr-wa{font-size:.88em}#page-course .cr-tag{font-size:.78em}#page-course .cr-inc h4{font-size:1em}#page-course .cr-note{font-size:.88em;color:var(--muted2)}
 @media(max-width:1000px){.cr-grid,.cr-steps{grid-template-columns:repeat(2,1fr)}.cr-inc div{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.cr-grid,.cr-steps,.cr-inc div{grid-template-columns:1fr}.cr-card.hot{order:-1}}
 .cmp-go{border:1px solid var(--accent);background:rgba(2,132,199,.08);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:.8em;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap}.cmp-go:hover{background:var(--accent);color:#fff}
@@ -1646,7 +1647,7 @@ body{padding-bottom:48px}
 
   <div class="ab-free ">
     <div class="ab-gift">🎁</div>
-    <div class="ab-txt"><span class="ab-pill">FREE WITH ANY PLAN</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy any plan and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
+    <div class="ab-txt"><span class="ab-pill">FREE WITH PREMIUM · PRO · PRO MAX</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy Premium, Pro or Pro Max and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
     <a class="ab-btn" href="#course" onclick="showPage('course');return false">View Plans ↗</a>
   </div>
 
@@ -11206,21 +11207,21 @@ const COURSES = [
   { id: 'pro', k: '#ea580c', name: 'Pro Plan', who: 'Pro plan · Option Buying', price: 7999, list: PLANS.pro },
   { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Pro Max - Selling plan · Hedged selling · Higher margin', price: 9999, list: PLANS.promax },
 ];
-const CR_BUY = ['basic', 'premium', 'pro'];
-COURSES.push({ id: 'all', k: '#059669', name: 'Complete Option Buying Package', who: 'All Basic, Premium and Pro strategies · Option Buying', price: 14999, hot: 1, list: [...new Set([...PLANS.basic, ...PLANS.premium, ...PLANS.pro])] });
+const CR_BUY = ['premium', 'pro'];
+COURSES.push({ id: 'all', k: '#059669', name: 'Complete Option Buying Package', who: 'All Premium and Pro strategies · Option Buying', price: 14999, hot: 1, list: [...new Set([...PLANS.premium, ...PLANS.pro])] });
 function renderCourse() {
   const g = I('cr-grid'); if (!g) return;
   const full = COURSES.filter(c => CR_BUY.includes(c.id)).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
   g.innerHTML = COURSES.map(c => {
     const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' (' + inr(c.price) + ').');
-    const sl = c.id === 'all' ? '<li>Basic + Premium + Pro</li><li>All ' + c.list.length + ' buying strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
+    const sl = c.id === 'all' ? '<li>Premium + Pro</li><li>All ' + c.list.length + ' buying strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
     return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.hot ? '<span class="cr-tag">BEST VALUE</span>' : '') +
       '<h3>' + c.name + '</h3><div class="who">' + c.who + '</div>' +
       '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
-      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Basic + Premium + Pro' : '') + '</div>' +
+      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Premium + Pro' : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
-      '<div class="cr-gift">🎁 + Nifty &amp; Sensex Weekly strategies with conditions, free</div>' +
+      (c.id === 'basic' ? '' : '<div class="cr-gift">🎁 + Nifty &amp; Sensex Weekly strategies with conditions, free</div>') +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
   }).join('');
@@ -11998,7 +11999,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cr-step"><b><i>3</i>Deploy safely</b><p>Lots, max loss, stop-loss, timing and broker setup — run it in your own account.</p></div>
     <div class="cr-step"><b><i>4</i>Backtest &amp; review</b><p>Test it yourself, read the results, and adjust rules on your own.</p></div>
   </div>
-  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span><b>FREE with any plan:</b> Both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions.</span></div>
+  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span><b>FREE with Premium, Pro &amp; Pro Max plans:</b> Both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions.</span></div>
   <div class="cr-grid" id="cr-grid"></div>
   <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
     <span>🎥 Tamil video lessons</span><span>♾️ Lifetime access to recordings</span><span>🧱 Step-by-step Quantman build</span>
