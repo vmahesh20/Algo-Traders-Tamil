@@ -11205,7 +11205,7 @@ function renderPlanBT() {
 /* ── Course page ── */
 const COURSES = [
   { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
-  { id: 'premium', k: '#059669', name: 'Premium', who: 'All Option Buying strategies · Premium + Pro combined', price: 6999, old: 14999, hot: 1, list: [...new Set([...PLANS.premium, ...PLANS.pro])] },
+  { id: 'premium', k: '#059669', name: 'Premium', price: 6999, old: 14999, hot: 1, list: [...new Set([...PLANS.premium, ...PLANS.pro])] },
   { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'All Option Selling strategies · Hedged selling · Higher margin', price: 6999, old: 9999, list: PLANS.promax },
 ];
 const CR_OFFER = 'New Year Offer · valid till 1 Jan';
@@ -11215,7 +11215,7 @@ function renderCourse() {
   g.innerHTML = COURSES.map(c => {
     const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' course (' + inr(c.price) + (c.old ? ' New Year Offer' : '') + ').');
     return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.old ? '<span class="cr-tag">🎉 NEW YEAR OFFER</span>' : '') +
-      '<h3>' + c.name + '</h3><div class="who">' + c.who + '</div>' +
+      '<h3>' + c.name + '</h3>' + (c.who ? '<div class="who">' + c.who + '</div>' : '') +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' + CR_OFFER : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
