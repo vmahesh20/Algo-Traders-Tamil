@@ -11017,6 +11017,7 @@ function renderBacktest() {
   I('bt-range').innerHTML = 'Window: ' + (rows.length ? fmtDay(rows[0].date) + ' → ' + fmtDay(rows[rows.length - 1].date) : '—') + ' <i>·</i> 🔒 Last 3 months hidden as per SEBI norms <i>·</i> Slippage ' + (slipRs() ? '₹' + slip + ' flat' : slip + '% of traded value') + ' per trade · ' + LOTS + ' lot' + (LOTS > 1 ? 's' : '') + ' · ' + (() => { const ts = [...new Set([...new Set(BT.map(r => r.strategy))].filter(inScope).map(typeOf))]; return ts.includes('sell') && ts.some(t => t !== 'sell') ? 'max 1% buying · 0.5% selling' : 'max ' + scopeSlipMax() + '%'; })();
 
   if (!rows.length) {
+    if (I('bt-capreq')) I('bt-capreq').textContent = '';
     I('bt-wrap').style.display = 'none';
     const e = I('bt-empty'); e.style.display = 'block';
     e.innerHTML = '<strong>Backtest data not available</strong>Please check back shortly.';
@@ -11063,6 +11064,7 @@ function renderBacktest() {
   I('bt-trades').textContent = T + ' trades · ' + days + ' days';
   I('bt-exp').textContent = fr(exp);
   I('bt-dd').textContent = maxDD ? fr(-maxDD) : '₹0';
+  { const rq = I('bt-capreq'), c = getCap(); if (rq) rq.textContent = c ? 'Recommended capital ≈ ₹' + Math.round(c + 2 * maxDD).toLocaleString('en-IN') + ' (Utilized margin + 2× Max drawdown)' : ''; }
   const ddT = maxDD ? new Set(TX.slice(ddSI + 1, ddEI + 1).map(t => t.r.date + t.r.strategy)).size : 0;
   I('bt-dd-sub').textContent = maxDD ? ddT + ' trades · ' + fmtDay(ddStart) + ' → ' + fmtDay(ddEnd) : 'No drawdown';
   I('bt-rr').textContent = '1 : ' + rr.toFixed(2);
@@ -11885,7 +11887,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="bt-upd" title="All strategies backtested again with their latest rules as of this date">🔄 Latest strategy update: 31 Oct 2026 · Backtest adjusted to latest rules</span>
     </div>
     <div class="bt-top-r">
-      <div class="bt-capcard" title="Approx. margin utilized per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"><small>Approx. Margin Utilized</small><b id="bt-cap">—</b><span id="bt-capnote" class="bt-capnote"></span></div>
+      <div class="bt-capcard" title="Utilized margin per lot · Nifty &amp; Sensex ₹15,000 · Bank Nifty ₹25,000 · Varies with premium &amp; broker"><small>Utilized Margin</small><b id="bt-cap">—</b><span id="bt-capnote" class="bt-capnote"></span><span id="bt-capreq" class="bt-capnote" style="color:var(--text);font-weight:600"></span></div>
       <div class="bt-top-act"><button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button><button class="bt-howto" onclick="btGuide(1)">❔ How to use</button></div>
     </div>
   </div>
