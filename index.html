@@ -1441,6 +1441,8 @@ body{padding-bottom:48px}
 .cr-tag{position:absolute;top:-12px;right:14px;background:var(--k);color:#fff;font-size:.68em;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
 .cr-card h3{margin:0;font-size:1.02em;color:var(--k)}.cr-card .who{font-size:.76em;color:var(--muted);margin:2px 0 10px}
 .cr-price{font-family:'Playfair Display',Georgia,serif;font-size:1.9em;font-weight:700;color:var(--text);line-height:1.1}.cr-price small{font-family:var(--font);font-size:.4em;color:var(--muted);font-weight:500;margin-left:4px}
+.cr-was{font-size:.95em;color:var(--muted2);margin:4px 0 2px}.cr-was s{color:#dc2626;font-weight:700;font-size:1.15em;text-decoration-thickness:2px;margin-left:4px}.cr-ny{display:inline-block;align-self:flex-start;font-size:.78em;font-weight:700;color:#fff;background:linear-gradient(90deg,#059669,#7c3aed);padding:3px 10px;border-radius:20px;margin-bottom:4px}
+.cr-offer{margin:0 0 16px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#059669,#7c3aed);color:#fff;font-weight:700;font-size:1.05em;text-align:center}
 .cr-save{font-size:.74em;color:#047857;font-weight:600;min-height:1.2em;margin:2px 0 8px}
 .cr-meta{font-size:.76em;color:var(--muted2);background:var(--surface2);border-radius:8px;padding:6px 9px;margin-bottom:10px}
 .cr-card ul{list-style:none;padding:0;margin:0 0 12px;font-size:.8em;line-height:1.55}.cr-card ul li:before{content:'✓ ';color:var(--k);font-weight:700}
@@ -1454,7 +1456,7 @@ body{padding-bottom:48px}
 .cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
 .cr-inc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:.82em}
 .cr-note{margin-top:16px;font-size:.76em;color:var(--muted);background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25);border-radius:10px;padding:10px 14px;line-height:1.55}
-#page-course .section-sub{font-size:1.02em;color:var(--muted2)}#page-course .cr-step b{font-size:1.05em}#page-course .cr-step p,#page-course .cr-card ul{font-size:.95em;color:var(--text)}#page-course .cr-card h3{font-size:1.2em}#page-course .cr-card .who,#page-course .cr-meta,#page-course .cr-gift,#page-course .cr-inc div{font-size:.9em;color:var(--muted2)}#page-course .cr-card .st{font-size:.8em;color:var(--muted2)}#page-course .cr-save,#page-course .cr-btn{font-size:.95em}#page-course .cr-wa{font-size:.88em}#page-course .cr-tag{font-size:.78em}#page-course .cr-inc h4{font-size:1em}#page-course .cr-note{font-size:.88em;color:var(--muted2)}
+#page-course .section-sub{font-size:1.02em;color:var(--muted2)}#page-course .cr-step b{font-size:1.05em}#page-course .cr-step p,#page-course .cr-card ul{font-size:.95em;color:var(--text)}#page-course .cr-card h3{font-size:1.7em;font-weight:800;line-height:1.15}#page-course .cr-card .who,#page-course .cr-meta,#page-course .cr-gift,#page-course .cr-inc div{font-size:.9em;color:var(--muted2)}#page-course .cr-card .st{font-size:.8em;color:var(--muted2)}#page-course .cr-save,#page-course .cr-btn{font-size:.95em}#page-course .cr-wa{font-size:.88em}#page-course .cr-tag{font-size:.78em}#page-course .cr-inc h4{font-size:1em}#page-course .cr-note{font-size:.88em;color:var(--muted2)}
 @media(max-width:1000px){.cr-grid,.cr-steps{grid-template-columns:repeat(2,1fr)}.cr-inc div{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.cr-grid,.cr-steps,.cr-inc div{grid-template-columns:1fr}.cr-card.hot{order:-1}}
 .cmp-go{border:1px solid var(--accent);background:rgba(2,132,199,.08);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:.8em;font-weight:600;cursor:pointer;font-family:var(--font);white-space:nowrap}.cmp-go:hover{background:var(--accent);color:#fff}
@@ -1647,7 +1649,7 @@ body{padding-bottom:48px}
 
   <div class="ab-free ">
     <div class="ab-gift">🎁</div>
-    <div class="ab-txt"><span class="ab-pill">FREE WITH PREMIUM · PRO · PRO MAX</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy Premium, Pro or Pro Max and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
+    <div class="ab-txt"><span class="ab-pill">FREE WITH PREMIUM · PRO MAX</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy Premium or Pro Max and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
     <a class="ab-btn" href="#course" onclick="showPage('course');return false">View Plans ↗</a>
   </div>
 
@@ -11202,25 +11204,22 @@ function renderPlanBT() {
 
 /* ── Course page ── */
 const COURSES = [
-  { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Basic plan · Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
-  { id: 'premium', k: '#0891b2', name: 'Premium', who: 'Premium plan · Option Buying', price: 8999, list: PLANS.premium },
-  { id: 'pro', k: '#ea580c', name: 'Pro Plan', who: 'Pro plan · Option Buying', price: 7999, list: PLANS.pro },
-  { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Pro Max - Selling plan · Hedged selling · Higher margin', price: 9999, list: PLANS.promax },
+  { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
+  { id: 'premium', k: '#059669', name: 'Premium', who: 'All Option Buying strategies · Premium + Pro combined', price: 6999, old: 14999, hot: 1, list: [...new Set([...PLANS.premium, ...PLANS.pro])] },
+  { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'All Option Selling strategies · Hedged selling · Higher margin', price: 6999, old: 9999, list: PLANS.promax },
 ];
-const CR_BUY = ['premium', 'pro'];
-COURSES.push({ id: 'all', k: '#059669', name: 'Complete Option Buying Package', who: 'All Premium and Pro strategies · Option Buying', price: 14999, hot: 1, list: [...new Set([...PLANS.premium, ...PLANS.pro])] });
+const CR_OFFER = 'New Year Offer · valid till 1 Jan';
 function renderCourse() {
   const g = I('cr-grid'); if (!g) return;
-  const full = COURSES.filter(c => CR_BUY.includes(c.id)).reduce((s, c) => s + c.price, 0), inr = v => '₹' + v.toLocaleString('en-IN');
+  const inr = v => '₹' + v.toLocaleString('en-IN');
   g.innerHTML = COURSES.map(c => {
-    const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' (' + inr(c.price) + ').');
-    const sl = c.id === 'all' ? '<li>Premium + Pro</li><li>All ' + c.list.length + ' buying strategies disclosed</li>' : c.list.map(n => '<li>' + esc(n) + '</li>').join('');
-    return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.hot ? '<span class="cr-tag">BEST VALUE</span>' : '') +
+    const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' course (' + inr(c.price) + (c.old ? ' New Year Offer' : '') + ').');
+    return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.old ? '<span class="cr-tag">🎉 NEW YEAR OFFER</span>' : '') +
       '<h3>' + c.name + '</h3><div class="who">' + c.who + '</div>' +
-      '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
-      '<div class="cr-save">' + (c.id === 'all' ? 'Save ' + inr(full - c.price) + ' vs ' + inr(full) + ' for Premium + Pro' : '') + '</div>' +
+      (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
+      '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' + CR_OFFER : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
-      '<div class="st">Strategies you learn</div><ul>' + sl + '</ul>' +
+      '<div class="st">Strategies you learn</div><ul>' + c.list.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
       (c.id === 'basic' ? '' : '<div class="cr-gift">🎁 + Nifty &amp; Sensex Weekly strategies with conditions, free</div>') +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
@@ -11999,7 +11998,8 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cr-step"><b><i>3</i>Deploy safely</b><p>Lots, max loss, stop-loss, timing and broker setup — run it in your own account.</p></div>
     <div class="cr-step"><b><i>4</i>Backtest &amp; review</b><p>Test it yourself, read the results, and adjust rules on your own.</p></div>
   </div>
-  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span><b>FREE with Premium, Pro &amp; Pro Max plans:</b> Both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions.</span></div>
+  <div class="cr-offer">🎉 New Year Offer — Premium (all 17 buying strategies) &amp; Pro Max Selling at just ₹6,999 each · Offer valid till 1st January</div>
+  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span><b>FREE with Premium &amp; Pro Max Selling:</b> Both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions.</span></div>
   <div class="cr-grid" id="cr-grid"></div>
   <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
     <span>🎥 Tamil video lessons</span><span>♾️ Lifetime access to recordings</span><span>🧱 Step-by-step Quantman build</span>
@@ -12747,10 +12747,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <select id="mPlanSelect" onchange="mUpdatePlan(this)" style="width:100%;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font);font-size:0.88em;outline:none;transition:.2s;font-weight:500;cursor:pointer">
           <optgroup label="Courses (one-time)">
           <option value="Basic|3999|₹3,999 one-time">Basic — ₹3,999 one-time</option>
-          <option value="Premium|7999|₹7,999 one-time">Premium — ₹7,999 one-time</option>
-          <option value="Pro Plan|7999|₹7,999 one-time">Pro Plan — ₹7,999 one-time</option>
-          <option value="Pro Max Selling|9999|₹9,999 one-time">Pro Max Selling — ₹9,999 one-time</option>
-          <option value="Complete Option Buying Package|14999|₹14,999 one-time">Complete Option Buying Package — ₹14,999 one-time</option>
+          <option value="Premium|6999|₹6,999 one-time">Premium (17 buying strategies) — ₹6,999 one-time</option>
+          <option value="Pro Max Selling|6999|₹6,999 one-time">Pro Max Selling — ₹6,999 one-time</option>
           </optgroup>
           <optgroup label="Yearly plans">
           <option value="Trader Plan|4999|₹4,999/year">Trader Plan — ₹4,999/year</option>
