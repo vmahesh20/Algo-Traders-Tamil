@@ -10828,7 +10828,7 @@ async function shareToday() {
     await loadH2C();
     const el = I('td-capture');
     const canvas = await html2canvas(el, { scale: Math.min(2, window.devicePixelRatio || 2) * 1.25, backgroundColor: '#eef2f7', useCORS: true, logging: false,
-      onclone: d => { const c = d.getElementById('td-capture'); c.style.padding = '18px'; c.style.width = innerWidth < 700 ? '540px' : '1200px'; d.querySelectorAll('.td-dot').forEach(x => x.style.animation = 'none'); d.querySelectorAll('.qm-l i').forEach(x => x.remove()); d.querySelectorAll('.tip').forEach(x => x.remove()); } });
+      onclone: d => { const c = d.getElementById('td-capture'); c.style.padding = '18px'; c.style.width = innerWidth < 700 ? '540px' : '1200px'; d.querySelectorAll('.td-dot').forEach(x => x.style.animation = 'none'); d.querySelectorAll('.qm-l i').forEach(x => x.remove()); d.querySelectorAll('.tip').forEach(x => x.remove()); const ft = d.createElement('div'); ft.style.cssText = 'margin-top:14px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,#0284c7,#059669);color:#fff;font:700 18px Inter,Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap'; ft.innerHTML = '<span>🌐 www.algotamil.com</span><span>💬 WhatsApp: 96555 16011</span>'; c.appendChild(ft); } });
     SHARE_BLOB = await new Promise(res => canvas.toBlob(res, 'image/png'));
     I('shm-img').src = URL.createObjectURL(SHARE_BLOB);
     I('shm').style.display = 'flex';
