@@ -1678,7 +1678,7 @@ body{padding-bottom:48px}
 
   <div class="ab-free ">
     <div class="ab-gift">🎁</div>
-    <div class="ab-txt"><span class="ab-pill">FREE WITH PREMIUM · PRO · PRO MAX</span><strong>Get both Weekly strategies free</strong><span class="ab-desc">Buy Premium, Pro or Pro Max and get both Weekly strategies, Nifty Weekly and Sensex Weekly, with their conditions, for free.</span></div>
+    <div class="ab-txt"><span class="ab-pill">FREE WITH EVERY COURSE</span><strong>Get free strategies with any course</strong><span class="ab-desc">Buy Basic, Premium or Pro and get +2 free strategies with their conditions. Pro Max Selling gets +4 free strategies.</span></div>
     <a class="ab-btn" href="#course" onclick="showPage('course');return false">View Plans ↗</a>
   </div>
 
@@ -11260,7 +11260,7 @@ function renderCourse() {
       '<div class="cr-meta">' + c.list.length + ' strategies' + (c.id === 'sell' ? '' : ' · <b>' + inr(Math.round(c.price / c.list.length)) + ' per strategy</b>') + ' · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       (c.why ? '<div class="cr-why">' + c.why + '</div>' : '') + '<div class="cr-idx">' + crIdx(c.list).map(x => '<span>' + x + '</span>').join('') + '</div>' + (k => k.dd ? '<div class="cr-capw" tabindex="0" onclick="">💰 Capital Reqd <span class="i">ⓘ</span><div class="cr-tip"><div>💰 Recommended capital ≈ <b>' + inr(k.t) + '</b></div><div>🧾 ' + (c.id === 'sell' ? 'Selling margin' : 'Order execution') + ' ≈ <b>' + inr(k.m) + '</b></div></div></div>' : '')(crCap(c.list)) +
       '<div class="st">What you learn</div><ul><li>' + c.list.length + ' fully explained ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</li><li>Entry, exit, stop-loss &amp; re-entry rules</li><li>Build &amp; deploy on Quantman</li></ul>' +
-      '<div class="cr-gift">🎁 ' + (c.id === 'sell' ? '+4 free strategies' : '+2 free strategies: Nifty &amp; Sensex Weekly') + ' with conditions</div>' +
+      '<div class="cr-gift">🎁 ' + (c.id === 'sell' ? '+4 free strategies' : '+2 free strategies') + ' with conditions</div>' +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
   }).join('');
@@ -12039,7 +12039,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cr-step"><b><i>4</i>Backtest &amp; review</b><p>Test it yourself, read the results, and adjust rules on your own.</p></div>
   </div>
   <div class="cr-offer">🎉 New Year Offer — Basic ₹3,999 · Premium ₹6,499 · Pro ₹6,999 · Pro Max Selling ₹6,999 · One-time · Valid till 1st January</div>
-  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span style="flex:1;min-width:0"><b>FREE with every course:</b> Basic, Premium &amp; Pro get +2 strategies (Nifty &amp; Sensex Weekly) with conditions. <b>Pro Max Selling gets +4 free strategies.</b></span></div>
+  <div class="cr-free"><span style="font-size:1.5em">🎁</span><span style="flex:1;min-width:0"><b>FREE with every course:</b> Basic, Premium &amp; Pro get +2 free strategies with conditions. <b>Pro Max Selling gets +4 free strategies.</b></span></div>
   <div class="cr-grid" id="cr-grid"></div>
   <div class="cr-note" style="text-align:center;margin:12px 0;font-size:1em;color:var(--text)">💬 Want a custom combination of strategies?<br>Add just <b>₹1,000 extra</b> to choose your own custom pick of strategies. <a href="https://wa.me/919655516011?text=Hi%20Mahesh%2C%20I%20want%20a%20custom%20combination%20of%20strategies." target="_blank" rel="noopener"><b>Ask on WhatsApp</b></a></div>
   <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
