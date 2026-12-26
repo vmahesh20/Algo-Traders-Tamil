@@ -1452,6 +1452,7 @@ body{padding-bottom:48px}
 .cr-btn:hover{filter:brightness(1.08)}
 .cr-free{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,rgba(180,83,9,0.12),rgba(5,150,105,0.08));border:1px solid rgba(180,83,9,0.35);font-size:.95em;color:var(--text)}
 .cr-free b{color:#b45309}
+.cr-capw{position:relative;display:inline-block;width:fit-content;align-self:flex-start;margin:0 0 10px;padding:4px 12px;border-radius:999px;border:1px dashed var(--k);color:var(--k);font-weight:600;font-size:.9em;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.cr-capw .i{font-size:.9em;opacity:.8}.cr-tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:88vw;white-space:nowrap;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 28px rgba(0,0,0,.18);color:var(--text);font-weight:400;font-size:.95em;line-height:1.5;cursor:default}.cr-tip b{color:var(--k)}.cr-tip small{display:block;color:var(--muted2);font-size:.85em;margin-top:4px}.cr-capw:hover .cr-tip,.cr-capw:focus .cr-tip,.cr-capw:focus-within .cr-tip{display:block}.cr-idx{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.cr-idx span{padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:.85em;font-weight:600}.cr-why{margin:0 0 10px;padding:7px 10px;border-radius:8px;background:rgba(5,150,105,0.10);color:#047857;font-weight:600;font-size:.95em}
 .cr-gift{margin:2px 0 10px;padding:7px 10px;border-radius:8px;background:rgba(180,83,9,0.09);color:#b45309;font-size:.8em;font-weight:600}
 .cr-wa{display:block;text-align:center;margin-top:8px;font-size:.78em;color:var(--muted2);text-decoration:underline}
 .cr-inc{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}.cr-inc h4{margin:0 0 10px;font-size:.9em}
@@ -11235,11 +11236,18 @@ function renderPlanBT() {
 /* ── Course page ── */
 const COURSES = [
   { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
-  { id: 'premium', k: '#059669', name: 'Premium', who: 'Option Buying · Nifty, Sensex, Bank Nifty & Finnifty', price: 6499, old: 7999, list: PLANS.premium },
+  { id: 'premium', k: '#059669', name: 'Premium', who: 'Option Buying · Nifty, Sensex, Bank Nifty & Finnifty', price: 6499, old: 7999, why: '✅ Only plan with the Finnifty strategy · needs less capital than Pro', list: PLANS.premium },
   { id: 'pro', k: '#d97706', name: 'Pro', who: 'Option Buying · Nifty, Sensex & Bank Nifty', price: 6999, old: 7999, hot: 1, list: PLANS.pro },
   { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Option Selling · 2 Non-Directional + 4 Directional', price: 6999, old: 9999, list: PLANS.promax },
 ];
 const CR_OFFER = 'New Year Offer · valid till 1 Jan';
+let CR_BT = null;
+function crCap(list) { /* margin (1 lot each) + 2x max drawdown over full backtest */
+  const src = BT.length ? BT : (CR_BT || (CR_BT = typeof BT_EMBED !== 'undefined' && BT_EMBED ? parseBT(BT_EMBED) : []));
+  let cum = 0, pk = 0, dd = 0; src.forEach(r => { if (list.includes(r.strategy)) { cum += r.pnl; pk = Math.max(pk, cum); dd = Math.max(dd, pk - cum); } });
+  const m = capOf(list), up = v => Math.ceil(v / 10000) * 10000; return { m: up(m), dd: Math.round(dd), t: up(m + 2 * dd) };
+}
+const crIdx = list => [['Nifty', /^nifty/i], ['Sensex', /^sensex/i], ['Bank Nifty', /^bank ?nifty/i], ['Finnifty', /^finnifty/i]].filter(x => list.some(n => x[1].test(n))).map(x => x[0]);
 function renderCourse() {
   const g = I('cr-grid'); if (!g) return;
   const inr = v => '₹' + v.toLocaleString('en-IN');
@@ -11250,6 +11258,7 @@ function renderCourse() {
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' + CR_OFFER : '') + '</div>' +
       '<div class="cr-meta">' + c.list.length + ' strategies' + (c.id === 'sell' ? '' : ' · <b>' + inr(Math.round(c.price / c.list.length)) + ' per strategy</b>') + ' · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
+      (c.why ? '<div class="cr-why">' + c.why + '</div>' : '') + '<div class="cr-idx">' + crIdx(c.list).map(x => '<span>' + x + '</span>').join('') + '</div>' + (k => k.dd ? '<div class="cr-capw" tabindex="0" onclick="">💰 Capital Reqd <span class="i">ⓘ</span><div class="cr-tip"><div>💰 Recommended capital ≈ <b>' + inr(k.t) + '</b></div><div>🧾 ' + (c.id === 'sell' ? 'Selling margin' : 'Order execution') + ' ≈ <b>' + inr(k.m) + '</b></div></div></div>' : '')(crCap(c.list)) +
       '<div class="st">What you learn</div><ul><li>' + c.list.length + ' fully explained ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</li><li>Entry, exit, stop-loss &amp; re-entry rules</li><li>Build &amp; deploy on Quantman</li></ul>' +
       (c.id === 'basic' ? '' : '<div class="cr-gift">🎁 + Nifty &amp; Sensex Weekly strategies' + (c.id === 'sell' ? ' + 0 DTE strategy' : '') + ' with conditions, free</div>') +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' +
@@ -12032,7 +12041,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="cr-offer">🎉 New Year Offer — Premium ₹6,499 · Pro ₹6,999 · Pro Max Selling ₹6,999 · Offer valid till 1st January</div>
   <div class="cr-free"><span style="font-size:1.5em">🎁</span><span style="flex:1;min-width:0"><b>FREE with Premium, Pro &amp; Pro Max Selling:</b> Nifty &amp; Sensex Weekly strategies with conditions. <b>Pro Max Selling also gets the 0 DTE strategy free.</b></span></div>
   <div class="cr-grid" id="cr-grid"></div>
-  <div class="cr-note" style="text-align:center;margin:12px 0;font-size:1em;color:var(--text)">💬 Want a custom combination of strategies? <a href="https://wa.me/919655516011?text=Hi%20Mahesh%2C%20I%20want%20a%20custom%20combination%20of%20strategies." target="_blank" rel="noopener"><b>Ask on WhatsApp</b></a></div>
+  <div class="cr-note" style="text-align:center;margin:12px 0;font-size:1em;color:var(--text)">💬 Want a custom combination of strategies? Add just <b>₹1,000 extra</b> to choose your own custom pick of strategies. <a href="https://wa.me/919655516011?text=Hi%20Mahesh%2C%20I%20want%20a%20custom%20combination%20of%20strategies." target="_blank" rel="noopener"><b>Ask on WhatsApp</b></a></div>
   <div class="cr-inc"><h4>🎓 Included in every course</h4><div>
     <span>🎥 Tamil video lessons</span><span>♾️ Lifetime access to recordings</span><span>🧱 Step-by-step Quantman build</span>
     <span>🛠️ Live deployment session</span><span>🎥 Doubt-clearing live session for 1 month</span><span>💬 WhatsApp doubt support</span>
