@@ -1441,6 +1441,7 @@ body{padding-bottom:48px}
 .cr-tag{position:absolute;top:-12px;right:14px;background:var(--k);color:#fff;font-size:.68em;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
 .cr-card h3{margin:0;font-size:1.02em;color:var(--k)}.cr-card .who{font-size:.76em;color:var(--muted);margin:2px 0 10px}
 .cr-price{font-family:'Playfair Display',Georgia,serif;font-size:1.9em;font-weight:700;color:var(--text);line-height:1.1}.cr-price small{font-family:var(--font);font-size:.4em;color:var(--muted);font-weight:500;margin-left:4px}
+.old-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:20px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:.72em;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:middle;white-space:nowrap}
 .cr-was{font-size:.95em;color:var(--muted2);margin:4px 0 2px}.cr-was s{color:#dc2626;font-weight:700;font-size:1.15em;text-decoration-thickness:2px;margin-left:4px}.cr-ny{display:inline-block;align-self:flex-start;font-size:.78em;font-weight:700;color:#fff;background:linear-gradient(90deg,#059669,#7c3aed);padding:3px 10px;border-radius:20px;margin-bottom:4px}
 .cr-offer{margin:0 0 16px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#059669,#7c3aed);color:#fff;font-weight:700;font-size:1.05em;text-align:center}
 .cr-save{font-size:.74em;color:#047857;font-weight:600;min-height:1.2em;margin:2px 0 8px}
@@ -1621,7 +1622,7 @@ body{padding-bottom:48px}
     </div>
     </div>
     <div class="td-catrow">
-      <div class="td-ms-lbl" id="td-mslbl"><span>This Month · by Plan</span><span class="td-mslbl-r">Today</span></div>
+      <div class="td-ms-lbl" id="td-mslbl"><span>This Month · by Plan <span class="old-tag">Old plans · New plans from 1 Jan</span></span><span class="td-mslbl-r">Today</span></div>
       <div class="td-split td-split5"><div class="td-ms" id="td-msb"><span>🎯 Basic Plan<small>4 strategies</small></span><b id="td-mob">—</b></div><div class="td-ms" id="td-msp"><span>🚀 Pro Plan<small>Basic + 2 · 6 strategies</small></span><b id="td-mop">—</b></div><div class="td-ms" id="td-mse"><span>⚡ Max Plan<small>All 9 strategies</small></span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling</span><b id="td-mos">—</b></div><div class="td-ms trig" id="td-mst"><span>🔔 Triggered Today<span class="tip" tabindex="0" data-tip="Strategies whose entry rules were met today and took a trade. Others stayed out — no forced trades.">i</span><em id="td-wl" class="td-trig-c"></em></span><b id="td-count">—</b></div></div>
     </div>
     <div class="td-note">ℹ️ All figures are <b>₹ per 1 lot</b> from our actual account · <b>Slippage included</b> · <b>Brokerage &amp; taxes not included</b> · For educational purposes only</div>
@@ -11822,7 +11823,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="hub-head"><div class="section-title">Strategy Hub</div><span class="section-label">Margin &amp; Deployment Guide</span></div>
   <p class="section-sub hub-sub">Approx. margin utilized, premium range, segment and Quantman credits for each strategy — per lot. <button class="cmp-go" onclick="goCmp()">⚖️ Compare Strategies</button></p>
   <div class="sr-kpis">
-    <div class="sr-kg buy"><div class="sr-kg-h">📈 Option Buying · Plans <span>small margin · limited loss</span></div><div class="sr-kg-row">
+    <div class="sr-kg buy"><div class="sr-kg-h">📈 Option Buying · Plans <span class="old-tag">Old plans · New plans from 1 Jan</span> <span>small margin · limited loss</span></div><div class="sr-kg-row">
     <div class="sr-kpi buy"><small>🎯 Basic Plan · 4 strategies</small><b>≈ ₹30,000</b><span>4 Quantman credits · ⭐ Best for beginners</span></div>
     <div class="sr-kpi buy"><small>🚀 Pro Plan · 6 strategies</small><b>≈ ₹55,000</b><span>6 Quantman credits</span></div>
     <div class="sr-kpi buy"><small>⚡ Max Plan · 9 strategies</small><b>≈ ₹1,00,000</b><span>9 Quantman credits</span></div>
@@ -12469,7 +12470,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>Which plan should I choose?</span><span class="faq-arr">▼</span>
+        <span>Which plan should I choose? <span class="old-tag">Old plans · New plans from 1 Jan</span></span><span class="faq-arr">▼</span>
       </button>
       <div class="faq-ans">
         <ul class="faq-list-inner">
