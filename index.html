@@ -1464,7 +1464,7 @@ body{padding-bottom:48px}
 
 /* Course page – larger, clearer text */
 #page-course{font-family:'Poppins',var(--font);font-size:16px;line-height:1.6}
-#page-course .cr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#page-course .cr-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}#page-course .cr-card{grid-column:span 4;font-size:.95em}#page-course .cr-card.cr-sell{grid-column:4 / span 6;font-size:1em}@media(max-width:1000px){#page-course .cr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#page-course .cr-card,#page-course .cr-card.cr-sell{grid-column:auto;font-size:1em}}
 #page-course .cr-card{padding:26px 26px 22px}
 #page-course .cr-card h3{font-size:2em;font-weight:800}
 #page-course .cr-card .who{font-size:1em;color:var(--text);font-weight:500}
@@ -11263,7 +11263,7 @@ function renderCourse() {
   const inr = v => '₹' + v.toLocaleString('en-IN');
   g.innerHTML = COURSES.map(c => {
     const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' course (' + inr(c.price) + ' New Year Offer' + ').');
-    return '<div class="cr-card' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR · BEST VALUE</span>' : '<span class="cr-tag">🎉 NEW YEAR OFFER</span>') +
+    return '<div class="cr-card cr-' + c.id + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR · BEST VALUE</span>' : '<span class="cr-tag">🎉 NEW YEAR OFFER</span>') +
       '<span class="cr-rtd">🚀 READY TO DEPLOY</span><h3>' + c.name + '</h3>' + (c.who ? '<div class="who">' + c.who + '</div>' : '') +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' : '') + CR_OFFER + '</div>' +
