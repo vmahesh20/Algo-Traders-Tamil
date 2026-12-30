@@ -17129,11 +17129,11 @@ function showMStep(n) {
 
 function mAckSync() {
   const t = /^Turbo/.test(_mPlan || '');
-  I('m-ack2').textContent = t ? 'I understand Turbo Plus gives access to our strategies on Quantman only. Strategy conditions are not shared or taught.' : 'I understand strategy conditions are confidential and view-only. I will not copy, share or resell them.';
+  I('m-ack2').textContent = t ? 'Turbo Plus gives access to our strategies on Quantman only. Strategy conditions are not shared or taught.' : 'Strategy conditions are confidential and view-only. I will not copy, share or resell them.';
   I('m-ack3').textContent = t ? 'strategy access is activated on Quantman' : 'the strategy conditions are shared';
 }
 function mGoStep2() {
-  if (I('m-ack') && [...document.querySelectorAll('.m-ackc')].some(c => !c.checked)) { alert('Please tick all 3 acknowledgement boxes to continue'); return; }
+  if (I('m-ack') && [...document.querySelectorAll('.m-ackc')].some(c => !c.checked)) { alert('Please tick the acknowledgement box to continue'); return; }
   const name = document.getElementById('mName').value.trim();
   const phone = document.getElementById('mPhone').value.trim();
   const email = document.getElementById('mEmail').value.trim();
@@ -18232,9 +18232,12 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="m-ack" id="m-ack">
         <b>📝 Acknowledgement (required)</b>
-        <label><input type="checkbox" class="m-ackc"><span>I understand this is <b>for education only</b>. Algo Traders Tamil is <b>not SEBI registered</b>, gives no buy/sell tips or advice, and promises no returns. Options trading carries substantial risk of loss.</span></label>
-        <label><input type="checkbox" class="m-ackc"><span><span id="m-ack2">I understand strategy conditions are confidential and view-only. I will not copy, share or resell them.</span></span></label>
-        <label><input type="checkbox" class="m-ackc"><span>I agree to the <a href="#" onclick="closeModal();showPage('sebi-disc');setTimeout(()=>I('refund-policy').scrollIntoView(),300);return false">Refund Policy</a>: <b>no refunds</b> once <span id="m-ack3">the strategy conditions are shared</span>.</span></label>
+        <ul style="margin:0;padding-left:18px;color:var(--text)">
+          <li><b>Education only</b> · Algo Traders Tamil is <b>not SEBI registered</b> · no buy/sell tips or advice · no returns promised · options trading carries substantial risk of loss.</li>
+          <li><span id="m-ack2">Strategy conditions are confidential and view-only. I will not copy, share or resell them.</span></li>
+          <li><a href="#" onclick="closeModal();showPage('sebi-disc');setTimeout(()=>I('refund-policy').scrollIntoView(),300);return false">Refund Policy</a>: <b>no refunds</b> once <span id="m-ack3">the strategy conditions are shared</span>.</li>
+        </ul>
+        <label><input type="checkbox" class="m-ackc"><span><b>I have read and agree to all of the above.</b></span></label>
       </div>
       <button class="mbtn" onclick="mGoStep2()">Continue to Payment →</button>
     </div>
