@@ -16296,7 +16296,7 @@ const PLAN_FROM = { 'Sensex PE': 'Premium', 'Sensex CE Pro 7': 'Premium', 'Nifty
 const PLAN_LBL = { basic: 'Basic Plan', premium: 'Premium Plan', pro: 'Pro Plan', promax: 'Pro Max - Selling', turbo4: 'Turbo Free F1–F4', turboplus: 'Turbo Plus F5–F9', turbo9: 'Turbo Free + Plus F1–F9' };
 const BT_TABS = {
   turbo: '<option value="plan:turbo4" selected>🚀 Turbo Free · F1–F4 · Nifty &amp; Sensex</option><option value="plan:turboplus">⚡ Turbo Plus · F5–F9 · ₹3,999</option>',
-  smart: '<option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option>'
+  smart: '<option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 + 4 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option>'
 };
 let BT_HOME = null;
 function btMount(mode) {
@@ -16619,7 +16619,7 @@ function renderPlanBT() {
 const COURSES = [
   { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
   { id: 'premium', k: '#059669', name: 'Premium', who: 'Option Buying · Nifty, Sensex, Bank Nifty & Finnifty', price: 6499, old: 7999, why: '✅ 9 strategies · only plan with Finnifty · covers all 4 indices', list: PLANS.premium },
-  { id: 'pro', k: '#d97706', name: 'Pro', who: 'Option Buying · Nifty &amp; Bank Nifty', price: 6999, old: 7999, hot: 1, list: PLANS.pro },
+  { id: 'pro', k: '#d97706', name: 'Pro', who: 'Option Buying · Nifty &amp; Bank Nifty', price: 6999, old: 7999, hot: 1, extra: 4, list: PLANS.pro },
   { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Option Selling · 2 Non-Directional + 4 Directional', price: 6999, old: 9999, list: PLANS.promax },
 ];
 const OFFER_END = Date.parse('2026-12-31T23:59:59+05:30');
@@ -16648,15 +16648,15 @@ function renderCourse() {
       '<span class="cr-rtd">🚀 READY TO DEPLOY</span><h3>' + c.name + '</h3>' + (c.who ? '<div class="who">' + c.who + '</div>' : '') +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' : '') + CR_OFFER + '</div>' +
-      '<div class="cr-meta">' + c.list.length + ' strategies' + (c.id === 'sell' ? '' : ' · <b>' + inr(Math.round(c.price / c.list.length)) + ' per strategy</b>') + ' · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
+      '<div class="cr-meta">' + crN(c) + ' strategies' + (c.id === 'sell' ? '' : ' · <b>' + inr(Math.round(c.price / (c.list.length + (c.extra || 0)))) + ' per strategy</b>') + ' · Practise from ' + inr(Math.min(...c.list.map(n => capOf([n])))) + ' margin / lot</div>' +
       (c.why ? '<div class="cr-why">' + c.why + '</div>' : '') + '<div class="cr-idx">' + crIdx(c.list).map(x => '<span>' + x + '</span>').join('') + '</div>' + (k => k.dd ? '<div class="cr-capw" tabindex="0" onclick="">💰 Utilized Margin <span class="i">ⓘ</span><div class="cr-tip"><div>💰 Recommended capital ≈ <b>' + inr(k.t) + '</b></div><div>🧾 ' + (c.id === 'sell' ? 'Selling margin' : 'Order execution') + ' ≈ <b>' + inr(k.m) + '</b></div></div></div>' : '')(crCap(c.list)) +
-      '<div class="st">What you learn</div><ul><li>' + c.list.length + ' fully explained ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</li><li>Entry, exit, stop-loss &amp; re-entry rules</li><li>Build &amp; deploy on Quantman</li></ul>' +
+      '<div class="st">What you learn</div><ul><li>' + crN(c) + ' fully explained ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</li><li>Entry, exit, stop-loss &amp; re-entry rules</li><li>Build &amp; deploy on Quantman</li></ul>' +
       '<div class="cr-gift ny-only">🎁 ' + (c.id === 'sell' ? '+4 free strategies' : '+2 free strategies') + ' with conditions</div>' +
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' + '<a href="#" class="cr-btlink" onclick="crBt(\'' + c.id + '\');return false">📊 Backtest this plan</a>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
     CR_FULL[c.id] = full;
     return '<div class="cr-card cr-mini' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '" onclick="crShow(\'' + c.id + '\')">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR</span>' : '<span class="cr-tag ny-only">🎉 NEW YEAR OFFER</span>') +
-      '<h3>' + c.name + '</h3><div class="who">' + c.list.length + ' ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</div>' +
+      '<h3>' + c.name + '</h3><div class="who">' + crN(c) + ' ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</div>' +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div>' : '<div class="cr-was">&nbsp;</div>') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-idx">' + crIdx(c.list).map(x => '<span>' + x + '</span>').join('') + '</div>' +
       '<button type="button" class="cr-more">View full details →</button>' +
@@ -16664,6 +16664,7 @@ function renderCourse() {
   }).join('');
 }
 let CR_FULL = {};
+const crN = c => c.list.length + (c.extra ? ' + ' + c.extra : '');
 function crShow(id) { if (!CR_FULL[id]) return; I('cr-pop-body').innerHTML = CR_FULL[id]; I('cr-pop').classList.add('open'); document.body.style.overflow = 'hidden'; }
 function crHide() { I('cr-pop').classList.remove('open'); document.body.style.overflow = ''; }
 function crPay(id) { crHide(); const c = COURSES.find(x => x.id === id); if (c) openModal(c.name, '₹' + c.price.toLocaleString('en-IN') + ' one-time'); }
@@ -17365,7 +17366,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="bt-controls">
     <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings</span></div>
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
-    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option></select></div>
+    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 + 4 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
     <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="1" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 1% for buying, 0.5% for selling"></div></div>
     <div><label for="bt-lots">No. of Lots</label><input id="bt-lots" type="number" min="1" max="100" step="1" value="1" oninput="onSlip()" onchange="getLots();onSlip()" style="width:80px" title="P&amp;L, slippage and capital scale with lots"></div>
@@ -18218,7 +18219,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <optgroup label="Courses (one-time)">
           <option value="Basic|3999|₹3,999 one-time">Basic — ₹3,999 one-time</option>
           <option value="Premium|6499|₹6,499 one-time">Premium (9 strategies) — ₹6,499 one-time</option>
-          <option value="Pro|6999|₹6,999 one-time">Pro (8 strategies) — ₹6,999 one-time</option>
+          <option value="Pro|6999|₹6,999 one-time">Pro (8 + 4 strategies) — ₹6,999 one-time</option>
           <option value="Pro Max Selling|6999|₹6,999 one-time">Pro Max Selling — ₹6,999 one-time</option>
           </optgroup>
           <optgroup label="Yearly plans">
