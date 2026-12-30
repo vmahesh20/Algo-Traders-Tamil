@@ -1147,7 +1147,7 @@ body{padding-bottom:48px}
     <li class="mob-close-li" style="list-style:none"><button class="mob-close" onclick="closeNav()" aria-label="Close menu">✕</button></li>
     <li><a href="#" id="nav-performance" class="active" onclick="showPage('performance');closeNav();return false">📊 Today</a></li>
     <li><a href="#" id="nav-backtest" onclick="showPage('backtest');closeNav();return false">📈 Backtest</a></li>
-    <li><a href="#" id="nav-booster" onclick="showPage('booster');closeNav();return false">🛠️ Tools</a></li>
+    <li><a href="#" id="nav-booster" onclick="showPage('booster');closeNav();return false">🌍 Global Markets</a></li>
     <li><a href="#" id="nav-strategies" onclick="showPage('strategies');closeNav();return false">🧩 Strategy Hub</a></li>
     <li><a href="#" id="nav-course" onclick="showPage('course');closeNav();return false">🎓 Course</a></li>
     <li><a href="#" id="nav-plans" onclick="showPage('plans');closeNav();return false">📊 Indicators</a></li>
@@ -17085,7 +17085,7 @@ function showPage(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (id === 'course' || id === 'backtest') btMount(id === 'course' ? 'smart' : 'turbo');
   if (id === 'course') renderCourse();
-  if (id === 'booster' && typeof loadBooster === 'function') loadBooster();
+  if (id === 'booster' && typeof showTool === 'function') showTool('glob');
   if (id === 'backtest' && typeof renderBacktest === 'function' && BT.length) setTimeout(renderBacktest, 50);
   // Update URL hash without triggering scroll
   const hash = PAGE_HASHES[id] || '#performance';
@@ -17481,14 +17481,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="section-wrap">
   <div class="td-head bo-head">
     <div>
-      <div class="page-eyebrow" id="tl-eye">Trading Tools · Live</div>
-      <div class="page-h1" id="tl-h1">Intraday Booster</div>
-      <p class="page-sub" id="tl-sub">Where is the money flowing today? Live futures price, OI &amp; volume of all F&amp;O stocks — gainers, losers, build-ups and sector strength on one screen.</p>
+      <div class="page-eyebrow" id="tl-eye">Global · Live</div>
+      <div class="page-h1" id="tl-h1">Global Markets</div>
+      <p class="page-sub" id="tl-sub">World indices, index futures, crude, gold, dollar and US VIX — the global cues that drive Nifty’s opening.</p>
     </div>
-    <div class="bo-ctrl"><span class="bo-upd" id="bo-upd">Loading…</span><button class="bo-ref" onclick="loadBooster(true);loadOpt(true)">⟳ Refresh</button></div>
+    <div class="bo-ctrl" style="display:none"><span class="bo-upd" id="bo-upd">Loading…</span><button class="bo-ref" onclick="loadBooster(true);loadOpt(true)">⟳ Refresh</button></div>
   </div>
 
-  <div class="tl-tabs" id="tl-tabs">
+  <div class="tl-tabs" id="tl-tabs" style="display:none">
     <button data-t="booster" class="on"><i>🚀</i>Intraday Booster</button>
     <button data-t="scr"><i>🔎</i>Stock Screener</button>
     <button data-t="pcr"><i>⚖️</i>Put-Call Ratio</button>
@@ -17504,7 +17504,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 
   <div class="tl-howto" id="tl-howto"></div>
-  <div class="tl-pane on" id="tl-booster">
+  <div class="tl-pane" id="tl-booster">
 
   <div class="bo-top">
     <div class="bo-card bo-sent">
@@ -17587,7 +17587,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
 
-  <div class="tl-pane" id="tl-glob">
+  <div class="tl-pane on" id="tl-glob">
     <div class="gl-grid">
       <div class="bo-card gl-q"><div class="bo-lh"><span>🌏 Global Indices &amp; Futures</span><small>live · auto-updating</small></div><div id="gl-quotes" class="gl-w"></div></div>
       <div class="bo-card gl-o"><div class="bo-lh"><span>📈 Charts</span><small>tap a symbol</small></div><div id="gl-over" class="gl-w"></div></div>
@@ -18381,7 +18381,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <a href="#" onclick="showPage('performance');return false">Today</a>
           <a href="#" onclick="showPage('backtest');return false">Backtest</a>
           <a href="#" onclick="showPage('strategies');return false">Strategy Hub</a>
-          <a href="#" onclick="showPage('booster');return false">Trading Tools</a>
+          <a href="#" onclick="showPage('booster');return false">Global Markets</a>
           <a href="#" onclick="showPage('plans');return false">Indicators</a>
           <a href="#" onclick="showPage('testimonials');return false">Reviews</a>
           <a href="#" onclick="showPage('faq');return false">FAQ</a>
@@ -18664,7 +18664,7 @@ function showTool(t) {
   if (!['booster', 'scr', 'piv', 'glob'].includes(t)) loadOpt();
 }
 document.querySelectorAll('#tl-tabs button').forEach(b => b.onclick = () => showTool(b.dataset.t));
-I('tl-howto').innerHTML = '💡 <b>How to use:</b> ' + TL_HOW.booster;
+I('tl-howto').innerHTML = '💡 <b>How to use:</b> ' + TL_HOW.glob; if (location.hash === '#booster') showTool('glob');
 document.querySelectorAll('#op-und button').forEach(b => b.onclick = () => { OPT_U = b.dataset.u; document.querySelectorAll('#op-und button').forEach(x => x.classList.toggle('on', x === b)); renderOpt(); });
 </script>
 <script>
