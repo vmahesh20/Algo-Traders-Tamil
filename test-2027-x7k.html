@@ -437,6 +437,7 @@ tr:hover td{background:rgba(0,0,0,0.025)}
 /* ══════════════════════════════════
    SEBI FOOTER
 ══════════════════════════════════ */
+#page-booster .section-wrap{padding-top:6px!important}#page-booster .td-head{margin-top:0!important}#page-booster .bo-head{margin-bottom:10px;padding:0}#page-booster #tl-eye,#page-booster #tl-howto{display:none}#page-booster #tl-h1{font-size:1.5em;margin:0 0 2px}#page-booster #tl-sub{margin:0;font-size:.88em;max-width:none}
 .vc-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 18px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card,#fff);font-size:.9em;color:var(--muted2)}.vc-bar b{color:var(--text);font-weight:700}.vc-live{display:inline-flex;align-items:center;gap:6px}.vc-live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:vcP 1.6s infinite}@keyframes vcP{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .sebi-footer{
   background:#f8fafc;border-top:1px solid var(--border);
@@ -17483,7 +17484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div>
       <div class="page-eyebrow" id="tl-eye">Global · Live</div>
       <div class="page-h1" id="tl-h1">Global Markets</div>
-      <p class="page-sub" id="tl-sub">World indices, index futures, crude, gold, dollar and US VIX — the global cues that drive Nifty’s opening.</p>
+      <p class="page-sub" id="tl-sub">World indices, futures, crude, gold, dollar &amp; US VIX · 💡 Check US futures, GIFT Nifty &amp; Asia before 9:15 AM to judge Nifty’s opening.</p>
     </div>
     <div class="bo-ctrl" style="display:none"><span class="bo-upd" id="bo-upd">Loading…</span><button class="bo-ref" onclick="loadBooster(true);loadOpt(true)">⟳ Refresh</button></div>
   </div>
@@ -18520,7 +18521,7 @@ const TL = {
   oich: ['Option Tools · Live', 'OI Change by Strike', 'Fresh Call vs Put positions added today at every strike — see exactly where writers are building up.'],
   sr: ['Option Tools · Live', 'Support & Resistance', 'Key levels from option writers: highest Put OI = support, highest Call OI = resistance — with distance from spot.'],
   fut: ['Futures · Live', 'Futures OI Buildup', 'Index futures price vs Open Interest through the day — is the move backed by fresh positions or just covering?'],
-  glob: ['Global · Live', 'Global Markets', 'World indices, index futures, crude, gold, dollar and US VIX — the global cues that drive Nifty’s opening.'],
+  glob: ['Global · Live', 'Global Markets', 'World indices, futures, crude, gold, dollar & US VIX · 💡 Check US futures, GIFT Nifty & Asia before 9:15 AM to judge Nifty’s opening.'],
   piv: ['Calculator', 'CPR & Pivot Levels', 'Daily, Weekly & Monthly CPR with Classic, Camarilla and Fibonacci pivots. Auto-filled for Nifty & BankNifty, or enter any stock.'],
   scr: ['Screener · F&O Stocks', 'Stock Screener', 'Filter all F&O stocks live by price action, OI, VWAP, gap, open-high-low and build-up — one-tap quick scans or your own filters.'],
   decay: ['Option Tools · Live', 'Premium Decay', 'How much Call and Put premiums have changed since the open for strikes around ATM.']
