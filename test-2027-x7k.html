@@ -16285,18 +16285,18 @@ const typeOf = n => TYPE_CFG[cfgOf(n).type] ? cfgOf(n).type : 'buy';
 const selType = () => I('bt-type').value;
 const PLANS = {
   basic:   ['Nifty PE', 'Sensex PE', 'Sensex CE Pro 7', 'Nifty CE Pro 5'],
-  premium: ['Nifty PE Pro 1', 'Nifty CE Pro 2', 'Nifty CE Pro 4', 'Bank Nifty CE Pro 9', 'Nifty CE', 'Nifty PE', 'Nifty PE 2.0 - Loki', 'Nifty CE Pro 5'],
-  pro:     ['Finnifty CE Pro 8', 'BankNifty CE Fu', 'Nifty CE Pro 3', 'Sensex CE F1', 'Sensex PE', 'Sensex CE Pro 6', 'Nifty CE Pro 11', 'Sensex CE Pro 7', 'Nifty Combo'],
+  premium: ['Nifty Combo', 'Sensex CE Pro 7', 'Nifty CE Pro 11', 'Sensex CE Pro 6', 'Sensex PE', 'Sensex CE F1', 'Nifty CE Pro 3', 'BankNifty CE Fu', 'Finnifty CE Pro 8'],
+  pro:     ['Nifty CE Pro 5', 'Nifty PE 2.0 - Loki', 'Nifty PE', 'Nifty CE', 'Bank Nifty CE Pro 9', 'Nifty CE Pro 4', 'Nifty CE Pro 2', 'Nifty PE Pro 1'],
   turbo4:  ['F1 · Nifty CE', 'F2 · Nifty PE', 'F3 · Sensex CE', 'F4 · Sensex PE'],
   turboplus: ['F5 · BankNifty CE', 'F6 · BankNifty PE', 'F7 · Thanos (Sensex CE & PE)', 'F8 · Loki (Nifty PE 2.0)', 'F9 · Nifty Bull Rider'],
   turbo9:  ['F1 · Nifty CE', 'F2 · Nifty PE', 'F3 · Sensex CE', 'F4 · Sensex PE', 'F5 · BankNifty CE', 'F6 · BankNifty PE', 'F7 · Thanos (Sensex CE & PE)', 'F8 · Loki (Nifty PE 2.0)', 'F9 · Nifty Bull Rider'],
   promax:  ['Nifty Selling', 'BankNifty Selling', 'Sensex Selling', 'Nifty Hedging 60K', 'Nifty Hedging 1.2L', 'Nifty Trend Based']
 };
-const PLAN_FROM = { 'Sensex PE': 'Pro', 'Sensex CE Pro 7': 'Pro', 'Nifty PE': 'Premium', 'Nifty CE Pro 5': 'Premium' }; // Basic = 2 from Premium + 2 from Pro
+const PLAN_FROM = { 'Sensex PE': 'Premium', 'Sensex CE Pro 7': 'Premium', 'Nifty PE': 'Pro', 'Nifty CE Pro 5': 'Pro' }; // Basic = 2 from Premium + 2 from Pro
 const PLAN_LBL = { basic: 'Basic Plan', premium: 'Premium Plan', pro: 'Pro Plan', promax: 'Pro Max - Selling', turbo4: 'Turbo Free F1–F4', turboplus: 'Turbo Plus F5–F9', turbo9: 'Turbo Free + Plus F1–F9' };
 const BT_TABS = {
   turbo: '<option value="plan:turbo4" selected>🚀 Turbo Free · F1–F4 · Nifty &amp; Sensex</option><option value="plan:turboplus">⚡ Turbo Plus · F5–F9 · ₹3,999</option>',
-  smart: '<option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 8 strategies</option><option value="plan:pro">🚀 Pro · 9 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option>'
+  smart: '<option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option>'
 };
 let BT_HOME = null;
 function btMount(mode) {
@@ -16618,8 +16618,8 @@ function renderPlanBT() {
 /* ── Course page ── */
 const COURSES = [
   { id: 'basic', k: '#0284c7', name: 'Basic', who: 'Option Buying · Best for beginners', price: 3999, list: PLANS.basic },
-  { id: 'premium', k: '#059669', name: 'Premium', who: 'Option Buying · Nifty & Bank Nifty', price: 6499, old: 7999, why: '✅ Nifty & Bank Nifty focus · needs less capital than Pro', list: PLANS.premium },
-  { id: 'pro', k: '#d97706', name: 'Pro', who: 'Option Buying · Nifty, Sensex, Bank Nifty & Finnifty', price: 6999, old: 7999, hot: 1, list: PLANS.pro },
+  { id: 'premium', k: '#059669', name: 'Premium', who: 'Option Buying · Nifty, Sensex, Bank Nifty & Finnifty', price: 6499, old: 7999, why: '✅ 9 strategies · only plan with Finnifty · covers all 4 indices', list: PLANS.premium },
+  { id: 'pro', k: '#d97706', name: 'Pro', who: 'Option Buying · Nifty &amp; Bank Nifty', price: 6999, old: 7999, hot: 1, list: PLANS.pro },
   { id: 'sell', k: '#7c3aed', name: 'Pro Max Selling', who: 'Option Selling · 2 Non-Directional + 4 Directional', price: 6999, old: 9999, list: PLANS.promax },
 ];
 const OFFER_END = Date.parse('2026-12-31T23:59:59+05:30');
@@ -17365,7 +17365,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="bt-controls">
     <div class="bt-head"><span class="bt-head-t">⚙️ Backtest Settings</span></div>
     <div><label for="bt-period">Period</label><select id="bt-period" onchange="onSlip()"><option value="0">All Years</option><option value="365">Last 1 Year</option><option value="730">Last 2 Years</option><option value="1095">Last 3 Years</option></select></div>
-    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 8 strategies</option><option value="plan:pro">🚀 Pro · 9 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option></select></div>
+    <div><label for="bt-type">Category</label><select id="bt-type" onchange="onType()"><option value="plan:basic" selected>🎯 Basic · 4 strategies · ⭐ Recommended</option><option value="plan:premium">💎 Premium · 9 strategies</option><option value="plan:pro">🚀 Pro · 8 strategies</option><option value="plan:promax">⚖️ Pro Max Selling · 6 strategies</option><option value="weekly">🗓️ Weekly strategies</option></select></div>
     <div><label for="bt-strat">Strategy</label><select id="bt-strat" onchange="onStrat()"><option value="__all">All Strategies</option></select></div>
     <div><label for="bt-slip">Slippage / trade</label><div style="display:flex;gap:6px"><select id="bt-slipmode" onchange="onSlip()" aria-label="Slippage type"><option value="pct">%</option><option value="rs">₹</option></select><input id="bt-slip" type="number" min="0" max="1" step="0.05" value="0" oninput="onSlip()" onchange="getSlip();onSlip()" title="Max 1% for buying, 0.5% for selling"></div></div>
     <div><label for="bt-lots">No. of Lots</label><input id="bt-lots" type="number" min="1" max="100" step="1" value="1" oninput="onSlip()" onchange="getLots();onSlip()" style="width:80px" title="P&amp;L, slippage and capital scale with lots"></div>
@@ -18217,8 +18217,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </optgroup>
           <optgroup label="Courses (one-time)">
           <option value="Basic|3999|₹3,999 one-time">Basic — ₹3,999 one-time</option>
-          <option value="Premium|6499|₹6,499 one-time">Premium (8 strategies) — ₹6,499 one-time</option>
-          <option value="Pro|6999|₹6,999 one-time">Pro (9 strategies) — ₹6,999 one-time</option>
+          <option value="Premium|6499|₹6,499 one-time">Premium (9 strategies) — ₹6,499 one-time</option>
+          <option value="Pro|6999|₹6,999 one-time">Pro (8 strategies) — ₹6,999 one-time</option>
           <option value="Pro Max Selling|6999|₹6,999 one-time">Pro Max Selling — ₹6,999 one-time</option>
           </optgroup>
           <optgroup label="Yearly plans">
