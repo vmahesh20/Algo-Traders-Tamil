@@ -7,4 +7,10 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://www.algotamil.com/og-image.png</image:loc><image:title>Algo Traders Tamil</image:title></image:image>
   </url>
+  <url>
+    <loc>https://www.algotamil.com/option-desk/privacy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
