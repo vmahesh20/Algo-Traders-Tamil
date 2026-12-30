@@ -16652,7 +16652,7 @@ function renderCourse() {
   CR_FULL = {};
   g.innerHTML = COURSES.map(c => {
     const msg = encodeURIComponent('Hi Mahesh, I want to join the ' + c.name + ' course (' + inr(c.price) + ' New Year Offer' + ').');
-    const full = '<div class="cr-card cr-' + c.id + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR · BEST VALUE</span>' : '<span class="cr-tag">🎉 NEW YEAR OFFER</span>') +
+    const full = '<div class="cr-card cr-' + c.id + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR · BEST VALUE</span>' : '') +
       '<span class="cr-rtd">🚀 READY TO DEPLOY</span><h3>' + c.name + '</h3>' + (c.who ? '<div class="who">' + c.who + '</div>' : '') +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div><div class="cr-ny">🎉 New Year Offer Price</div>' : '') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-save">' + (c.old ? 'Save ' + inr(c.old - c.price) + ' · ' : '') + CR_OFFER + '</div>' +
@@ -16663,7 +16663,7 @@ function renderCourse() {
       '<button type="button" class="cr-btn" onclick="crPay(\'' + c.id + '\')">Pay ' + inr(c.price) + ' &amp; Enrol</button>' + '<a href="#" class="cr-btlink" onclick="crBt(\'' + c.id + '\');return false">📊 Backtest this plan</a>' +
       '<a class="cr-wa" href="https://wa.me/919655516011?text=' + msg + '" target="_blank" rel="noopener">Enrol on WhatsApp</a></div>';
     CR_FULL[c.id] = full;
-    return '<div class="cr-card cr-mini' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '" onclick="crShow(\'' + c.id + '\')">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR</span>' : '<span class="cr-tag ny-only">🎉 NEW YEAR OFFER</span>') +
+    return '<div class="cr-card cr-mini' + (c.hot ? ' hot' : '') + '" style="--k:' + c.k + '" onclick="crShow(\'' + c.id + '\')">' + (c.id === 'pro' ? '<span class="cr-tag">⭐ MOST POPULAR</span>' : '') +
       '<h3>' + c.name + '</h3><div class="who">' + crN(c) + ' ' + (c.id === 'sell' ? 'option selling' : 'option buying') + ' strategies</div>' +
       (c.old ? '<div class="cr-was">Old Price <s>' + inr(c.old) + '</s></div>' : '<div class="cr-was">&nbsp;</div>') + '<div class="cr-price">' + inr(c.price) + '<small>one-time</small></div>' +
       '<div class="cr-idx">' + crIdx(c.list).map(x => '<span>' + x + '</span>').join('') + '</div>' +
