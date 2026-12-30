@@ -1628,7 +1628,7 @@ body{padding-bottom:48px}
     </div>
     <div class="td-catrow">
       <div class="td-ms-lbl" id="td-mslbl"><span>🚀 Turbo Portfolio · Algo Tamil Free · This Month</span><span class="td-mslbl-r">Today</span></div>
-      <div class="td-split td-split5"><div class="td-ms" id="td-msb"><span>🚀 Turbo Free<small>F1–F4 · 4 strategies</small></span><b id="td-mob">—</b></div><div class="td-ms" id="td-msp"><span>⚡ Turbo Plus<small>F5–F9 · ₹3,999</small></span><b id="td-mop">—</b></div><div class="td-ms" id="td-mse"><span>🚀 Free + ⚡ Plus<small>F1–F9 · 9 strategies</small></span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling<small>Pro Max Selling course</small></span><b id="td-mos">—</b></div><div class="td-ms trig" id="td-mst"><span>🔔 Triggered Today<span class="tip" tabindex="0" data-tip="Strategies whose entry rules were met today and took a trade. Others stayed out — no forced trades.">i</span><em id="td-wl" class="td-trig-c"></em></span><b id="td-count">—</b></div></div>
+      <div class="td-split td-split5"><div class="td-ms" id="td-msb"><span>🚀 Tier 1 · Turbo Free<small>4 strategies · F1–F4</small></span><b id="td-mob">—</b></div><div class="td-ms" id="td-msp"><span>⚡ Tier 2 · Turbo Plus<small>5 strategies · F5–F9 · ₹3,999</small></span><b id="td-mop">—</b></div><div class="td-ms" id="td-mse"><span>🚀 Tier 1 + ⚡ Tier 2<small>9 strategies · F1–F9</small></span><b id="td-moe">—</b></div><div class="td-ms" id="td-mss"><span>📉 Option Selling<small>Pro Max Selling course</small></span><b id="td-mos">—</b></div><div class="td-ms trig" id="td-mst"><span>🔔 Triggered Today<span class="tip" tabindex="0" data-tip="Strategies whose entry rules were met today and took a trade. Others stayed out — no forced trades.">i</span><em id="td-wl" class="td-trig-c"></em></span><b id="td-count">—</b></div></div>
     </div>
     <div class="td-note">ℹ️ All figures are <b>₹ per 1 lot</b> from our actual account · <b>Slippage included</b> · <b>Brokerage &amp; taxes not included</b> · For educational purposes only · <b>🚀 Turbo Free (F1–F4): free with an Alice Blue / Dhan account opened via our referral · ⚡ Turbo Plus (F5–F9): ₹3,999 · ≈9 trades / month per strategy · higher drawdown</b> · <b>📉 Option selling P&amp;L = the same strategies taught in the Pro Max Selling course</b><br>🔒 <b>Turbo Free &amp; Turbo Plus are not courses:</b> you use our strategies listed on Quantman. Strategy conditions are not shared or taught. Other course strategies (Basic · Premium · Pro) are not shown here — see their backtests in the Course section.</div>
   </div>
@@ -16115,8 +16115,7 @@ async function loadData() {
 ════════════════════════════════════════════════ */
 const TD_GROUPS = [
   { side: 'buy',  name: 'Basic Plan', items: [['Nifty CE'], ['Nifty PE'], ['Sensex CE'], ['Sensex PE']] },
-  { side: 'buy',  name: 'Pro Add-on', items: [['Bank Nifty CE'], ['Bank Nifty PE']] },
-  { side: 'buy',  name: 'Max Add-on', items: [['Sensex CE & PE', 'Thanos'], ['Nifty PE 2.0', 'Loki'], ['Nifty Bull Rider', '', ['Nifty Combo']]] },
+  { side: 'buy',  name: 'Max Add-on', items: [['Bank Nifty CE'], ['Bank Nifty PE'], ['Sensex CE & PE', 'Thanos'], ['Nifty PE 2.0', 'Loki'], ['Nifty Bull Rider', '', ['Nifty Combo']]] },
   { side: 'sell', name: 'Option Selling', items: [['Nifty Selling', 'Non-Directional'], ['Bank Nifty Selling', 'Non-Directional'], ['Sensex Selling', 'Directional · Hedged', ['Sensex Hedge']], ['Nifty Hedging 60K', 'Directional · Hedged'], ['Nifty Hedging 1.2L', 'Directional · Hedged', ['Nifty Hedge 1.2L']], ['Nifty Trend Based', 'Directional · Hedged']] },
   { side: 'other', name: 'Weekly Nifty', items: [['Weekly Nifty', '', ['Nifty Weekly']]] },
   { side: 'other', name: 'Weekly Sensex', items: [['Weekly Sensex', '', ['Sensex Weekly']]] }
@@ -16124,7 +16123,7 @@ const TD_GROUPS = [
 const FCODE = (() => { const m = {}; [['Nifty CE','F1'],['Nifty PE','F2'],['Sensex CE','F3'],['Sensex PE','F4'],['Bank Nifty CE','F5'],['Bank Nifty PE','F6'],['Sensex CE & PE','F7'],['Thanos','F7'],['Nifty PE 2.0','F8'],['Loki','F8'],['Nifty Bull Rider','F9']].forEach(([n, c]) => m[String(n).toLowerCase().replace(/[^a-z0-9.]/g, '')] = c); return m; })();
 const fChip = n => { const c = FCODE[String(n).toLowerCase().replace(/[^a-z0-9.]/g, '')]; return c ? '<span class="f-chip" title="Algo Tamil Free code">' + c + '</span>' : ''; };
 document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('#page-strategies .sr-nm').forEach(n => n.insertAdjacentHTML('afterend', fChip((n.childNodes[0] || n).textContent))));
-const SIDE_LBL = { buy: '🚀 Turbo · Option Buying (Free)', sell: '📉 Option Selling · Pro Max Selling course', other: '🗓️ Weekly Strategy' };
+const SIDE_LBL = { buy: '🚀 Turbo · Option Buying · Tier 1 Free (4) + Tier 2 Plus (5)', sell: '📉 Option Selling · Pro Max Selling course', other: '🗓️ Weekly Strategy' };
 const nk = s => String(s).toLowerCase().replace(/[^a-z0-9.]/g, '');
 const TIP = s => '<span class="tip" tabindex="0" data-tip="' + s + '">i</span>';
 let QM = null;
@@ -16176,18 +16175,18 @@ function renderToday(ok) {
   const cell = (v, has) => !has ? '<td class="soon">–</td>' : !v ? '<td class="z">0</td>' : '<td style="color:' + clr(v) + '">' + fr(v) + '</td>';
   const tot = rs => ['d', 'w', 'm'].map(k => rs.reduce((a, r) => a + (r.c ? r.c[k] : 0), 0));
   const tri = (d, w, m, col) => { const it = (l, v) => '<i' + (col ? ' class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : 'nil') + '"' : '') + '>' + l + '<b>' + fr(v) + '</b></i>'; return '<span class="td-sh3' + (col ? ' hl' : '') + '">' + it('Today', d) + it('This Month', m) + '</span>'; };
-  const GICON = { 'Basic Plan': '🎯', 'Pro Add-on': '🚀', 'Max Add-on': '⚡', 'Option Selling': '📉', 'Non-Directional Selling': '⚖️', 'Directional Selling': '🧭', 'Weekly Nifty': '🗓️', 'Weekly Sensex': '🗓️', 'Weekly Strategy': '🗓️' };
+  const GICON = { 'Basic Plan': '🚀', 'Pro Add-on': '⚡', 'Max Add-on': '⚡', 'Option Selling': '📉', 'Non-Directional Selling': '⚖️', 'Directional Selling': '🧭', 'Weekly Nifty': '🗓️', 'Weekly Sensex': '🗓️', 'Weekly Strategy': '🗓️' };
   const sideHTML = side => {
     const gs = groups.filter(g => g.side === side); if (!gs.length) return '';
     const all = gs.flatMap(g => g.rows), [sd, sw, sm] = tot(all), hasAny = all.some(r => r.c);
     const setMo = (id, rs) => { const b = I(id), has = rs.some(r => r.c), v = tot(rs)[2]; b.textContent = has ? fr(v) : '—'; b.parentNode.className = 'td-ms' + (has && v ? (v > 0 ? ' pos' : ' neg') : ''); };
     if (side === 'buy') { const pr = ns => gs.filter(g => ns.includes(g.name)).flatMap(g => g.rows); setMo('td-mob', pr(['Basic Plan'])); setMo('td-mop', pr(['Pro Add-on', 'Max Add-on'])); setMo('td-moe', pr(['Basic Plan', 'Pro Add-on', 'Max Add-on'])); }
     if (side === 'sell') setMo('td-mos', all);
-    const single = gs.length < 2, head = side === 'other' ? '' : '<div class="td-side-h ' + side + '"><span>' + SIDE_LBL[side] + (single ? '' : ' · All') + '</span>' + (hasAny ? tri(sd, sw, sm) : '') + '</div>';
-    const PLAN_SUB = { 'Basic Plan': 'F1–F4 · free', 'Pro Add-on': 'F5–F6 · ₹3,999 plan', 'Max Add-on': 'F7–F9 · ₹3,999 plan' };
+    const single = gs.length < 2, head = side === 'other' ? '' : '<div class="td-side-h ' + side + '"><span>' + SIDE_LBL[side] + (single || side === 'buy' ? '' : ' · All') + '</span>' + (hasAny ? tri(sd, sw, sm) : '') + '</div>';
+    const PLAN_SUB = { 'Basic Plan': '4 strategies · F1–F4 · free', 'Max Add-on': '5 strategies · F5–F9 · ₹3,999' };
     const cumRows = (g, i) => false ? gs.slice(0, i + 1).filter(x => PLAN_SUB[x.name]).flatMap(x => x.rows) : g.rows;
-    return head + (side === 'buy' ? '<div class="td-plans">' : side === 'other' && gs.length > 1 ? '<div class="td-plans two">' : '') + gs.map((g, gi) => { const cr = cumRows(g, gi), [gd, gw, gm] = tot(cr), live = cr.some(r => r.c);
-      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? '📉 Option Selling · same as Pro Max Selling course' : ({ 'Basic Plan': '🚀 Turbo Free', 'Pro Add-on': '⚡ Turbo Plus · Bank Nifty', 'Max Add-on': '⚡ Turbo Plus · Advanced' })[g.name] || g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : /^Weekly /.test(g.name) ? '1 trade a week · Intraday' : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
+    return head + (side === 'buy' ? '<div class="td-plans' + (gs.length === 2 ? ' two' : '') + '">' : side === 'other' && gs.length > 1 ? '<div class="td-plans two">' : '') + gs.map((g, gi) => { const cr = cumRows(g, gi), [gd, gw, gm] = tot(cr), live = cr.some(r => r.c);
+      return '<div class="td-gcard ' + side + '"><div class="td-gcard-h"><span>' + (GICON[g.name] || '📊') + ' ' + esc(single && side === 'sell' ? '📉 Option Selling · same as Pro Max Selling course' : ({ 'Basic Plan': 'Tier 1 · Turbo Free', 'Max Add-on': 'Tier 2 · Turbo Plus' })[g.name] || g.name) + '<small>' + (side === 'buy' && PLAN_SUB[g.name] ? PLAN_SUB[g.name] : /^Weekly /.test(g.name) ? '1 trade a week · Intraday' : g.rows.length + ' strateg' + (g.rows.length > 1 ? 'ies' : 'y')) + '</small></span>' + (live ? tri(gd, gw, gm, 1) : '<span class="td-soon">Coming soon</span>') + '</div>' +
         '<table class="td-t"><thead><tr><th>Strategy</th><th>Today</th><th>This Month</th></tr></thead><tbody>' +
         g.rows.map(r => '<tr class="' + (r.c && r.c.d ? 'hot' + (r.c.d < 0 ? ' l' : '') : '') + '"><td class="nm">' + qmName(r.nm, esc(r.nm)) + fChip(r.nm) + (!r.c ? '<span class="cs-b">Coming soon</span>' : '') + (r.nick ? '<small>' + esc(r.nick) + '</small>' : '') + '</td>' + cell(r.c && r.c.d, !!r.c) + cell(r.c && r.c.m, !!r.c) + '</tr>').join('') +
         '</tbody></table></div>'; }).join('') + (side === 'buy' || (side === 'other' && gs.length > 1) ? '</div>' : '');
