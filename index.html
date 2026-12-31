@@ -400,6 +400,7 @@ tr:hover td{background:rgba(0,0,0,0.025)}
 .pay-done-detail strong{color:var(--text);display:block;margin-bottom:2px}
 .wa-confirm-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:600;padding:11px 22px;border-radius:9px;text-decoration:none;font-size:0.88em;transition:.2s}
 .wa-confirm-btn:hover{background:#16a34a}
+#payModal .modal-box{max-width:680px;padding:20px 30px;max-height:96vh}#payModal .modal-steps{margin-bottom:12px}#payModal .m-ack{margin:8px 0;gap:6px}@media(max-width:600px){#payModal .modal-box{padding:22px 16px}}
 .m-ack{margin:12px 0;padding:12px 14px;border-radius:10px;background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.3);font-size:.82em;line-height:1.5;display:flex;flex-direction:column;gap:8px}
 .m-ack label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--text)}
 .m-ack input{margin-top:3px;flex:none}
@@ -12823,8 +12824,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="mfield"><label>Full Name *</label><input id="mName" placeholder="Your name" /></div>
         <div class="mfield"><label>Mobile (WhatsApp) *</label><input id="mPhone" placeholder="+91 98765 43210" type="tel" /></div>
       </div>
-      <div class="mfield"><label>Email Address *</label><input id="mEmail" placeholder="you@email.com" type="email" /></div>
-      <div class="mfield"><label>Telegram Username</label><input id="mTelegram" placeholder="@yourusername" /></div>
+      <div class="mfield-row">
+        <div class="mfield"><label>Email Address *</label><input id="mEmail" placeholder="you@email.com" type="email" /></div>
+        <div class="mfield"><label>Telegram Username</label><input id="mTelegram" placeholder="@yourusername" /></div>
+      </div>
       <div class="mfield"><label>Trading Experience</label>
         <select id="mExp"><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select>
       </div>
