@@ -400,6 +400,9 @@ tr:hover td{background:rgba(0,0,0,0.025)}
 .pay-done-detail strong{color:var(--text);display:block;margin-bottom:2px}
 .wa-confirm-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:600;padding:11px 22px;border-radius:9px;text-decoration:none;font-size:0.88em;transition:.2s}
 .wa-confirm-btn:hover{background:#16a34a}
+.m-ack{margin:12px 0;padding:12px 14px;border-radius:10px;background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.3);font-size:.82em;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.m-ack label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--text)}
+.m-ack input{margin-top:3px;flex:none}
 .mbtn{width:100%;padding:12px;background:var(--accent);color:#fff;font-weight:600;font-size:0.92em;border:none;border-radius:9px;cursor:pointer;font-family:var(--font);margin-top:6px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px}
 .mbtn:hover{background:#0369a1;box-shadow:0 4px 14px rgba(2,132,199,0.3)}
 .mbtn.green{background:var(--green)}.mbtn.green:hover{background:#047857}
@@ -11731,7 +11734,7 @@ function openModal(plan, price, desc) {
   // sync the plan selector dropdown
   const sel = document.getElementById('mPlanSelect');
   for (let opt of sel.options) { if (opt.value.startsWith(plan + '|')) { opt.selected = true; break; } }
-  showMStep(1);
+  showMStep(1); document.querySelectorAll('.m-ackc').forEach(c => c.checked = false);
   document.getElementById('payModal').classList.add('open');
 }
 function closeModal() { document.getElementById('payModal').classList.remove('open'); }
@@ -11747,6 +11750,7 @@ function showMStep(n) {
 }
 
 function mGoStep2() {
+  if (I('m-ack') && [...document.querySelectorAll('.m-ackc')].some(c => !c.checked)) { alert('Please tick the acknowledgement box to continue'); return; }
   const name = document.getElementById('mName').value.trim();
   const phone = document.getElementById('mPhone').value.trim();
   const email = document.getElementById('mEmail').value.trim();
@@ -12823,6 +12827,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="mfield"><label>Telegram Username</label><input id="mTelegram" placeholder="@yourusername" /></div>
       <div class="mfield"><label>Trading Experience</label>
         <select id="mExp"><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select>
+      </div>
+      <div class="m-ack" id="m-ack">
+        <b>📝 Acknowledgement (required)</b>
+        <ul style="margin:0;padding-left:18px;color:var(--text)">
+          <li><b>Education only</b> · Algo Traders Tamil is <b>not SEBI registered</b> · no buy/sell tips or advice · no returns promised · options trading carries substantial risk of loss.</li>
+          <li>Strategy conditions are confidential and view-only. I will not copy, share or resell them.</li>
+          <li>Refund Policy: <b>no refunds</b> once the strategy conditions are shared.</li>
+        </ul>
+        <label><input type="checkbox" class="m-ackc"><span><b>I have read and agree to all of the above.</b></span></label>
       </div>
       <button class="mbtn" onclick="mGoStep2()">Continue to Payment →</button>
     </div>
