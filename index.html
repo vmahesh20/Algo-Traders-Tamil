@@ -1717,6 +1717,10 @@ setTbh(); window.addEventListener('resize', setTbh); window.addEventListener('lo
    (visitor can pick All / 1Y / 2Y / 3Y).
 ════════════════════════════════════════════════ */
 const TODAY_URL = 'https://docs.google.com/spreadsheets/d/16Z2Rk_jjuMX8oBDS8y0vPxI5PQzmStQdsYBQGZHDwzc/export?format=csv';
+/* monthly tabs: sheet gid per month name — add each new month's tab here (gid = number after #gid= in the tab's URL) */
+const TODAY_GIDS = { January: 672517850, December: 1733806743, November: 865394249 };
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function todayTabUrl(back) { const p = istToday().split('-').map(Number); let m = p[1] - 1 - (back || 0); if (m < 0) m += 12; const g = TODAY_GIDS[MONTHS_EN[m]]; return g ? TODAY_URL + '&gid=' + g : (back ? '' : TODAY_URL); }
 const BT_URL    = 'PASTE_BACKTEST_SHEET_CSV_URL';
 /* built-in backtest used until BT_URL is set (Quantman export, converted) */
 const BT_EMBED  = `Date,Strategy,Side,Qty,EntryPrice,ExitPrice,PnL,Type,Capital
@@ -16094,7 +16098,7 @@ async function loadData() {
 
   if (DEMO) { const d = demoData(); TODAY = d.td; BT = d.bt; okT = okB = true; }
   else {
-    if (isUrl(TODAY_URL)) { try { TODAY = parseToday(await fetchCSV(TODAY_URL)); okT = true; } catch (e) { errs.push('Today sheet: ' + e.message); } }
+    if (isUrl(TODAY_URL)) { try { TODAY = parseToday(await fetchCSV(todayTabUrl(0))); if (!TD_INFO.date && todayTabUrl(1)) TODAY = parseToday(await fetchCSV(todayTabUrl(1))); okT = true; } catch (e) { errs.push('Today sheet: ' + e.message); } }
     if (isUrl(BT_URL)) { try { BT = parseBT(await fetchCSV(BT_URL)); okB = true; } catch (e) { errs.push('Backtest sheet: ' + e.message); } }
     if (!BT.length && BT_EMBED) { BT = parseBT(BT_EMBED); okB = BT.length > 0; }
     if (typeof TURBO_EMBED !== 'undefined' && !BT.some(r => /^F\d · /.test(r.strategy))) BT = BT.concat(parseBT(TURBO_EMBED)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
